@@ -297,22 +297,32 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Check for build artifacts
-        id: check-artifacts
+      - name: Check for package.json
+        id: check-package
         run: |
           if [ -f package.json ]; then
-            echo "has_artifacts=true" >> $GITHUB_OUTPUT
+            echo "has_package=true" >> $GITHUB_OUTPUT
           else
-            echo "has_artifacts=false" >> $GITHUB_OUTPUT
-            echo "⚠️ No build artifacts expected (early project phase)"
+            echo "has_package=false" >> $GITHUB_OUTPUT
+            echo "⚠️ No package.json found (early project phase)"
           fi
 
-      - name: Download build artifacts
-        if: steps.check-artifacts.outputs.has_artifacts == 'true'
-        uses: actions/download-artifact@v4
+      - name: Setup Node.js
+        if: steps.check-package.outputs.has_package == 'true'
+        uses: actions/setup-node@v4
         with:
-          name: build
-          path: dist/
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: steps.check-package.outputs.has_package == 'true'
+        run: npm ci
+
+      - name: Build for staging
+        if: steps.check-package.outputs.has_package == 'true'
+        run: npm run build
+        env:
+          BASE_PATH: /pr-${{ github.event.pull_request.number }}
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -345,7 +355,7 @@ jobs:
           echo "staging-url=$STAGING_URL" >> $GITHUB_OUTPUT
 
       - name: Create placeholder if no build
-        if: steps.check-artifacts.outputs.has_artifacts == 'false' && steps.infra.outputs.stack_exists == 'true'
+        if: steps.check-package.outputs.has_package == 'false' && steps.infra.outputs.stack_exists == 'true'
         run: |
           mkdir -p dist
           echo "<!DOCTYPE html><html><head><title>Staging Preview</title></head><body><h1>The House Finch</h1><p>Staging preview for PR #${{ github.event.pull_request.number }}</p></body></html>" > dist/index.html
