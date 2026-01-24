@@ -453,7 +453,7 @@ const currentPath = Astro.url.pathname;
   });
 
   // Desktop dropdown keyboard accessibility
-  const dropdownTrigger = document.querySelector('.dropdown-trigger');
+  const dropdownTrigger = document.querySelector('.dropdown-trigger') as HTMLElement | null;
   const hasDropdown = document.querySelector('.has-dropdown');
 
   dropdownTrigger?.addEventListener('click', () => {
