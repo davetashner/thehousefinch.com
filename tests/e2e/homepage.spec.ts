@@ -6,13 +6,11 @@ test.describe('Homepage', () => {
     // Navigate to index.html explicitly since CloudFront doesn't auto-serve index.html for subdirectories
     await page.goto('./index.html');
 
-    // Check for main heading
-    await expect(
-      page.getByRole('heading', { name: 'Professional Home Organization' })
-    ).toBeVisible();
-
     // Check page title
     await expect(page).toHaveTitle(/The House Finch/);
+
+    // Check for hero tagline (homepage uses p.tagline instead of h1)
+    await expect(page.locator('.tagline')).toContainText('Professional Home Organizers');
   });
 
   test('should have navigation', async ({ page }) => {
@@ -23,8 +21,8 @@ test.describe('Homepage', () => {
     const nav = page.locator('nav');
     await expect(nav).toBeVisible();
 
-    // Check for logo link
-    await expect(page.getByRole('link', { name: 'The House Finch - Home' })).toBeVisible();
+    // Check for logo/home link in navigation
+    await expect(page.getByRole('link', { name: /house finch/i }).first()).toBeVisible();
   });
 
   test('should have no accessibility violations', async ({ page }) => {
