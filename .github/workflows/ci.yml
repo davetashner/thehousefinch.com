@@ -412,7 +412,7 @@ jobs:
 
       - name: Download build artifacts
         if: steps.check-artifacts.outputs.has_artifacts == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: build
           path: dist/
