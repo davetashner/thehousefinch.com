@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title="Home" description="Professional home organization in Richmond, VA. Everyone deserves a tidy nest. The House Finch helps clients make the most of their spaces.">
-  <section class="hero">
+  <section class="hero" style={`background-image: url('${base}images/home/hero-background.webp')`}>
     <div class="hero-overlay">
       <div class="container">
         <p class="tagline">Professional Home Organizers in Richmond, VA Specializing in Busy Families, Empty Nesters, And Movers. We Have Products For Any Budget. One of RVA's Most Established Professional Organizers.</p>
@@ -13,7 +15,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
   <section class="intro section">
     <div class="container text-center">
-      <img src="/images/home/hf-crest.png" alt="The House Finch" class="hf-crest" width="120" height="120" />
+      <img src={`${base}images/home/hf-crest.png`} alt="The House Finch" class="hf-crest" width="120" height="120" />
       <p class="lead">
         The House Finch helps clients make the most of the areas in which they live and work
         since everyone deserves a tidy nest.
@@ -31,7 +33,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
     <div class="container">
       <div class="services-grid">
         <article class="service-card">
-          <img src="/images/home/busy-family.jpg" alt="Organized storage bins for busy families" class="service-image" loading="lazy" />
+          <img src={`${base}images/home/busy-family.jpg`} alt="Organized storage bins for busy families" class="service-image" loading="lazy" />
           <div class="service-content">
             <h2>Busy Family</h2>
             <p>
@@ -47,7 +49,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         </article>
 
         <article class="service-card">
-          <img src="/images/home/empty-nesting.jpg" alt="Empty nest representing new chapter of life" class="service-image" loading="lazy" />
+          <img src={`${base}images/home/empty-nesting.jpg`} alt="Empty nest representing new chapter of life" class="service-image" loading="lazy" />
           <div class="service-content">
             <h2>Empty Nesting</h2>
             <p>
@@ -63,7 +65,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         </article>
 
         <article class="service-card">
-          <img src="/images/home/moving.jpg" alt="Moving boxes being packed" class="service-image" loading="lazy" />
+          <img src={`${base}images/home/moving.jpg`} alt="Moving boxes being packed" class="service-image" loading="lazy" />
           <div class="service-content">
             <h2>Moving</h2>
             <p>
@@ -85,14 +87,13 @@ import BaseLayout from '@layouts/BaseLayout.astro';
     <div class="container text-center">
       <h2>Ready to Get Started?</h2>
       <p>Contact us for a free consultation and let's discuss how we can help organize your space.</p>
-      <a href="/contact" class="btn btn-primary">Contact Us</a>
+      <a href={`${base}contact`} class="btn btn-primary">Contact Us</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
-    background-image: url('/images/home/hero-background.webp');
     background-size: cover;
     background-position: center;
     min-height: 300px;
