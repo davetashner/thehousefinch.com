@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 env:
   STACK_NAME: thehousefinch-website
   AWS_REGION: us-east-1
@@ -211,7 +215,8 @@ jobs:
           PR_NUMBER=${{ github.event.pull_request.number }}
           aws s3 sync dist/ s3://${{ steps.infra.outputs.staging-bucket }}/pr-${PR_NUMBER}/ --delete
 
-          STAGING_URL="https://${{ steps.infra.outputs.staging-url }}/pr-${PR_NUMBER}/"
+          # Note: CloudFront doesn't auto-serve index.html for subdirs, so include it explicitly
+          STAGING_URL="https://${{ steps.infra.outputs.staging-url }}/pr-${PR_NUMBER}/index.html"
           echo "url=$STAGING_URL" >> $GITHUB_OUTPUT
 
       - name: Comment PR with staging URL
