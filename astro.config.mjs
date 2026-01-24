@@ -1,14 +1,11 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sanity from '@sanity/astro';
-import { loadEnv } from 'vite';
 
-// Load environment variables
-const { SANITY_PROJECT_ID, SANITY_DATASET } = loadEnv(
-  process.env.NODE_ENV || 'development',
-  process.cwd(),
-  ''
-);
+// Sanity configuration
+// Project ID is public (exposed in client-side JS), so hardcoding is safe
+const SANITY_PROJECT_ID = process.env.SANITY_PROJECT_ID || '0ch49jrg';
+const SANITY_DATASET = process.env.SANITY_DATASET || 'production';
 
 // https://astro.build/config
 export default defineConfig({
@@ -26,7 +23,7 @@ export default defineConfig({
     react(),
     sanity({
       projectId: SANITY_PROJECT_ID,
-      dataset: SANITY_DATASET || 'production',
+      dataset: SANITY_DATASET,
       useCdn: true,
       apiVersion: '2024-01-01',
       // Enable Sanity Studio at /studio route
