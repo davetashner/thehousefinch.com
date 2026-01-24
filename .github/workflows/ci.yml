@@ -18,12 +18,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
       - name: Check for package.json
         id: check-package
         run: |
@@ -33,6 +27,19 @@ jobs:
             echo "has_package=false" >> $GITHUB_OUTPUT
             echo "⚠️ No package.json found - skipping build steps (early project phase)"
           fi
+
+      - name: Setup Node.js (with cache)
+        if: steps.check-package.outputs.has_package == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Node.js (no cache)
+        if: steps.check-package.outputs.has_package == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
       - name: Install dependencies
         if: steps.check-package.outputs.has_package == 'true'
