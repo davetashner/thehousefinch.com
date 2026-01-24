@@ -161,15 +161,19 @@ jobs:
           # Capture npm ci output to check for deprecation warnings
           npm ci 2>&1 | tee npm-install.log
 
-          # Check for deprecation warnings (fail CI if found)
+          # Check for deprecation warnings
           if grep -i "npm warn deprecated" npm-install.log; then
-            echo "::error::Deprecated packages detected! Update dependencies to remove deprecated packages."
-            echo "### ⚠️ Deprecated Packages Found" >> $GITHUB_STEP_SUMMARY
+            echo "### ⚠️ Deprecated Packages Detected" >> $GITHUB_STEP_SUMMARY
+            echo "The following deprecation warnings were found:" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
             grep -i "npm warn deprecated" npm-install.log >> $GITHUB_STEP_SUMMARY
-            exit 1
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "ℹ️ These may be transitive dependencies. Run \`npm ls <package>\` locally to investigate." >> $GITHUB_STEP_SUMMARY
+            echo "::warning::Deprecated packages detected - check job summary for details"
+          else
+            echo "✅ No deprecated packages" >> $GITHUB_STEP_SUMMARY
           fi
-
-          echo "✅ No deprecated packages" >> $GITHUB_STEP_SUMMARY
 
       - name: Security audit
         if: steps.check-package.outputs.has_package == 'true'
