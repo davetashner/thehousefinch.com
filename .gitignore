@@ -1,0 +1,87 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Environment files and secrets
+.env
+.env.*
+.env.local
+.env.*.local
+*.env
+
+# Secret files
+.secrets
+.secrets/
+secrets/
+secrets.*
+*.secret
+*.secrets
+*secret*.json
+*secrets*.json
+
+# API keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials.json
+service-account*.json
+*-credentials.json
+*_credentials.json
+.aws/
+aws-credentials*
+.gcp/
+gcp-credentials*
+
+# OAuth tokens
+token.json
+tokens.json
+*token*.json
+.oauth*
+
+# SSH keys
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+*.ppk
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Beads database (keep JSONL for git, ignore SQLite)
+.beads/*.db
+.beads/*.db-shm
+.beads/*.db-wal
+
+# Temporary files
+tmp/
+temp/
+*.tmp

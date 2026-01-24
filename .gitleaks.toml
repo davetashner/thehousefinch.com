@@ -1,0 +1,49 @@
+# Gitleaks configuration
+# https://github.com/gitleaks/gitleaks
+
+title = "The House Finch Secret Detection"
+
+[extend]
+useDefault = true
+
+# Additional custom rules
+[[rules]]
+id = "aws-access-key"
+description = "AWS Access Key ID"
+regex = '''AKIA[0-9A-Z]{16}'''
+tags = ["aws", "credentials"]
+
+[[rules]]
+id = "stripe-secret-key"
+description = "Stripe Secret Key"
+regex = '''sk_live_[a-zA-Z0-9]{24,}'''
+tags = ["stripe", "credentials"]
+
+[[rules]]
+id = "stripe-restricted-key"
+description = "Stripe Restricted Key"
+regex = '''rk_live_[a-zA-Z0-9]{24,}'''
+tags = ["stripe", "credentials"]
+
+[[rules]]
+id = "calendly-api-key"
+description = "Calendly API Key"
+regex = '''eyJhbGciOiJIUzI1NiJ9\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+'''
+tags = ["calendly", "credentials"]
+
+[[rules]]
+id = "generic-api-key"
+description = "Generic API Key in config"
+regex = '''(?i)(api[_-]?key|apikey|api[_-]?secret)\s*[:=]\s*['"][a-zA-Z0-9_-]{20,}['"]'''
+tags = ["generic", "api-key"]
+
+# Allowlist - paths and patterns that are safe to ignore
+[allowlist]
+description = "Safe patterns to ignore"
+paths = [
+  '''\.gitleaks\.toml$''',
+  '''\.github/workflows/.*\.yml$''',
+  '''package-lock\.json$''',
+  '''yarn\.lock$''',
+  '''pnpm-lock\.yaml$''',
+]
