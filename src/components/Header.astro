@@ -1,7 +1,12 @@
 ---
 const base = import.meta.env.BASE_URL;
 
-const navLinks = [
+const aboutSubmenu = [
+  { href: 'about', label: 'Meet Meghan' },
+  { href: 'team', label: 'Meet the Team' },
+];
+
+const mobileNavLinks = [
   { href: '', label: 'Home' },
   { href: 'about', label: 'Meet Meghan' },
   { href: 'team', label: 'Meet the Team' },
@@ -24,16 +29,82 @@ const currentPath = Astro.url.pathname;
 
     <!-- Desktop Navigation -->
     <ul class="nav-links desktop-nav" role="list">
-      {navLinks.map((link) => (
-        <li>
-          <a
-            href={`${base}${link.href}`}
-            class:list={['nav-link', { active: currentPath === `${base}${link.href}` || currentPath === `${base}${link.href}/` }]}
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
+      <li>
+        <a
+          href={base}
+          class:list={['nav-link', { active: currentPath === base || currentPath === `${base}/` }]}
+        >
+          Home
+        </a>
+      </li>
+      <li class="has-dropdown">
+        <button class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+          About
+          <svg class="dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="dropdown-menu" role="list">
+          {aboutSubmenu.map((link) => (
+            <li>
+              <a
+                href={`${base}${link.href}`}
+                class:list={['dropdown-link', { active: currentPath === `${base}${link.href}` || currentPath === `${base}${link.href}/` }]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+      <li>
+        <a
+          href={`${base}process`}
+          class:list={['nav-link', { active: currentPath === `${base}process` || currentPath === `${base}process/` }]}
+        >
+          Process
+        </a>
+      </li>
+      <li>
+        <a
+          href={`${base}pricing`}
+          class:list={['nav-link', { active: currentPath === `${base}pricing` || currentPath === `${base}pricing/` }]}
+        >
+          Pricing
+        </a>
+      </li>
+      <li>
+        <a
+          href={`${base}membership`}
+          class:list={['nav-link', { active: currentPath === `${base}membership` || currentPath === `${base}membership/` }]}
+        >
+          Membership
+        </a>
+      </li>
+      <li>
+        <a
+          href={`${base}social`}
+          class:list={['nav-link', { active: currentPath === `${base}social` || currentPath === `${base}social/` }]}
+        >
+          Social
+        </a>
+      </li>
+      <li>
+        <a
+          href={`${base}blog`}
+          class:list={['nav-link', { active: currentPath === `${base}blog` || currentPath === `${base}blog/` }]}
+        >
+          Blog
+        </a>
+      </li>
+      <li>
+        <a
+          href={`${base}gift-cards`}
+          class:list={['nav-link', { active: currentPath === `${base}gift-cards` || currentPath === `${base}gift-cards/` }]}
+        >
+          Gift of Organization
+        </a>
+      </li>
     </ul>
 
     <a href={`${base}contact`} class="contact-btn desktop-only">Contact</a>
@@ -57,7 +128,7 @@ const currentPath = Astro.url.pathname;
       <span class="close-icon">&times;</span>
     </button>
     <ul class="mobile-nav-links" role="list">
-      {navLinks.map((link) => (
+      {mobileNavLinks.map((link) => (
         <li>
           <a
             href={`${base}${link.href}`}
@@ -76,9 +147,11 @@ const currentPath = Astro.url.pathname;
 
 <style>
   .site-header {
-    background-color: var(--color-header);
-    position: sticky;
+    background-color: transparent;
+    position: absolute;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 100;
   }
 
@@ -108,6 +181,12 @@ const currentPath = Astro.url.pathname;
     margin: 0;
     padding: 0;
     gap: 0.25rem;
+    align-items: center;
+  }
+
+  .desktop-nav > li {
+    display: flex;
+    align-items: center;
   }
 
   .nav-link {
@@ -119,6 +198,14 @@ const currentPath = Astro.url.pathname;
     letter-spacing: 0.05em;
     padding: 0.5rem 0.75rem;
     transition: opacity 0.2s ease;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    line-height: 1;
+    font-family: inherit;
   }
 
   .nav-link:hover,
@@ -126,23 +213,78 @@ const currentPath = Astro.url.pathname;
     opacity: 0.8;
   }
 
+  .dropdown-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .has-dropdown {
+    position: relative;
+  }
+
+  .has-dropdown:hover .dropdown-arrow,
+  .has-dropdown.open .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    min-width: 200px;
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
+
+  .has-dropdown:hover .dropdown-menu,
+  .has-dropdown.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-link {
+    display: block;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1.25rem;
+    transition: background-color 0.2s ease;
+  }
+
+  .dropdown-link:hover,
+  .dropdown-link.active {
+    background-color: var(--color-background-alt, #f5f5f5);
+  }
+
   .contact-btn {
     display: none;
-    background-color: white;
-    color: var(--color-header);
+    background-color: transparent;
+    color: white;
     text-decoration: none;
     font-size: 0.8rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     padding: 0.6rem 1.25rem;
-    border-radius: 0;
+    border-radius: 20px;
+    border: 2px solid white;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   .contact-btn:hover {
-    background-color: var(--color-accent);
-    color: white;
+    background-color: white;
+    color: var(--color-header);
   }
 
   /* Mobile Menu Button */
@@ -231,6 +373,7 @@ const currentPath = Astro.url.pathname;
   .mobile-nav-link.contact-link {
     margin-top: 1rem;
     border: 2px solid white;
+    border-radius: 20px;
     display: inline-block;
     padding: 0.75rem 2rem;
   }
@@ -307,5 +450,32 @@ const currentPath = Astro.url.pathname;
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
   mobileLinks.forEach((link) => {
     link.addEventListener('click', closeMenu);
+  });
+
+  // Desktop dropdown keyboard accessibility
+  const dropdownTrigger = document.querySelector('.dropdown-trigger') as HTMLElement | null;
+  const hasDropdown = document.querySelector('.has-dropdown');
+
+  dropdownTrigger?.addEventListener('click', () => {
+    const isOpen = hasDropdown?.classList.contains('open');
+    hasDropdown?.classList.toggle('open');
+    dropdownTrigger.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!hasDropdown?.contains(e.target as Node)) {
+      hasDropdown?.classList.remove('open');
+      dropdownTrigger?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Close dropdown on escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && hasDropdown?.classList.contains('open')) {
+      hasDropdown?.classList.remove('open');
+      dropdownTrigger?.setAttribute('aria-expanded', 'false');
+      dropdownTrigger?.focus();
+    }
   });
 </script>

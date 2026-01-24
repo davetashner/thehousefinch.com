@@ -14,18 +14,22 @@ const base = import.meta.env.BASE_URL;
   </section>
 
   <section class="intro section">
-    <div class="container text-center">
-      <img src={`${base}images/home/hf-crest.png`} alt="The House Finch" class="hf-crest" width="120" height="120" />
-      <p class="lead">
-        The House Finch helps clients make the most of the areas in which they live and work
-        since everyone deserves a tidy nest.
-      </p>
-      <p>
-        We are professional organizers who can help in any room of your home or business.
-      </p>
-      <p class="stages-intro">
-        Below are a few stages of life where The House Finch specializes:
-      </p>
+    <div class="container">
+      <div class="intro-content">
+        <img src={`${base}images/home/hf-crest.png`} alt="The House Finch" class="hf-crest" width="120" height="120" />
+        <div class="intro-text">
+          <p class="lead">
+            <em>The House Finch</em> helps clients make the most of the areas in which they live and work
+            since everyone deserves a tidy nest.
+          </p>
+          <p>
+            We are professional organizers who can help in any room of your home or business.
+          </p>
+          <p class="stages-intro">
+            Below are a few stages of life where <em>The House Finch</em> specializes.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -83,63 +87,105 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
-  <section class="cta section">
-    <div class="container text-center">
-      <h2>Ready to Get Started?</h2>
-      <p>Contact us for a free consultation and let's discuss how we can help organize your space.</p>
-      <a href={`${base}contact`} class="btn btn-primary">Contact Us</a>
+  <section class="donation-guide section">
+    <div class="container">
+      <div class="donation-guide-content">
+        <div class="donation-guide-image">
+          <img src={`${base}images/donation-guide.png`} alt="The House Finch Donation Guide" width="300" height="300" />
+        </div>
+        <div class="donation-guide-form">
+          <h2>Sign Up</h2>
+          <p>Sign up with your email address to download our Donation Guide.</p>
+          <form class="signup-form" action="#" method="post">
+            <input type="text" name="first_name" placeholder="First Name" required />
+            <input type="text" name="last_name" placeholder="Last Name" required />
+            <input type="email" name="email" placeholder="Email Address" required />
+            <button type="submit" class="btn btn-dark">Sign Up</button>
+          </form>
+          <p class="privacy-note">We respect your privacy.</p>
+        </div>
+      </div>
+      <div class="social-icons">
+        <a href="mailto:info@thehousefinch.com" aria-label="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+        <a href="https://facebook.com/thehousefinch" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://instagram.com/thehousefinch" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+      </div>
     </div>
   </section>
+
 </BaseLayout>
 
 <style>
   .hero {
     background-size: cover;
     background-position: center;
-    min-height: 300px;
+    min-height: 350px;
     display: flex;
     align-items: center;
     position: relative;
+    padding-top: 80px;
   }
 
   .hero-overlay {
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.85);
     padding: var(--spacing-lg) 0;
   }
 
   .tagline {
     font-family: var(--font-family-heading);
-    font-size: 0.875rem;
+    font-size: 1.125rem;
     font-style: italic;
-    color: var(--color-text-light);
+    color: white;
     text-align: center;
     margin: 0;
-    max-width: 600px;
+    max-width: 700px;
     margin-left: auto;
     margin-right: auto;
     line-height: 1.6;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
 
   .intro {
     padding-top: var(--spacing-xl);
   }
 
+  .intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-md);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
   .hf-crest {
-    margin: 0 auto var(--spacing-lg);
+    flex-shrink: 0;
+  }
+
+  .intro-text {
+    font-family: var(--font-family-heading);
+    font-size: 1.125rem;
   }
 
   .lead {
-    font-size: 1.125rem;
     line-height: 1.7;
-    max-width: 650px;
-    margin: 0 auto var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .intro-text p:last-child {
+    margin-bottom: 0;
   }
 
   .stages-intro {
-    font-style: italic;
     color: var(--color-text-light);
-    margin-top: var(--spacing-lg);
+    margin-top: var(--spacing-sm);
   }
 
   .services-grid {
@@ -148,13 +194,14 @@ const base = import.meta.env.BASE_URL;
   }
 
   .service-card {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--spacing-md);
   }
 
   .service-image {
     width: 100%;
-    height: 250px;
+    height: 200px;
     object-fit: cover;
     border-radius: 2px;
   }
@@ -173,65 +220,135 @@ const base = import.meta.env.BASE_URL;
     margin-bottom: 0;
   }
 
-  .cta {
-    background-color: var(--color-primary);
+  .donation-guide {
+    background-color: var(--color-background-alt, #f8f8f8);
+  }
+
+  .donation-guide-content {
+    display: grid;
+    gap: var(--spacing-lg);
+    align-items: center;
+    text-align: center;
+  }
+
+  .donation-guide-image img {
+    max-width: 250px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .donation-guide-form h2 {
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .donation-guide-form > p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .signup-form .btn-dark {
+    background-color: #333;
     color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
   }
 
-  .cta h2 {
-    color: white;
+  .signup-form .btn-dark:hover {
+    background-color: #555;
   }
 
-  .cta p {
-    opacity: 0.9;
-    max-width: 500px;
-    margin: 0 auto var(--spacing-lg);
+  .signup-form input {
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
   }
 
-  .cta .btn-primary {
-    background-color: white;
+  .signup-form input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  .signup-form .btn {
+    margin-top: var(--spacing-xs);
+  }
+
+  .privacy-note {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    font-style: italic;
+    margin-top: var(--spacing-sm);
+  }
+
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+  }
+
+  .social-icons a {
+    color: #333;
+    transition: color 0.2s ease;
+  }
+
+  .social-icons a:hover {
     color: var(--color-primary);
-  }
-
-  .cta .btn-primary:hover {
-    background-color: var(--color-accent);
-    color: white;
   }
 
   @media (min-width: 768px) {
     .hero {
-      min-height: 350px;
+      min-height: 400px;
+      padding-top: 90px;
     }
 
     .tagline {
-      font-size: 1rem;
+      font-size: 1.5rem;
     }
 
-    .lead {
-      font-size: 1.25rem;
+    .intro-content {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: center;
+      gap: var(--spacing-lg);
+      max-width: 700px;
     }
 
-    .service-card {
-      grid-template-columns: 300px 1fr;
-      align-items: start;
+    .intro-text {
+      font-size: 1.5rem;
     }
 
-    .service-image {
-      height: 200px;
+
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .donation-guide-content {
+      grid-template-columns: auto 1fr;
+      max-width: 700px;
+      margin: 0 auto;
     }
   }
 
   @media (min-width: 1024px) {
     .hero {
-      min-height: 400px;
+      min-height: 450px;
+      padding-top: 100px;
     }
 
-    .service-card {
-      grid-template-columns: 350px 1fr;
-    }
-
-    .service-image {
-      height: 220px;
-    }
   }
 </style>
