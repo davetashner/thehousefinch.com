@@ -3,7 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Homepage', () => {
   test('should display the homepage', async ({ page }) => {
-    await page.goto('/');
+    // Use '.' instead of '/' to correctly resolve relative to baseURL with subdirectory paths (e.g., /pr-29/)
+    await page.goto('.');
 
     // Check for main heading
     await expect(
@@ -15,7 +16,8 @@ test.describe('Homepage', () => {
   });
 
   test('should have navigation', async ({ page }) => {
-    await page.goto('/');
+    // Use '.' instead of '/' to correctly resolve relative to baseURL with subdirectory paths
+    await page.goto('.');
 
     // Check for navigation
     const nav = page.locator('nav');
@@ -26,7 +28,8 @@ test.describe('Homepage', () => {
   });
 
   test('should have no accessibility violations', async ({ page }) => {
-    await page.goto('/');
+    // Use '.' instead of '/' to correctly resolve relative to baseURL with subdirectory paths
+    await page.goto('.');
 
     const accessibilityResults = await new AxeBuilder({ page }).analyze();
 

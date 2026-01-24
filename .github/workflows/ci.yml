@@ -604,7 +604,8 @@ jobs:
 
           STAGING_DOMAIN=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingDistributionDomain") | .OutputValue')
           PR_NUMBER=${{ github.event.pull_request.number }}
-          STAGING_URL="https://${STAGING_DOMAIN}/pr-${PR_NUMBER}"
+          # Trailing slash is required for Playwright baseURL to resolve relative paths correctly
+          STAGING_URL="https://${STAGING_DOMAIN}/pr-${PR_NUMBER}/"
           echo "staging_url=$STAGING_URL" >> $GITHUB_OUTPUT
 
       - name: Run E2E tests

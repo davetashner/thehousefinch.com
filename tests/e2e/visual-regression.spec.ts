@@ -15,18 +15,19 @@ import { test, expect } from '@playwright/test';
  * Update snapshots with: npx playwright test visual-regression --update-snapshots
  */
 
+// Use relative paths (not starting with /) to correctly resolve with subdirectory baseURL (e.g., /pr-29/)
 const PAGES = [
-  { path: '/', name: 'home' },
-  { path: '/about', name: 'about' },
-  { path: '/team', name: 'meet-the-team' },
-  { path: '/process', name: 'process' },
-  { path: '/pricing', name: 'pricing' },
-  { path: '/membership', name: 'membership' },
-  { path: '/contact', name: 'contact' },
+  { path: '.', name: 'home' },
+  { path: './about', name: 'about' },
+  { path: './team', name: 'meet-the-team' },
+  { path: './process', name: 'process' },
+  { path: './pricing', name: 'pricing' },
+  { path: './membership', name: 'membership' },
+  { path: './contact', name: 'contact' },
   // Add more pages as they are built
-  // { path: '/social', name: 'social' },
-  // { path: '/blog', name: 'blog' },
-  // { path: '/gift-cards', name: 'giftcards' },
+  // { path: './social', name: 'social' },
+  // { path: './blog', name: 'blog' },
+  // { path: './gift-cards', name: 'giftcards' },
 ];
 
 test.describe('Visual Regression', () => {
