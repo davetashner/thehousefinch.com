@@ -17,16 +17,16 @@ import { test, expect } from '@playwright/test';
 
 const PAGES = [
   { path: '/', name: 'home' },
+  { path: '/about', name: 'about' },
+  { path: '/team', name: 'meet-the-team' },
+  { path: '/process', name: 'process' },
+  { path: '/pricing', name: 'pricing' },
+  { path: '/membership', name: 'membership' },
+  { path: '/contact', name: 'contact' },
   // Add more pages as they are built
-  // { path: '/about', name: 'about' },
-  // { path: '/team', name: 'meet-the-team' },
-  // { path: '/process', name: 'process' },
-  // { path: '/pricing', name: 'pricing' },
-  // { path: '/membership', name: 'membership' },
   // { path: '/social', name: 'social' },
   // { path: '/blog', name: 'blog' },
   // { path: '/gift-cards', name: 'giftcards' },
-  // { path: '/contact', name: 'contact' },
 ];
 
 test.describe('Visual Regression', () => {

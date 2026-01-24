@@ -1,0 +1,149 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Meet Meghan" description="Meet Meghan Brodie, founder of The House Finch in Richmond, VA. A lifelong organization enthusiast helping families create functional, beautiful spaces.">
+  <section class="page-header">
+    <div class="container">
+      <h1>Meet Meghan</h1>
+    </div>
+  </section>
+
+  <section class="about-content section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src={`${base}images/about/meghan-headshot.jpg`} alt="Meghan Brodie, founder of The House Finch" class="headshot" />
+        </div>
+        <div class="about-text">
+          <h2>Meghan Brodie, founder of The House Finch in Richmond, VA.</h2>
+
+          <p>
+            Meghan is a lifelong organization enthusiast who discovered her true calling in transforming spaces.
+            She grew up in Hanover, VA, graduated from the University of Virginia, and worked in marketing,
+            consulting, and teaching before launching The House Finch in 2019.
+          </p>
+
+          <p>
+            After six years as an elementary school teacher, Meghan apprenticed with Claire Kurtz of
+            The Well-Organized Woman, inspiring her to start her own organizing business.
+          </p>
+
+          <p>
+            Meghan is based in Richmond's West End with her husband Kyle, their three children, and their
+            dog Sadie. When she's not helping clients organize their homes, she enjoys reading, tennis,
+            mahjong, and fitness classes.
+          </p>
+
+          <p>
+            As a self-described introvert, Meghan combines her thoughtful nature with a genuine passion
+            for helping families create functional, beautiful spaces that work for their lifestyles.
+            She believes that an organized home can transform daily life, reducing stress and creating
+            room for what matters most.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: var(--spacing-xl) 0;
+    padding-top: calc(var(--spacing-xl) + 80px);
+    text-align: center;
+  }
+
+  .page-header h1 {
+    color: white;
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .about-content {
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+  }
+
+  .about-grid {
+    display: grid;
+    gap: var(--spacing-xl);
+    align-items: start;
+  }
+
+  .about-image {
+    display: flex;
+    justify-content: center;
+  }
+
+  .headshot {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .about-text h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.4;
+  }
+
+  .about-text p {
+    color: var(--color-text-light);
+    line-height: 1.8;
+    font-size: 1.0625rem;
+  }
+
+  .about-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 768px) {
+    .page-header {
+      padding-top: calc(var(--spacing-xl) + 90px);
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--spacing-2xl);
+    }
+
+    .about-image {
+      position: sticky;
+      top: calc(90px + var(--spacing-lg));
+    }
+
+    .headshot {
+      max-width: 100%;
+    }
+
+    .about-text h2 {
+      font-size: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-header {
+      padding-top: calc(var(--spacing-xl) + 100px);
+    }
+
+    .about-image {
+      top: calc(100px + var(--spacing-lg));
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+    }
+
+    .about-text p {
+      font-size: 1.125rem;
+    }
+  }
+</style>
