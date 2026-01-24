@@ -19,6 +19,33 @@ Conditions:
   HasCustomDomain: !Not [!Equals [!Ref DomainName, '']]
 
 Resources:
+  # CloudFront Function to rewrite URLs for static site routing
+  # Handles: /about -> /about/index.html, /about/ -> /about/index.html
+  UrlRewriteFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub 'thehousefinch-url-rewrite-${AWS::AccountId}'
+      AutoPublish: true
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var uri = request.uri;
+
+          // If URI ends with / add index.html
+          if (uri.endsWith('/')) {
+            request.uri += 'index.html';
+          }
+          // If URI doesn't have a file extension, assume it's a directory
+          else if (!uri.includes('.')) {
+            request.uri += '/index.html';
+          }
+
+          return request;
+        }
+      FunctionConfig:
+        Comment: 'Rewrite URLs to serve index.html for clean URLs'
+        Runtime: cloudfront-js-2.0
+
   # S3 bucket for production site
   ProductionBucket:
     Type: AWS::S3::Bucket
@@ -142,16 +169,18 @@ Resources:
           CachedMethods:
             - GET
             - HEAD
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt UrlRewriteFunction.FunctionMetadata.FunctionARN
 
-        # Handle SPA routing - return index.html for 404s
+        # Custom error page for actual 404s
         CustomErrorResponses:
           - ErrorCode: 404
-            ResponseCode: 200
+            ResponseCode: 404
             ResponsePagePath: /index.html
             ErrorCachingMinTTL: 10
           - ErrorCode: 403
-            ResponseCode: 200
-            ResponsePagePath: /index.html
+            ResponseCode: 403
             ErrorCachingMinTTL: 10
 
         # Custom domain configuration (conditional)
@@ -196,15 +225,18 @@ Resources:
           CachedMethods:
             - GET
             - HEAD
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt UrlRewriteFunction.FunctionMetadata.FunctionARN
 
+        # Custom error page for actual 404s
         CustomErrorResponses:
           - ErrorCode: 404
-            ResponseCode: 200
+            ResponseCode: 404
             ResponsePagePath: /index.html
             ErrorCachingMinTTL: 0
           - ErrorCode: 403
-            ResponseCode: 200
-            ResponsePagePath: /index.html
+            ResponseCode: 403
             ErrorCachingMinTTL: 0
       Tags:
         - Key: Project
