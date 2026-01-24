@@ -30,7 +30,18 @@ function findComparisons(): Comparison[] {
 
   // Check what baselines exist
   const viewports = ['desktop', 'mobile'];
-  const pages = ['home', 'about', 'meet-the-team', 'process', 'pricing', 'membership', 'social', 'blog', 'giftcards', 'contact'];
+  const pages = [
+    'home',
+    'about',
+    'meet-the-team',
+    'process',
+    'pricing',
+    'membership',
+    'social',
+    'blog',
+    'giftcards',
+    'contact',
+  ];
 
   for (const viewport of viewports) {
     for (const page of pages) {
@@ -56,18 +67,19 @@ function findComparisons(): Comparison[] {
 }
 
 function generateHTML(comparisons: Comparison[]): string {
-  const rows = comparisons.map(comp => {
-    const baselineImg = comp.baselineExists
-      ? `<img src="file://${comp.baselinePath}" alt="Squarespace baseline" loading="lazy" />`
-      : '<div class="placeholder">Not captured</div>';
+  const rows = comparisons
+    .map((comp) => {
+      const baselineImg = comp.baselineExists
+        ? `<img src="file://${comp.baselinePath}" alt="Squarespace baseline" loading="lazy" />`
+        : '<div class="placeholder">Not captured</div>';
 
-    const astroImg = comp.astroExists
-      ? `<img src="file://${comp.astroPath}" alt="Astro implementation" loading="lazy" />`
-      : '<div class="placeholder">Not implemented</div>';
+      const astroImg = comp.astroExists
+        ? `<img src="file://${comp.astroPath}" alt="Astro implementation" loading="lazy" />`
+        : '<div class="placeholder">Not implemented</div>';
 
-    const statusClass = comp.astroExists ? 'implemented' : 'pending';
+      const statusClass = comp.astroExists ? 'implemented' : 'pending';
 
-    return `
+      return `
       <tr class="${statusClass}">
         <td class="page-name">
           <strong>${comp.name}</strong>
@@ -77,7 +89,8 @@ function generateHTML(comparisons: Comparison[]): string {
         <td class="screenshot astro">${astroImg}</td>
       </tr>
     `;
-  }).join('\n');
+    })
+    .join('\n');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -227,7 +240,7 @@ async function main(): Promise<void> {
 
   const comparisons = findComparisons();
 
-  const implemented = comparisons.filter(c => c.astroExists).length;
+  const implemented = comparisons.filter((c) => c.astroExists).length;
   const total = comparisons.length;
 
   console.log(`Found ${total} page/viewport combinations`);

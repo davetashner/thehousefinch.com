@@ -8,50 +8,65 @@
     "team_members": 6
   },
   "navigation": [
-    {"label": "Home", "url": "/"},
-    {"label": "Meet Meghan", "url": "/about"},
-    {"label": "Meet the Team", "url": "/meet-the-team"},
-    {"label": "Process", "url": "/process"},
-    {"label": "Pricing", "url": "/pricing"},
-    {"label": "Membership", "url": "/membership"},
-    {"label": "Social", "url": "/social"},
-    {"label": "Blog", "url": "/blog"},
-    {"label": "Gift of Organization", "url": "/giftcards"},
-    {"label": "Contact", "url": "/contact"}
+    { "label": "Home", "url": "/" },
+    { "label": "Meet Meghan", "url": "/about" },
+    { "label": "Meet the Team", "url": "/meet-the-team" },
+    { "label": "Process", "url": "/process" },
+    { "label": "Pricing", "url": "/pricing" },
+    { "label": "Membership", "url": "/membership" },
+    { "label": "Social", "url": "/social" },
+    { "label": "Blog", "url": "/blog" },
+    { "label": "Gift of Organization", "url": "/giftcards" },
+    { "label": "Contact", "url": "/contact" }
   ],
   "redirects_needed": [
-    {"from": "/about", "to": "/about"},
-    {"from": "/meet-the-team", "to": "/team"},
-    {"from": "/process", "to": "/process"},
-    {"from": "/pricing", "to": "/pricing"},
-    {"from": "/membership", "to": "/membership"},
-    {"from": "/social", "to": "/social"},
-    {"from": "/blog", "to": "/blog"},
-    {"from": "/blog/*", "to": "/blog/*"},
-    {"from": "/giftcards", "to": "/gift-cards"},
-    {"from": "/contact", "to": "/contact"}
+    { "from": "/about", "to": "/about" },
+    { "from": "/meet-the-team", "to": "/team" },
+    { "from": "/process", "to": "/process" },
+    { "from": "/pricing", "to": "/pricing" },
+    { "from": "/membership", "to": "/membership" },
+    { "from": "/social", "to": "/social" },
+    { "from": "/blog", "to": "/blog" },
+    { "from": "/blog/*", "to": "/blog/*" },
+    { "from": "/giftcards", "to": "/gift-cards" },
+    { "from": "/contact", "to": "/contact" }
   ],
   "images_downloaded": {
     "logo": [
-      {"file": "logo/logo-white.png", "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/1561421373071-B9SSEDT06LJ4QLXTNQPM/HF-RGB-1-COLOR-WHITE-primary.png"}
+      {
+        "file": "logo/logo-white.png",
+        "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/1561421373071-B9SSEDT06LJ4QLXTNQPM/HF-RGB-1-COLOR-WHITE-primary.png"
+      }
     ],
     "about": [
-      {"file": "about/meghan-headshot.jpg", "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/73e384b0-7907-483e-bd49-cb085b2bd0a4/KaraPowersPhotography%2CVirginiaBrandingPhotographer%2CTheHouseFinchBrandSession-16.jpg"}
+      {
+        "file": "about/meghan-headshot.jpg",
+        "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/73e384b0-7907-483e-bd49-cb085b2bd0a4/KaraPowersPhotography%2CVirginiaBrandingPhotographer%2CTheHouseFinchBrandSession-16.jpg"
+      }
     ],
     "team": [
-      {"file": "team/julie.jpg", "name": "Julie"},
-      {"file": "team/lc.jpg", "name": "LC"},
-      {"file": "team/melanie.jpg", "name": "Melanie"},
-      {"file": "team/nicole.jpg", "name": "Nicole"},
-      {"file": "team/marci.jpg", "name": "Marci"},
-      {"file": "team/blythe.jpg", "name": "Blythe"}
+      { "file": "team/julie.jpg", "name": "Julie" },
+      { "file": "team/lc.jpg", "name": "LC" },
+      { "file": "team/melanie.jpg", "name": "Melanie" },
+      { "file": "team/nicole.jpg", "name": "Nicole" },
+      { "file": "team/marci.jpg", "name": "Marci" },
+      { "file": "team/blythe.jpg", "name": "Blythe" }
     ],
     "membership": [
-      {"file": "membership/membership-overview.png", "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/7a22c3f7-ba9e-4c2e-b898-4701ca834249/2.png"},
-      {"file": "membership/membership-icon.png", "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/7688a392-4d53-4dfd-b2af-5a1f6f582e9e/3.png"}
+      {
+        "file": "membership/membership-overview.png",
+        "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/7a22c3f7-ba9e-4c2e-b898-4701ca834249/2.png"
+      },
+      {
+        "file": "membership/membership-icon.png",
+        "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/7688a392-4d53-4dfd-b2af-5a1f6f582e9e/3.png"
+      }
     ],
     "general": [
-      {"file": "donation-guide.png", "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/af573fbb-1a4c-4fbb-abf9-536e63897db1/The+House+Finch+Donation+Guide.png"}
+      {
+        "file": "donation-guide.png",
+        "source": "https://images.squarespace-cdn.com/content/v1/5c8994347a1fbd0fa7c7ee4b/af573fbb-1a4c-4fbb-abf9-536e63897db1/The+House+Finch+Donation+Guide.png"
+      }
     ]
   },
   "images_not_downloaded": [
@@ -85,8 +100,5 @@
     "honeybook_portal": "https://thehousefinch.hbportal.co/public/653fdb67fa3a4e00771fa260",
     "note": "Membership signup goes through HoneyBook"
   },
-  "content_files": [
-    "content/pages.json",
-    "content/blog-posts.json"
-  ]
+  "content_files": ["content/pages.json", "content/blog-posts.json"]
 }

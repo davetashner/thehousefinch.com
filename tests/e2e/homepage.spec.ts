@@ -6,7 +6,9 @@ test.describe('Homepage', () => {
     await page.goto('/');
 
     // Check for main heading
-    await expect(page.getByRole('heading', { name: 'Professional Home Organization' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Professional Home Organization' })
+    ).toBeVisible();
 
     // Check page title
     await expect(page).toHaveTitle(/The House Finch/);

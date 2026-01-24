@@ -118,10 +118,10 @@
       "url": "/giftcards",
       "title": "Gift of Organization",
       "gift_options": [
-        {"name": "The Gift of Organization", "price": "from $200.00"},
-        {"name": "$500 Gift Card", "price": "$500.00"},
-        {"name": "$1,000 Gift Card", "price": "$1,000.00"},
-        {"name": "3 Month Membership", "price": "$1,080.00"}
+        { "name": "The Gift of Organization", "price": "from $200.00" },
+        { "name": "$500 Gift Card", "price": "$500.00" },
+        { "name": "$1,000 Gift Card", "price": "$1,000.00" },
+        { "name": "3 Month Membership", "price": "$1,080.00" }
       ]
     },
     {

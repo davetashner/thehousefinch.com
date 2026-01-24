@@ -4,7 +4,10 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Meet Meghan" description="Meet Meghan Brodie, founder of The House Finch in Richmond, VA. A lifelong organization enthusiast helping families create functional, beautiful spaces.">
+<BaseLayout
+  title="Meet Meghan"
+  description="Meet Meghan Brodie, founder of The House Finch in Richmond, VA. A lifelong organization enthusiast helping families create functional, beautiful spaces."
+>
   <section class="hero" style={`background-image: url('${base}images/about/hero-banner.jpg')`}>
     <div class="hero-overlay">
       <img src={`${base}logo-white.png`} alt="The House Finch" class="hero-logo" />
@@ -26,20 +29,25 @@ const base = import.meta.env.BASE_URL;
           <h1>Meghan Brodie</h1>
 
           <p class="intro">
-            Hi! I'm Meghan, the owner of The House Finch and a lifelong lover of all things organized!
-            My passion for order started early—our family's coat closet was the Tupperware cabinet every
-            time my family couldn't quite keep up with my systems!
+            Hi! I'm Meghan, the owner of The House Finch and a lifelong lover of all things
+            organized! My passion for order started early—our family's coat closet was the
+            Tupperware cabinet every time my family couldn't quite keep up with my systems!
           </p>
 
           <div class="about-image">
-            <img src={`${base}images/about/meghan-with-dog.jpg`} alt="Meghan Brodie with her dog Sadie" class="headshot" />
+            <img
+              src={`${base}images/about/meghan-with-dog.jpg`}
+              alt="Meghan Brodie with her dog Sadie"
+              class="headshot"
+            />
           </div>
 
           <p>
-            I grew up in Hanover, VA, and after graduating from the University of Virginia, I embarked
-            on a journey that took me to stints for careers in marketing, consulting, and eventually
-            teaching. As an elementary school teacher for over six years, I adored shaping young minds,
-            but it was during a summer break that I found my true calling: organizing!
+            I grew up in Hanover, VA, and after graduating from the University of Virginia, I
+            embarked on a journey that took me to stints for careers in marketing, consulting, and
+            eventually teaching. As an elementary school teacher for over six years, I adored
+            shaping young minds, but it was during a summer break that I found my true calling:
+            organizing!
           </p>
 
           <p>
