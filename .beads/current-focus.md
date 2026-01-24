@@ -1,6 +1,6 @@
 # Current Focus
 
-## Session: 2026-01-24
+## Session: 2026-01-23
 
 ### Project Overview
 Migrating thehousefinch.com from Squarespace to AWS with:
@@ -10,17 +10,10 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 - CRM and invoicing system
 - Integration with Connectteams
 
-### Deployment URLs
-| Environment | URL | Notes |
-|-------------|-----|-------|
-| **Production** | https://d1xo0mwkpss7h6.cloudfront.net | Deploys on merge to main |
-| **Staging** | https://dqgzrfwp2k9hb.cloudfront.net/pr-{N}/index.html | Deploys for each PR |
-
 ### Backlog Status
-- **Total Issues**: 61
-- **Open**: 52
-- **Closed**: 9
-- **Ready to Work**: 7 ADRs remaining
+- **Total Issues**: 58
+- **Open**: 58
+- **Ready to Work**: 9 ADRs + infrastructure setup
 
 ### Recommended Next Items
 
@@ -30,22 +23,13 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 3. **ADR-003: Payment/Checkout** (thehousefinch.com-jvy) - Stripe integration approach
 4. **ADR-004: Scheduling Platform** (thehousefinch.com-pap) - Calendly configuration
 5. **ADR-009: Testing Strategy** (thehousefinch.com-glo) - Unit, E2E, accessibility testing
-6. **Extract assets from Squarespace** (thehousefinch.com-p5j) - Can start in parallel
+6. **Set up isolated AWS account** (thehousefinch.com-8oj) - Can start in parallel
+7. **Extract assets from Squarespace** (thehousefinch.com-p5j) - Can start in parallel
 
-### Completed This Session
-- [x] AWS Organizations setup (management account + member accounts)
-- [x] AWS account for thehousefinch.com (via Organizations)
-- [x] IAM Identity Center (SSO) for account access
-- [x] CloudFormation infrastructure (S3 + CloudFront)
-- [x] CI/CD pipeline with infrastructure deployment
-- [x] Production deployment working
-- [x] Staging deployment working (PR previews)
-- [x] ADR-010: Infrastructure Deployment Strategy
-- [x] ADR-011: CloudFormation Stack Pattern
-
-### Previously Completed
+### Completed
 - [x] GitHub repository created and pushed
 - [x] Branch protection enabled (PRs required, squash only)
+- [x] CI/CD pipeline configured
 - [x] Secret scanning enabled (gitleaks + pre-commit hooks)
 - [x] Dependabot configured for dependency updates
 - [x] Cleanup workflows for staging and artifacts
@@ -53,7 +37,6 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 ### Not Ready Yet
 - All Phase 1 implementation tasks (blocked by ADRs)
 - Phase 2-4 (blocked by Phase 1)
-- Custom domain setup (requires DNS cutover decision)
 
 ### Open Questions
 - Invoice reminder interval (X days) - ask client
@@ -64,9 +47,3 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 - Trunk-based development
 - PR → Staging preview → Squash merge to main → Production
 - All merges require CI to pass
-
-### Infrastructure Notes
-- **CloudFormation Stack**: `thehousefinch-website`
-- **Template**: `infrastructure/cloudformation.yml`
-- **AWS Region**: us-east-1
-- **IAM User for CI**: `github-actions-deploy` (in housefinch account)
