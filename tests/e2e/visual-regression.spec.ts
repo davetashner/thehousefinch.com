@@ -15,9 +15,9 @@ import { test, expect } from '@playwright/test';
  * Update snapshots with: npx playwright test visual-regression --update-snapshots
  */
 
-// Use relative paths (not starting with /) to correctly resolve with subdirectory baseURL (e.g., /pr-29/)
+// Use relative paths with explicit index.html for home since CloudFront doesn't auto-serve index.html for subdirectories
 const PAGES = [
-  { path: '.', name: 'home' },
+  { path: './index.html', name: 'home' },
   { path: './about', name: 'about' },
   { path: './team', name: 'meet-the-team' },
   { path: './process', name: 'process' },

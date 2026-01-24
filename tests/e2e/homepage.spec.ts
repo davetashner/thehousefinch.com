@@ -3,8 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Homepage', () => {
   test('should display the homepage', async ({ page }) => {
-    // Use '.' instead of '/' to correctly resolve relative to baseURL with subdirectory paths (e.g., /pr-29/)
-    await page.goto('.');
+    // Navigate to index.html explicitly since CloudFront doesn't auto-serve index.html for subdirectories
+    await page.goto('./index.html');
 
     // Check for main heading
     await expect(
@@ -16,8 +16,8 @@ test.describe('Homepage', () => {
   });
 
   test('should have navigation', async ({ page }) => {
-    // Use '.' instead of '/' to correctly resolve relative to baseURL with subdirectory paths
-    await page.goto('.');
+    // Navigate to index.html explicitly since CloudFront doesn't auto-serve index.html for subdirectories
+    await page.goto('./index.html');
 
     // Check for navigation
     const nav = page.locator('nav');
@@ -28,8 +28,8 @@ test.describe('Homepage', () => {
   });
 
   test('should have no accessibility violations', async ({ page }) => {
-    // Use '.' instead of '/' to correctly resolve relative to baseURL with subdirectory paths
-    await page.goto('.');
+    // Navigate to index.html explicitly since CloudFront doesn't auto-serve index.html for subdirectories
+    await page.goto('./index.html');
 
     const accessibilityResults = await new AxeBuilder({ page }).analyze();
 
