@@ -1,0 +1,322 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const signupUrl = 'https://thehousefinch.hbportal.co/public/653fdb67fa3a4e00771fa260';
+---
+
+<BaseLayout title="Membership" description="The House Finch Monthly Membership - 4 hours of professional organizing each month at a discounted rate with priority booking.">
+  <section class="hero">
+    <div class="container">
+      <h1>Membership</h1>
+      <p class="subtitle">The House Finch Monthly Membership</p>
+    </div>
+  </section>
+
+  <section class="value-prop section">
+    <div class="container">
+      <div class="value-prop-content">
+        <div class="value-prop-image">
+          <img src={`${base}images/membership/membership-icon.png`} alt="The House Finch Membership" width="200" height="200" />
+        </div>
+        <div class="value-prop-text">
+          <h2>Consistent Organization, Lasting Results</h2>
+          <p class="lead">
+            Keep your spaces organized year-round with our monthly membership program.
+            Four hours of professional organizing every month helps you maintain the
+            order you deserve.
+          </p>
+          <p>
+            Whether you need ongoing support to keep clutter at bay or want regular
+            help tackling seasonal projects, our membership ensures your home stays
+            a tidy nest all year long.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing section section-alt">
+    <div class="container text-center">
+      <div class="price-card">
+        <h2>Monthly Membership</h2>
+        <div class="price">
+          <span class="amount">$360</span>
+          <span class="period">/month</span>
+        </div>
+        <p class="price-detail">4 hours of professional organizing</p>
+        <p class="discount-badge">10% off standard rates</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits section">
+    <div class="container">
+      <h2 class="text-center">Membership Benefits</h2>
+      <ul class="benefits-list">
+        <li class="benefit-item">
+          <span class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="benefit-content">
+            <strong>Four hours of professional organizing each month</strong>
+            <p>Hands-on organization service to keep your spaces in order</p>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="benefit-content">
+            <strong>10% discounted rate</strong>
+            <p>Save on every session compared to standard booking rates</p>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="benefit-content">
+            <strong>Priority booking</strong>
+            <p>Get first access to available appointment times</p>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="benefit-content">
+            <strong>2-hour mini-sessions</strong>
+            <p>Split your monthly hours into smaller sessions for flexibility</p>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="benefit-content">
+            <strong>Donation bag pickup</strong>
+            <p>We handle taking your donation items to local charities</p>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="benefit-content">
+            <strong>Priority for holiday decor</strong>
+            <p>Get help with seasonal decorating before the rush</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta section section-alt">
+    <div class="container text-center">
+      <h2>Ready to Join?</h2>
+      <p>Start your membership today and enjoy consistent, high-value organizing service every month.</p>
+      <a href={signupUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+        Sign Up Now
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background-color: var(--color-primary);
+    color: white;
+    text-align: center;
+    padding: calc(80px + var(--spacing-xl)) 0 var(--spacing-xl);
+  }
+
+  .hero h1 {
+    color: white;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .subtitle {
+    font-family: var(--font-family-heading);
+    font-size: 1.25rem;
+    font-style: italic;
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  .value-prop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-lg);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .value-prop-image img {
+    max-width: 150px;
+    height: auto;
+  }
+
+  .value-prop-text .lead {
+    font-family: var(--font-family-heading);
+    font-size: 1.25rem;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .value-prop-text p {
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+
+  .value-prop-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .price-card {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .price-card h2 {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .price {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .price .amount {
+    font-family: var(--font-family-heading);
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .price .period {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+  }
+
+  .price-detail {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .discount-badge {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .benefits h2 {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .benefit-item:last-child {
+    border-bottom: none;
+  }
+
+  .benefit-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+
+  .benefit-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .benefit-content strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-primary);
+  }
+
+  .benefit-content p {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: 0.9375rem;
+  }
+
+  .cta h2 {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .cta p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta .btn {
+    font-size: 1rem;
+    padding: 1rem 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding: calc(90px + var(--spacing-xl)) 0 var(--spacing-xl);
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+    }
+
+    .value-prop-content {
+      flex-direction: row;
+      text-align: left;
+      gap: var(--spacing-xl);
+    }
+
+    .value-prop-image img {
+      max-width: 200px;
+    }
+
+    .value-prop-text .lead {
+      font-size: 1.375rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      padding: calc(100px + var(--spacing-2xl)) 0 var(--spacing-2xl);
+    }
+  }
+</style>

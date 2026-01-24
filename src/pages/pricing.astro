@@ -1,0 +1,142 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Pricing" description="Professional home organization pricing. $100/hour per organizer with a 4-hour minimum session. Supplies invoiced separately.">
+  <section class="page-header">
+    <div class="container">
+      <h1>Pricing</h1>
+    </div>
+  </section>
+
+  <section class="pricing-main section">
+    <div class="container">
+      <div class="pricing-card">
+        <div class="rate-display">
+          <span class="rate-amount">$100</span>
+          <span class="rate-unit">per hour / per organizer</span>
+        </div>
+
+        <div class="pricing-details">
+          <div class="detail-item">
+            <h2>Minimum Session</h2>
+            <p>4 hours</p>
+          </div>
+
+          <div class="detail-item">
+            <h2>Additional Costs</h2>
+            <p>
+              Cost of supplies (bins, baskets, labels, etc.) are invoiced separately
+              based on items purchased for your project.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section section section-alt">
+    <div class="container text-center">
+      <h2>Ready to Get Organized?</h2>
+      <p>Let us help you create a space you love. Contact us today for a consultation.</p>
+      <a href={`${base}contact`} class="btn btn-primary">Book a Consultation</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    background-color: var(--color-primary);
+    padding: calc(80px + var(--spacing-xl)) 0 var(--spacing-xl);
+    text-align: center;
+  }
+
+  .page-header h1 {
+    color: white;
+    margin: 0;
+  }
+
+  .pricing-card {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .rate-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .rate-amount {
+    font-family: var(--font-family-heading);
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1;
+  }
+
+  .rate-unit {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin-top: var(--spacing-xs);
+  }
+
+  .pricing-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .detail-item {
+    padding: var(--spacing-md);
+    background-color: var(--color-background-alt);
+    border-radius: 4px;
+  }
+
+  .detail-item h2 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .detail-item p {
+    color: var(--color-text-light);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .cta-section h2 {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .cta-section p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (min-width: 768px) {
+    .page-header {
+      padding: calc(90px + var(--spacing-xl)) 0 var(--spacing-xl);
+    }
+
+    .pricing-details {
+      flex-direction: row;
+    }
+
+    .detail-item {
+      flex: 1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-header {
+      padding: calc(100px + var(--spacing-2xl)) 0 var(--spacing-2xl);
+    }
+  }
+</style>
