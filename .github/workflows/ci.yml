@@ -15,6 +15,32 @@ env:
   AWS_REGION: us-east-1
 
 jobs:
+  # Detect what files changed to skip unnecessary deployments
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    outputs:
+      deployable: ${{ steps.filter.outputs.deployable }}
+      infrastructure: ${{ steps.filter.outputs.infrastructure }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check changed files
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            deployable:
+              - 'src/**'
+              - 'public/**'
+              - 'package.json'
+              - 'package-lock.json'
+              - '*.config.*'
+              - 'index.html'
+            infrastructure:
+              - 'infrastructure/**'
+
   build:
     name: Build & Test
     runs-on: ubuntu-latest
@@ -80,12 +106,16 @@ jobs:
           retention-days: 3
           if-no-files-found: warn
 
-  # Deploy infrastructure (idempotent - runs on every deploy)
+  # Deploy infrastructure (idempotent - only if infra or deployable files changed)
   deploy-infrastructure:
     name: Deploy Infrastructure
+    needs: [changes]
     runs-on: ubuntu-latest
-    # Only deploy infra on main branch pushes or if infra files changed in PR
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Only deploy infra on main when infrastructure or deployable files changed
+    if: |
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      (needs.changes.outputs.infrastructure == 'true' || needs.changes.outputs.deployable == 'true')
     outputs:
       production-bucket: ${{ steps.get-outputs.outputs.production-bucket }}
       staging-bucket: ${{ steps.get-outputs.outputs.staging-bucket }}
@@ -142,11 +172,13 @@ jobs:
           echo "- Production URL: $PROD_URL" >> $GITHUB_STEP_SUMMARY
           echo "- Staging URL: $STAGING_URL" >> $GITHUB_STEP_SUMMARY
 
-  # Deploy to staging for PRs
+  # Deploy to staging for PRs (only if deployable files changed)
   deploy-staging:
     name: Deploy to Staging
-    needs: [build]
-    if: github.event_name == 'pull_request'
+    needs: [build, changes]
+    if: |
+      github.event_name == 'pull_request' &&
+      (needs.changes.outputs.infrastructure == 'true' || needs.changes.outputs.deployable == 'true')
     runs-on: ubuntu-latest
     environment:
       name: staging
@@ -231,11 +263,14 @@ jobs:
               body: '🚀 **Staging deployment ready!**\n\nPreview: ${{ steps.deploy.outputs.url }}'
             })
 
-  # Deploy to production on merge to main
+  # Deploy to production on merge to main (only if deployable files changed)
   deploy-production:
     name: Deploy to Production
-    needs: [build, deploy-infrastructure]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [build, changes, deploy-infrastructure]
+    if: |
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      (needs.changes.outputs.infrastructure == 'true' || needs.changes.outputs.deployable == 'true')
     runs-on: ubuntu-latest
     environment:
       name: production
