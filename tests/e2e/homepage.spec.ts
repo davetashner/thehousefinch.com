@@ -6,7 +6,7 @@ test.describe('Homepage', () => {
     await page.goto('/');
 
     // Check for main heading
-    await expect(page.locator('h1')).toContainText('The House Finch');
+    await expect(page.getByRole('heading', { name: 'Professional Home Organization' })).toBeVisible();
 
     // Check page title
     await expect(page).toHaveTitle(/The House Finch/);
@@ -19,8 +19,8 @@ test.describe('Homepage', () => {
     const nav = page.locator('nav');
     await expect(nav).toBeVisible();
 
-    // Check for home link
-    await expect(nav.locator('a[href="/"]')).toBeVisible();
+    // Check for logo link
+    await expect(page.getByRole('link', { name: 'The House Finch - Home' })).toBeVisible();
   });
 
   test('should have no accessibility violations', async ({ page }) => {
