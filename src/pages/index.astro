@@ -1,23 +1,19 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-// import { sanityClient } from 'sanity:client';
-
-// TODO: Fetch homepage content from Sanity once schemas are deployed
-// const homepage = await sanityClient.fetch(`*[_type == "page" && slug.current == "home"][0]`);
 ---
 
 <BaseLayout title="Home" description="Professional home organization in Richmond, VA. Everyone deserves a tidy nest. The House Finch helps clients make the most of their spaces.">
   <section class="hero">
-    <div class="container">
-      <p class="tagline">everyone deserves a tidy nest.</p>
-      <h1>Professional Home Organization</h1>
-      <p class="hero-subtitle">Serving Richmond, VA and surrounding areas</p>
-      <a href="/contact" class="btn btn-primary">Book a Consultation</a>
+    <div class="hero-overlay">
+      <div class="container">
+        <p class="tagline">Professional Home Organizers in Richmond, VA Specializing in Busy Families, Empty Nesters, And Movers. We Have Products For Any Budget. One of RVA's Most Established Professional Organizers.</p>
+      </div>
     </div>
   </section>
 
   <section class="intro section">
     <div class="container text-center">
+      <img src="/images/home/hf-crest.png" alt="The House Finch" class="hf-crest" width="120" height="120" />
       <p class="lead">
         The House Finch helps clients make the most of the areas in which they live and work
         since everyone deserves a tidy nest.
@@ -25,34 +21,62 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       <p>
         We are professional organizers who can help in any room of your home or business.
       </p>
+      <p class="stages-intro">
+        Below are a few stages of life where The House Finch specializes:
+      </p>
     </div>
   </section>
 
-  <section class="services section section-alt">
+  <section class="services section">
     <div class="container">
-      <h2 class="text-center">How We Can Help</h2>
       <div class="services-grid">
-        <div class="service-card">
-          <h3>Busy Family</h3>
-          <p>
-            Whether you want to deal with those messy closets, keep your seasonal kid clothes organized,
-            or need a playroom workover, The House Finch can help.
-          </p>
-        </div>
-        <div class="service-card">
-          <h3>Empty Nesting</h3>
-          <p>
-            Have your children have moved away and left you with loads inside your home? Allow us to
-            help to purpose your spaces in the new life. The House Finch can make room for new hobbies.
-          </p>
-        </div>
-        <div class="service-card">
-          <h3>Moving</h3>
-          <p>
-            Whether you're buying, selling or moving into a new rental, this is the perfect opportunity
-            to assess your belongings and decide what's worth bringing along.
-          </p>
-        </div>
+        <article class="service-card">
+          <img src="/images/home/busy-family.jpg" alt="Organized storage bins for busy families" class="service-image" loading="lazy" />
+          <div class="service-content">
+            <h2>Busy Family</h2>
+            <p>
+              Whether you want to deal with those messy closets, keep your seasonal kid clothes organized,
+              or need a playroom workover, The House Finch can help. Allow us to guide you in
+              optimizing your storage and show you with happy spaces for your family to enjoy.
+            </p>
+            <p>
+              We acknowledge that many of you are fully capable of organizing, but either don't have
+              the time or need a bit of nudging. We're happy to be your motivation.
+            </p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="/images/home/empty-nesting.jpg" alt="Empty nest representing new chapter of life" class="service-image" loading="lazy" />
+          <div class="service-content">
+            <h2>Empty Nesting</h2>
+            <p>
+              Have your children moved away and left you with loads inside your home? Allow us to help
+              to purpose your spaces in the new life. The House Finch can make room for new hobbies,
+              grandchildren, or just give you some more room to breathe easier. We'll help donate
+              and sell any belongings that are no longer needed.
+            </p>
+            <p>
+              Taking time to get organized now will clear your mind to make plans for your future!
+            </p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="/images/home/moving.jpg" alt="Moving boxes being packed" class="service-image" loading="lazy" />
+          <div class="service-content">
+            <h2>Moving</h2>
+            <p>
+              Whether you're buying, selling or moving into a new rental, this is the perfect opportunity
+              to assess your belongings and decide what's worth bringing along. We'll help you sort,
+              purge and do some light packing to help you get ready to make a move.
+            </p>
+            <p>
+              We also love being a part of the "unpacking" process and can help optimize storage areas,
+              getting you settled into your new home quickly.
+            </p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -68,56 +92,84 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
 <style>
   .hero {
-    background-color: var(--color-background-alt);
-    padding: var(--spacing-2xl) 0;
-    text-align: center;
+    background-image: url('/images/home/hero-background.webp');
+    background-size: cover;
+    background-position: center;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-overlay {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: var(--spacing-lg) 0;
   }
 
   .tagline {
     font-family: var(--font-family-heading);
-    font-size: 1.125rem;
+    font-size: 0.875rem;
     font-style: italic;
     color: var(--color-text-light);
-    margin-bottom: var(--spacing-sm);
+    text-align: center;
+    margin: 0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
   }
 
-  .hero h1 {
-    margin-bottom: var(--spacing-sm);
+  .intro {
+    padding-top: var(--spacing-xl);
   }
 
-  .hero-subtitle {
-    font-size: 1.125rem;
-    color: var(--color-text-light);
-    margin-bottom: var(--spacing-lg);
+  .hf-crest {
+    margin: 0 auto var(--spacing-lg);
   }
 
   .lead {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     line-height: 1.7;
-    max-width: 700px;
+    max-width: 650px;
     margin: 0 auto var(--spacing-md);
+  }
+
+  .stages-intro {
+    font-style: italic;
+    color: var(--color-text-light);
+    margin-top: var(--spacing-lg);
   }
 
   .services-grid {
     display: grid;
-    gap: var(--spacing-lg);
-    margin-top: var(--spacing-lg);
+    gap: var(--spacing-xl);
   }
 
   .service-card {
-    background: white;
-    padding: var(--spacing-lg);
-    border-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: grid;
+    gap: var(--spacing-md);
   }
 
-  .service-card h3 {
+  .service-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .service-content h2 {
+    font-size: 1.5rem;
     margin-bottom: var(--spacing-sm);
   }
 
-  .service-card p {
-    margin-bottom: 0;
+  .service-content p {
     color: var(--color-text-light);
+    line-height: 1.7;
+  }
+
+  .service-content p:last-child {
+    margin-bottom: 0;
   }
 
   .cta {
@@ -147,11 +199,38 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
   @media (min-width: 768px) {
     .hero {
-      padding: var(--spacing-2xl) 0 calc(var(--spacing-2xl) * 1.5);
+      min-height: 350px;
     }
 
-    .services-grid {
-      grid-template-columns: repeat(3, 1fr);
+    .tagline {
+      font-size: 1rem;
+    }
+
+    .lead {
+      font-size: 1.25rem;
+    }
+
+    .service-card {
+      grid-template-columns: 300px 1fr;
+      align-items: start;
+    }
+
+    .service-image {
+      height: 200px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: 400px;
+    }
+
+    .service-card {
+      grid-template-columns: 350px 1fr;
+    }
+
+    .service-image {
+      height: 220px;
     }
   }
 </style>
