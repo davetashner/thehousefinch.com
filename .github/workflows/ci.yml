@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+env:
+  STACK_NAME: thehousefinch-website
+  AWS_REGION: us-east-1
+
 jobs:
   build:
     name: Build & Test
@@ -62,15 +66,76 @@ jobs:
         with:
           name: build
           path: dist/
-          retention-days: 3  # Short retention - we deploy immediately
+          retention-days: 3
           if-no-files-found: warn
 
-  # Deploy preview environment for PRs
+  # Deploy infrastructure (idempotent - runs on every deploy)
+  deploy-infrastructure:
+    name: Deploy Infrastructure
+    runs-on: ubuntu-latest
+    # Only deploy infra on main branch pushes or if infra files changed in PR
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    outputs:
+      production-bucket: ${{ steps.get-outputs.outputs.production-bucket }}
+      staging-bucket: ${{ steps.get-outputs.outputs.staging-bucket }}
+      production-distribution-id: ${{ steps.get-outputs.outputs.production-distribution-id }}
+      staging-distribution-id: ${{ steps.get-outputs.outputs.staging-distribution-id }}
+      production-url: ${{ steps.get-outputs.outputs.production-url }}
+      staging-url: ${{ steps.get-outputs.outputs.staging-url }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy CloudFormation stack
+        run: |
+          aws cloudformation deploy \
+            --template-file infrastructure/cloudformation.yml \
+            --stack-name ${{ env.STACK_NAME }} \
+            --no-fail-on-empty-changeset \
+            --tags Project=thehousefinch
+
+      - name: Get stack outputs
+        id: get-outputs
+        run: |
+          # Get all outputs from the stack
+          OUTPUTS=$(aws cloudformation describe-stacks \
+            --stack-name ${{ env.STACK_NAME }} \
+            --query 'Stacks[0].Outputs' \
+            --output json)
+
+          # Extract individual values
+          PROD_BUCKET=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="ProductionBucketName") | .OutputValue')
+          STAGING_BUCKET=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingBucketName") | .OutputValue')
+          PROD_DIST_ID=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="ProductionDistributionId") | .OutputValue')
+          STAGING_DIST_ID=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingDistributionId") | .OutputValue')
+          PROD_URL=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="ProductionUrl") | .OutputValue')
+          STAGING_URL=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingUrl") | .OutputValue')
+
+          echo "production-bucket=$PROD_BUCKET" >> $GITHUB_OUTPUT
+          echo "staging-bucket=$STAGING_BUCKET" >> $GITHUB_OUTPUT
+          echo "production-distribution-id=$PROD_DIST_ID" >> $GITHUB_OUTPUT
+          echo "staging-distribution-id=$STAGING_DIST_ID" >> $GITHUB_OUTPUT
+          echo "production-url=$PROD_URL" >> $GITHUB_OUTPUT
+          echo "staging-url=$STAGING_URL" >> $GITHUB_OUTPUT
+
+          echo "### Infrastructure Outputs" >> $GITHUB_STEP_SUMMARY
+          echo "- Production Bucket: \`$PROD_BUCKET\`" >> $GITHUB_STEP_SUMMARY
+          echo "- Staging Bucket: \`$STAGING_BUCKET\`" >> $GITHUB_STEP_SUMMARY
+          echo "- Production URL: $PROD_URL" >> $GITHUB_STEP_SUMMARY
+          echo "- Staging URL: $STAGING_URL" >> $GITHUB_STEP_SUMMARY
+
+  # Deploy to staging for PRs
   deploy-staging:
     name: Deploy to Staging
     needs: [build]
-    # Only deploy if PR and there's actually something to deploy
-    if: github.event_name == 'pull_request' && needs.build.result == 'success'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: staging
@@ -79,7 +144,18 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Check for build artifacts
+        id: check-artifacts
+        run: |
+          if [ -f package.json ]; then
+            echo "has_artifacts=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_artifacts=false" >> $GITHUB_OUTPUT
+            echo "⚠️ No build artifacts expected (early project phase)"
+          fi
+
       - name: Download build artifacts
+        if: steps.check-artifacts.outputs.has_artifacts == 'true'
         uses: actions/download-artifact@v4
         with:
           name: build
@@ -90,19 +166,49 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Get infrastructure outputs
+        id: infra
+        run: |
+          # Check if stack exists
+          if ! aws cloudformation describe-stacks --stack-name ${{ env.STACK_NAME }} &>/dev/null; then
+            echo "⚠️ Infrastructure stack not deployed yet. Skipping staging deployment."
+            echo "stack_exists=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          echo "stack_exists=true" >> $GITHUB_OUTPUT
+
+          OUTPUTS=$(aws cloudformation describe-stacks \
+            --stack-name ${{ env.STACK_NAME }} \
+            --query 'Stacks[0].Outputs' \
+            --output json)
+
+          STAGING_BUCKET=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingBucketName") | .OutputValue')
+          STAGING_URL=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingDistributionDomain") | .OutputValue')
+
+          echo "staging-bucket=$STAGING_BUCKET" >> $GITHUB_OUTPUT
+          echo "staging-url=$STAGING_URL" >> $GITHUB_OUTPUT
+
+      - name: Create placeholder if no build
+        if: steps.check-artifacts.outputs.has_artifacts == 'false' && steps.infra.outputs.stack_exists == 'true'
+        run: |
+          mkdir -p dist
+          echo "<!DOCTYPE html><html><head><title>Coming Soon</title></head><body><h1>The House Finch</h1><p>Site under construction - PR #${{ github.event.pull_request.number }}</p></body></html>" > dist/index.html
 
       - name: Deploy to staging
         id: deploy
+        if: steps.infra.outputs.stack_exists == 'true'
         run: |
-          # Deploy to S3 staging bucket with PR number prefix
           PR_NUMBER=${{ github.event.pull_request.number }}
-          aws s3 sync dist/ s3://${{ vars.STAGING_BUCKET }}/pr-${PR_NUMBER}/ --delete
+          aws s3 sync dist/ s3://${{ steps.infra.outputs.staging-bucket }}/pr-${PR_NUMBER}/ --delete
 
-          # Output the staging URL
-          echo "url=https://staging.thehousefinch.com/pr-${PR_NUMBER}/" >> $GITHUB_OUTPUT
+          STAGING_URL="https://${{ steps.infra.outputs.staging-url }}/pr-${PR_NUMBER}/"
+          echo "url=$STAGING_URL" >> $GITHUB_OUTPUT
 
       - name: Comment PR with staging URL
+        if: steps.infra.outputs.stack_exists == 'true'
         uses: actions/github-script@v7
         with:
           script: |
@@ -116,39 +222,78 @@ jobs:
   # Deploy to production on merge to main
   deploy-production:
     name: Deploy to Production
-    needs: [build]
+    needs: [build, deploy-infrastructure]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://thehousefinch.com
+      url: ${{ needs.deploy-infrastructure.outputs.production-url }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Check for build artifacts
+        id: check-artifacts
+        run: |
+          if [ -f package.json ]; then
+            echo "has_artifacts=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_artifacts=false" >> $GITHUB_OUTPUT
+            echo "⚠️ No build artifacts expected (early project phase)"
+          fi
+
       - name: Download build artifacts
+        if: steps.check-artifacts.outputs.has_artifacts == 'true'
         uses: actions/download-artifact@v4
         with:
           name: build
           path: dist/
+
+      - name: Create placeholder if no build
+        if: steps.check-artifacts.outputs.has_artifacts == 'false'
+        run: |
+          mkdir -p dist
+          cat > dist/index.html << 'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>The House Finch - Coming Soon</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <style>
+              body { font-family: system-ui, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #f5f5f5; }
+              .container { text-align: center; padding: 2rem; }
+              h1 { color: #333; }
+              p { color: #666; }
+            </style>
+          </head>
+          <body>
+            <div class="container">
+              <h1>The House Finch</h1>
+              <p>Our new website is coming soon!</p>
+            </div>
+          </body>
+          </html>
+          EOF
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
+          aws-region: ${{ env.AWS_REGION }}
 
       - name: Deploy to production
         run: |
-          # Deploy to production S3 bucket
-          aws s3 sync dist/ s3://${{ vars.PRODUCTION_BUCKET }}/ --delete
+          aws s3 sync dist/ s3://${{ needs.deploy-infrastructure.outputs.production-bucket }}/ --delete
 
-          # Invalidate CloudFront cache
+      - name: Invalidate CloudFront cache
+        run: |
           aws cloudfront create-invalidation \
-            --distribution-id ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }} \
+            --distribution-id ${{ needs.deploy-infrastructure.outputs.production-distribution-id }} \
             --paths "/*"
 
-      - name: Notify deployment
+      - name: Deployment summary
         run: |
-          echo "✅ Deployed to production: https://thehousefinch.com"
+          echo "### Production Deployment Complete" >> $GITHUB_STEP_SUMMARY
+          echo "- URL: ${{ needs.deploy-infrastructure.outputs.production-url }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Bucket: \`${{ needs.deploy-infrastructure.outputs.production-bucket }}\`" >> $GITHUB_STEP_SUMMARY
