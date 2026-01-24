@@ -202,7 +202,7 @@ jobs:
         if: steps.check-artifacts.outputs.has_artifacts == 'false' && steps.infra.outputs.stack_exists == 'true'
         run: |
           mkdir -p dist
-          echo "<!DOCTYPE html><html><head><title>Coming Soon</title></head><body><h1>The House Finch</h1><p>Site under construction - PR #${{ github.event.pull_request.number }}</p></body></html>" > dist/index.html
+          echo "<!DOCTYPE html><html><head><title>Staging Preview</title></head><body><h1>The House Finch</h1><p>Staging preview for PR #${{ github.event.pull_request.number }}</p></body></html>" > dist/index.html
 
       - name: Deploy to staging
         id: deploy
