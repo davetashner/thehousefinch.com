@@ -32,7 +32,7 @@ feature-branch → PR → staging preview → merge to main → production
 4. **CI runs automatically**:
    - ✅ Build & tests
    - ✅ Security scans (secrets, dependencies)
-   - ✅ Deploy to staging preview (`staging.thehousefinch.com/pr-123/`)
+   - ✅ Deploy to staging preview (link posted as PR comment)
 
 5. **Review and merge**:
    - Get approval
@@ -50,8 +50,16 @@ feature-branch → PR → staging preview → merge to main → production
 
 | Environment | URL | Trigger |
 |-------------|-----|---------|
-| Staging | `staging.thehousefinch.com/pr-{number}/` | PR opened/updated |
-| Production | `thehousefinch.com` | Merge to `main` |
+| Staging | CloudFront: `dqgzrfwp2k9hb.cloudfront.net/pr-{N}/index.html` | PR opened/updated |
+| Production | CloudFront: `d1xo0mwkpss7h6.cloudfront.net` | Merge to `main` |
+
+> **Note**: Custom domain (`thehousefinch.com`) will be configured after DNS cutover.
+
+### Testing Deployments
+
+**Staging**: When you open a PR, a staging preview is automatically deployed. The bot will comment on your PR with the preview URL.
+
+**Production**: After merging to `main`, the site deploys to production within 2-3 minutes. Check the GitHub Actions workflow for status.
 
 ### Protected Branch Rules
 
