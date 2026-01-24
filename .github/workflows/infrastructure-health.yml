@@ -1,0 +1,341 @@
+name: Infrastructure Health
+
+on:
+  schedule:
+    - cron: '0 6 * * *'    # Daily at 6 AM UTC
+    - cron: '0 6 * * 0'    # Weekly on Sunday for Lighthouse
+  workflow_dispatch:
+    inputs:
+      run_lighthouse:
+        description: 'Run Lighthouse audit'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  STACK_NAME: thehousefinch-website
+  AWS_REGION: us-east-1
+
+jobs:
+  # Detect CloudFormation drift
+  drift-detection:
+    name: CloudFormation Drift Detection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Check if stack exists
+        id: check-stack
+        run: |
+          if aws cloudformation describe-stacks --stack-name ${{ env.STACK_NAME }} &>/dev/null; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "::warning::Stack ${{ env.STACK_NAME }} does not exist"
+          fi
+
+      - name: Initiate drift detection
+        if: steps.check-stack.outputs.exists == 'true'
+        id: detect
+        run: |
+          DETECTION_ID=$(aws cloudformation detect-stack-drift \
+            --stack-name ${{ env.STACK_NAME }} \
+            --query 'StackDriftDetectionId' \
+            --output text)
+          echo "detection_id=$DETECTION_ID" >> $GITHUB_OUTPUT
+
+      - name: Wait for drift detection
+        if: steps.check-stack.outputs.exists == 'true'
+        run: |
+          echo "Waiting for drift detection to complete..."
+          for i in {1..30}; do
+            STATUS=$(aws cloudformation describe-stack-drift-detection-status \
+              --stack-drift-detection-id ${{ steps.detect.outputs.detection_id }} \
+              --query 'DetectionStatus' \
+              --output text)
+
+            if [ "$STATUS" = "DETECTION_COMPLETE" ]; then
+              echo "Drift detection complete"
+              break
+            elif [ "$STATUS" = "DETECTION_FAILED" ]; then
+              echo "::error::Drift detection failed"
+              exit 1
+            fi
+
+            echo "Status: $STATUS, waiting..."
+            sleep 10
+          done
+
+      - name: Check drift status
+        if: steps.check-stack.outputs.exists == 'true'
+        run: |
+          DRIFT_STATUS=$(aws cloudformation describe-stack-drift-detection-status \
+            --stack-drift-detection-id ${{ steps.detect.outputs.detection_id }} \
+            --query 'StackDriftStatus' \
+            --output text)
+
+          echo "### CloudFormation Drift Detection" >> $GITHUB_STEP_SUMMARY
+          echo "- Stack: \`${{ env.STACK_NAME }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "- Drift Status: **$DRIFT_STATUS**" >> $GITHUB_STEP_SUMMARY
+
+          if [ "$DRIFT_STATUS" = "DRIFTED" ]; then
+            echo "::warning::Stack has drifted from template"
+
+            # Get drifted resources
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "#### Drifted Resources" >> $GITHUB_STEP_SUMMARY
+            aws cloudformation describe-stack-resource-drifts \
+              --stack-name ${{ env.STACK_NAME }} \
+              --stack-resource-drift-status-filters MODIFIED DELETED \
+              --query 'StackResourceDrifts[*].[LogicalResourceId,ResourceType,StackResourceDriftStatus]' \
+              --output table >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No drift detected"
+          fi
+
+  # Monitor SSL certificate expiry
+  ssl-monitoring:
+    name: SSL Certificate Monitoring
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Get CloudFront domains
+        id: domains
+        run: |
+          # Check if stack exists
+          if ! aws cloudformation describe-stacks --stack-name ${{ env.STACK_NAME }} &>/dev/null; then
+            echo "::warning::Stack not found, skipping SSL check"
+            echo "skip=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          echo "skip=false" >> $GITHUB_OUTPUT
+
+          OUTPUTS=$(aws cloudformation describe-stacks \
+            --stack-name ${{ env.STACK_NAME }} \
+            --query 'Stacks[0].Outputs' \
+            --output json)
+
+          PROD_DOMAIN=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="ProductionDistributionDomain") | .OutputValue')
+          STAGING_DOMAIN=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingDistributionDomain") | .OutputValue')
+
+          echo "production_domain=$PROD_DOMAIN" >> $GITHUB_OUTPUT
+          echo "staging_domain=$STAGING_DOMAIN" >> $GITHUB_OUTPUT
+
+      - name: Check SSL certificates
+        if: steps.domains.outputs.skip != 'true'
+        run: |
+          check_ssl() {
+            local domain=$1
+            local env_name=$2
+
+            if [ -z "$domain" ] || [ "$domain" = "null" ]; then
+              echo "::warning::No domain found for $env_name"
+              return
+            fi
+
+            # Get certificate expiry date
+            EXPIRY=$(echo | openssl s_client -servername "$domain" -connect "$domain:443" 2>/dev/null | \
+              openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+
+            if [ -z "$EXPIRY" ]; then
+              echo "::warning::Could not retrieve certificate for $domain"
+              return
+            fi
+
+            # Calculate days until expiry
+            EXPIRY_EPOCH=$(date -d "$EXPIRY" +%s 2>/dev/null || date -j -f "%b %d %T %Y %Z" "$EXPIRY" +%s 2>/dev/null)
+            NOW_EPOCH=$(date +%s)
+            DAYS_LEFT=$(( ($EXPIRY_EPOCH - $NOW_EPOCH) / 86400 ))
+
+            echo "- **$env_name** ($domain): $DAYS_LEFT days until expiry ($EXPIRY)" >> $GITHUB_STEP_SUMMARY
+
+            if [ $DAYS_LEFT -lt 30 ]; then
+              echo "::warning::$env_name certificate expires in $DAYS_LEFT days"
+            elif [ $DAYS_LEFT -lt 7 ]; then
+              echo "::error::$env_name certificate expires in $DAYS_LEFT days - URGENT"
+            fi
+          }
+
+          echo "### SSL Certificate Status" >> $GITHUB_STEP_SUMMARY
+          check_ssl "${{ steps.domains.outputs.production_domain }}" "Production"
+          check_ssl "${{ steps.domains.outputs.staging_domain }}" "Staging"
+
+  # Check endpoint health
+  endpoint-health:
+    name: Endpoint Health Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Get endpoints
+        id: endpoints
+        run: |
+          # Check if stack exists
+          if ! aws cloudformation describe-stacks --stack-name ${{ env.STACK_NAME }} &>/dev/null; then
+            echo "::warning::Stack not found, skipping health check"
+            echo "skip=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          echo "skip=false" >> $GITHUB_OUTPUT
+
+          OUTPUTS=$(aws cloudformation describe-stacks \
+            --stack-name ${{ env.STACK_NAME }} \
+            --query 'Stacks[0].Outputs' \
+            --output json)
+
+          PROD_URL=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="ProductionUrl") | .OutputValue')
+          STAGING_URL=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingUrl") | .OutputValue')
+
+          echo "production_url=$PROD_URL" >> $GITHUB_OUTPUT
+          echo "staging_url=$STAGING_URL" >> $GITHUB_OUTPUT
+
+      - name: Health check endpoints
+        if: steps.endpoints.outputs.skip != 'true'
+        run: |
+          check_endpoint() {
+            local url=$1
+            local env_name=$2
+
+            if [ -z "$url" ] || [ "$url" = "null" ]; then
+              echo "::warning::No URL found for $env_name"
+              return
+            fi
+
+            # HTTP smoke test
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$url")
+            RESPONSE_TIME=$(curl -s -o /dev/null -w "%{time_total}" --max-time 30 "$url")
+
+            echo "- **$env_name** ($url):" >> $GITHUB_STEP_SUMMARY
+            echo "  - HTTP Status: $HTTP_STATUS" >> $GITHUB_STEP_SUMMARY
+            echo "  - Response Time: ${RESPONSE_TIME}s" >> $GITHUB_STEP_SUMMARY
+
+            if [ "$HTTP_STATUS" != "200" ]; then
+              echo "::error::$env_name returned HTTP $HTTP_STATUS"
+              return 1
+            fi
+
+            # Check security headers
+            HEADERS=$(curl -sI --max-time 30 "$url")
+
+            if echo "$HEADERS" | grep -qi "strict-transport-security"; then
+              echo "  - HSTS: Present" >> $GITHUB_STEP_SUMMARY
+            else
+              echo "  - HSTS: Missing" >> $GITHUB_STEP_SUMMARY
+              echo "::warning::$env_name missing HSTS header"
+            fi
+
+            if echo "$HEADERS" | grep -qi "x-content-type-options"; then
+              echo "  - X-Content-Type-Options: Present" >> $GITHUB_STEP_SUMMARY
+            else
+              echo "  - X-Content-Type-Options: Missing" >> $GITHUB_STEP_SUMMARY
+            fi
+          }
+
+          echo "### Endpoint Health Check" >> $GITHUB_STEP_SUMMARY
+          check_endpoint "${{ steps.endpoints.outputs.production_url }}" "Production"
+          check_endpoint "${{ steps.endpoints.outputs.staging_url }}" "Staging"
+
+  # Lighthouse performance audit (weekly or manual)
+  lighthouse-audit:
+    name: Lighthouse Performance Audit
+    runs-on: ubuntu-latest
+    # Only run on weekly schedule (Sunday) or manual trigger with lighthouse enabled
+    if: github.event.schedule == '0 6 * * 0' || github.event.inputs.run_lighthouse == 'true'
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Get production URL
+        id: url
+        run: |
+          # Check if stack exists
+          if ! aws cloudformation describe-stacks --stack-name ${{ env.STACK_NAME }} &>/dev/null; then
+            echo "::warning::Stack not found, skipping Lighthouse"
+            echo "skip=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          echo "skip=false" >> $GITHUB_OUTPUT
+
+          PROD_URL=$(aws cloudformation describe-stacks \
+            --stack-name ${{ env.STACK_NAME }} \
+            --query 'Stacks[0].Outputs[?OutputKey==`ProductionUrl`].OutputValue' \
+            --output text)
+
+          echo "production_url=$PROD_URL" >> $GITHUB_OUTPUT
+
+      - name: Setup Node.js
+        if: steps.url.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Lighthouse
+        if: steps.url.outputs.skip != 'true'
+        run: npm install -g lighthouse
+
+      - name: Run Lighthouse audit
+        if: steps.url.outputs.skip != 'true'
+        run: |
+          lighthouse "${{ steps.url.outputs.production_url }}" \
+            --output=json \
+            --output-path=./lighthouse-report.json \
+            --chrome-flags="--headless --no-sandbox" \
+            --only-categories=performance,accessibility,best-practices,seo
+
+      - name: Parse and report results
+        if: steps.url.outputs.skip != 'true'
+        run: |
+          PERF=$(jq '.categories.performance.score * 100' lighthouse-report.json)
+          A11Y=$(jq '.categories.accessibility.score * 100' lighthouse-report.json)
+          BP=$(jq '.categories["best-practices"].score * 100' lighthouse-report.json)
+          SEO=$(jq '.categories.seo.score * 100' lighthouse-report.json)
+
+          echo "### Lighthouse Audit Results" >> $GITHUB_STEP_SUMMARY
+          echo "| Category | Score |" >> $GITHUB_STEP_SUMMARY
+          echo "|----------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Performance | ${PERF}% |" >> $GITHUB_STEP_SUMMARY
+          echo "| Accessibility | ${A11Y}% |" >> $GITHUB_STEP_SUMMARY
+          echo "| Best Practices | ${BP}% |" >> $GITHUB_STEP_SUMMARY
+          echo "| SEO | ${SEO}% |" >> $GITHUB_STEP_SUMMARY
+
+          # Warn if any score is below threshold
+          if (( $(echo "$PERF < 80" | bc -l) )); then
+            echo "::warning::Performance score ($PERF%) is below 80%"
+          fi
+          if (( $(echo "$A11Y < 90" | bc -l) )); then
+            echo "::warning::Accessibility score ($A11Y%) is below 90%"
+          fi
+
+      - name: Upload Lighthouse report
+        if: steps.url.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: lighthouse-report.json
+          retention-days: 30

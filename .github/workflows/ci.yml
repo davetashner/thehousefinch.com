@@ -15,6 +15,19 @@ env:
   AWS_REGION: us-east-1
 
 jobs:
+  # Validate CloudFormation template before deployment
+  validate-infrastructure:
+    name: Validate CloudFormation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Lint CloudFormation template
+        uses: scottbrenner/cfn-lint-action@v2
+        with:
+          args: infrastructure/cloudformation.yml
+
   # Detect what files changed to skip unnecessary deployments
   changes:
     name: Detect Changes
@@ -109,7 +122,7 @@ jobs:
   # Deploy infrastructure (idempotent - only if infra or deployable files changed)
   deploy-infrastructure:
     name: Deploy Infrastructure
-    needs: [changes]
+    needs: [changes, validate-infrastructure]
     runs-on: ubuntu-latest
     # Only deploy infra on main when infrastructure or deployable files changed
     if: |
@@ -344,3 +357,144 @@ jobs:
           echo "### Production Deployment Complete" >> $GITHUB_STEP_SUMMARY
           echo "- URL: ${{ needs.deploy-infrastructure.outputs.production-url }}" >> $GITHUB_STEP_SUMMARY
           echo "- Bucket: \`${{ needs.deploy-infrastructure.outputs.production-bucket }}\`" >> $GITHUB_STEP_SUMMARY
+
+  # Validate staging deployment
+  validate-staging:
+    name: Validate Staging
+    needs: [deploy-staging]
+    if: always() && needs.deploy-staging.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Get staging URL
+        id: url
+        run: |
+          OUTPUTS=$(aws cloudformation describe-stacks \
+            --stack-name ${{ env.STACK_NAME }} \
+            --query 'Stacks[0].Outputs' \
+            --output json)
+
+          STAGING_DOMAIN=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingDistributionDomain") | .OutputValue')
+          PR_NUMBER=${{ github.event.pull_request.number }}
+          STAGING_URL="https://${STAGING_DOMAIN}/pr-${PR_NUMBER}/index.html"
+          echo "staging_url=$STAGING_URL" >> $GITHUB_OUTPUT
+
+      - name: HTTP smoke test
+        run: |
+          echo "Testing: ${{ steps.url.outputs.staging_url }}"
+
+          # Retry up to 3 times with delay (CloudFront propagation)
+          for i in 1 2 3; do
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "${{ steps.url.outputs.staging_url }}")
+            if [ "$HTTP_STATUS" = "200" ]; then
+              echo "✅ HTTP 200 OK"
+              break
+            fi
+            echo "Attempt $i: HTTP $HTTP_STATUS, retrying in 10s..."
+            sleep 10
+          done
+
+          if [ "$HTTP_STATUS" != "200" ]; then
+            echo "::error::Staging site returned HTTP $HTTP_STATUS"
+            exit 1
+          fi
+
+      - name: Check security headers
+        run: |
+          HEADERS=$(curl -sI --max-time 30 "${{ steps.url.outputs.staging_url }}")
+
+          echo "### Staging Security Headers" >> $GITHUB_STEP_SUMMARY
+
+          # CloudFront managed headers
+          if echo "$HEADERS" | grep -qi "x-content-type-options"; then
+            echo "- ✅ X-Content-Type-Options present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ⚠️ X-Content-Type-Options missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          if echo "$HEADERS" | grep -qi "x-frame-options"; then
+            echo "- ✅ X-Frame-Options present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ⚠️ X-Frame-Options missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  # Validate production deployment
+  validate-production:
+    name: Validate Production
+    needs: [deploy-production, deploy-infrastructure]
+    if: always() && needs.deploy-production.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: HTTP smoke test
+        run: |
+          PROD_URL="${{ needs.deploy-infrastructure.outputs.production-url }}"
+          echo "Testing: $PROD_URL"
+
+          # Retry up to 3 times with delay (CloudFront invalidation propagation)
+          for i in 1 2 3; do
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$PROD_URL")
+            if [ "$HTTP_STATUS" = "200" ]; then
+              echo "✅ HTTP 200 OK"
+              break
+            fi
+            echo "Attempt $i: HTTP $HTTP_STATUS, retrying in 10s..."
+            sleep 10
+          done
+
+          if [ "$HTTP_STATUS" != "200" ]; then
+            echo "::error::Production site returned HTTP $HTTP_STATUS"
+            exit 1
+          fi
+
+      - name: Check security headers
+        run: |
+          PROD_URL="${{ needs.deploy-infrastructure.outputs.production-url }}"
+          HEADERS=$(curl -sI --max-time 30 "$PROD_URL")
+
+          echo "### Production Security Headers" >> $GITHUB_STEP_SUMMARY
+
+          # Check for security headers
+          if echo "$HEADERS" | grep -qi "x-content-type-options"; then
+            echo "- ✅ X-Content-Type-Options present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ⚠️ X-Content-Type-Options missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          if echo "$HEADERS" | grep -qi "x-frame-options"; then
+            echo "- ✅ X-Frame-Options present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ⚠️ X-Frame-Options missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Verify CloudFront cache behavior
+        run: |
+          PROD_URL="${{ needs.deploy-infrastructure.outputs.production-url }}"
+
+          # Make two requests and check for cache hit on second
+          curl -sI --max-time 30 "$PROD_URL" > /dev/null
+          sleep 2
+          CACHE_HEADER=$(curl -sI --max-time 30 "$PROD_URL" | grep -i "x-cache" | head -1)
+
+          echo "### CloudFront Cache" >> $GITHUB_STEP_SUMMARY
+          if [ -n "$CACHE_HEADER" ]; then
+            echo "- $CACHE_HEADER" >> $GITHUB_STEP_SUMMARY
+            if echo "$CACHE_HEADER" | grep -qi "hit"; then
+              echo "- ✅ Cache is working" >> $GITHUB_STEP_SUMMARY
+            else
+              echo "- ℹ️ Cache miss (may be due to recent invalidation)" >> $GITHUB_STEP_SUMMARY
+            fi
+          else
+            echo "- ⚠️ No X-Cache header found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Validation summary
+        run: |
+          echo "### Production Validation Complete" >> $GITHUB_STEP_SUMMARY
+          echo "- URL: ${{ needs.deploy-infrastructure.outputs.production-url }}" >> $GITHUB_STEP_SUMMARY
+          echo "- All smoke tests passed ✅" >> $GITHUB_STEP_SUMMARY
