@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    # Run weekly on Mondays at 9am UTC to check for outdated deps
+    - cron: '0 9 * * 1'
+  workflow_dispatch: # Allow manual trigger
 
 permissions:
   contents: read
@@ -15,6 +19,72 @@ env:
   AWS_REGION: us-east-1
 
 jobs:
+  # Check for outdated dependencies (runs weekly or on-demand)
+  dependency-health:
+    name: Dependency Health Check
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check for outdated packages
+        run: |
+          echo "### Dependency Health Report" >> $GITHUB_STEP_SUMMARY
+          echo "_Generated: $(date -u)_" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          # Get outdated packages
+          OUTDATED=$(npm outdated --json || true)
+
+          if [ "$OUTDATED" = "{}" ] || [ -z "$OUTDATED" ]; then
+            echo "✅ All packages are up to date!" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "#### Outdated Packages" >> $GITHUB_STEP_SUMMARY
+            echo "| Package | Current | Wanted | Latest |" >> $GITHUB_STEP_SUMMARY
+            echo "|---------|---------|--------|--------|" >> $GITHUB_STEP_SUMMARY
+            echo "$OUTDATED" | jq -r 'to_entries | .[] | "| \(.key) | \(.value.current) | \(.value.wanted) | \(.value.latest) |"' >> $GITHUB_STEP_SUMMARY
+
+            # Count major version updates (potential breaking changes)
+            MAJOR_UPDATES=$(echo "$OUTDATED" | jq '[to_entries | .[] | select(.value.current != .value.latest)] | length')
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "**$MAJOR_UPDATES packages have updates available**" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Security audit summary
+        run: |
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "#### Security Audit" >> $GITHUB_STEP_SUMMARY
+
+          AUDIT=$(npm audit --json || true)
+          VULNS=$(echo "$AUDIT" | jq '.metadata.vulnerabilities')
+
+          CRITICAL=$(echo "$VULNS" | jq '.critical')
+          HIGH=$(echo "$VULNS" | jq '.high')
+          MODERATE=$(echo "$VULNS" | jq '.moderate')
+          LOW=$(echo "$VULNS" | jq '.low')
+
+          echo "| Severity | Count |" >> $GITHUB_STEP_SUMMARY
+          echo "|----------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Critical | $CRITICAL |" >> $GITHUB_STEP_SUMMARY
+          echo "| High | $HIGH |" >> $GITHUB_STEP_SUMMARY
+          echo "| Moderate | $MODERATE |" >> $GITHUB_STEP_SUMMARY
+          echo "| Low | $LOW |" >> $GITHUB_STEP_SUMMARY
+
+          if [ "$CRITICAL" -gt 0 ]; then
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "⚠️ **Critical vulnerabilities require immediate attention!**" >> $GITHUB_STEP_SUMMARY
+          fi
+
   # Validate CloudFormation template before deployment
   validate-infrastructure:
     name: Validate CloudFormation
@@ -86,7 +156,34 @@ jobs:
 
       - name: Install dependencies
         if: steps.check-package.outputs.has_package == 'true'
-        run: npm ci
+        id: install
+        run: |
+          # Capture npm ci output to check for deprecation warnings
+          npm ci 2>&1 | tee npm-install.log
+
+          # Check for deprecation warnings
+          if grep -i "npm warn deprecated" npm-install.log; then
+            echo "### ⚠️ Deprecated Packages Detected" >> $GITHUB_STEP_SUMMARY
+            echo "The following deprecation warnings were found:" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            grep -i "npm warn deprecated" npm-install.log >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "ℹ️ These may be transitive dependencies. Run \`npm ls <package>\` locally to investigate." >> $GITHUB_STEP_SUMMARY
+            echo "::warning::Deprecated packages detected - check job summary for details"
+          else
+            echo "✅ No deprecated packages" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Security audit
+        if: steps.check-package.outputs.has_package == 'true'
+        run: |
+          # Run npm audit, but don't fail on vulnerabilities (just report)
+          # Use --audit-level=critical to only fail on critical vulns
+          npm audit --audit-level=critical || true
+
+          echo "### Security Audit" >> $GITHUB_STEP_SUMMARY
+          npm audit --json | jq -r '.metadata.vulnerabilities | to_entries | .[] | select(.value > 0) | "- \(.key): \(.value)"' >> $GITHUB_STEP_SUMMARY || echo "- No vulnerabilities found" >> $GITHUB_STEP_SUMMARY
 
       - name: Lint
         if: steps.check-package.outputs.has_package == 'true'

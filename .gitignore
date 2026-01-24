@@ -8,6 +8,10 @@ dist/
 build/
 .next/
 out/
+.astro/
+
+# Sanity
+.sanity/
 
 # Environment files and secrets
 .env
@@ -75,6 +79,8 @@ yarn-error.log*
 # Testing
 coverage/
 .nyc_output/
+playwright-report/
+test-results/
 
 # Beads database (keep JSONL for git, ignore SQLite)
 .beads/*.db
@@ -85,3 +91,6 @@ coverage/
 tmp/
 temp/
 *.tmp
+
+# Extracted screenshots (can regenerate with: npx tsx scripts/capture-baseline-screenshots.ts)
+assets/extracted/screenshots/

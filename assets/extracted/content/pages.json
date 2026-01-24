@@ -1,0 +1,145 @@
+{
+  "extracted_at": "2026-01-24",
+  "source": "https://thehousefinch.com",
+  "pages": [
+    {
+      "url": "/",
+      "title": "Home",
+      "content": {
+        "tagline": "everyone deserves a tidy nest.",
+        "location": "Richmond, VA",
+        "phone": "804-382-7953",
+        "email": "info@thehousefinch.com"
+      }
+    },
+    {
+      "url": "/about",
+      "title": "Meet Meghan",
+      "content": {
+        "heading": "Meet Meghan Brodie, founder of The House Finch in Richmond, VA.",
+        "bio_summary": "Meghan is a lifelong organization enthusiast who discovered her true calling in transforming spaces. She grew up in Hanover, VA, graduated from the University of Virginia, and worked in marketing, consulting, and teaching before launching The House Finch in 2019.",
+        "background": "After six years as an elementary school teacher, Meghan apprenticed with Claire Kurtz of The Well-Organized Woman, inspiring her to start her own organizing business.",
+        "personal_life": "Based in Richmond's West End with husband Kyle, three children, and their dog Sadie. Enjoys reading, tennis, mahjong, and fitness classes.",
+        "philosophy": "Combines introversion with passion for helping families create functional, beautiful spaces that work for their lifestyles."
+      }
+    },
+    {
+      "url": "/meet-the-team",
+      "title": "Meet the Team",
+      "team_members": [
+        {
+          "name": "Julie",
+          "origin": "Ellington, CT",
+          "bio": "Creative spirit who enjoys sewing, crafting, and camping. Former business and IT consultant.",
+          "interests": ["sewing", "crafting", "camping", "fall"]
+        },
+        {
+          "name": "LC",
+          "origin": "East Tennessee",
+          "bio": "Self-described 'solar-powered' introvert who enjoys needlepoint and yoga. Treasures time with family.",
+          "interests": ["needlepoint", "hot yoga", "shark teeth collecting"]
+        },
+        {
+          "name": "Melanie",
+          "origin": "Mount Airy, MD",
+          "bio": "Detail-oriented planner and mother of two who loves mystery books and beach trips. Enjoys organizing closets.",
+          "interests": ["mystery books", "beach trips", "organizing"]
+        },
+        {
+          "name": "Nicole",
+          "origin": "York, PA",
+          "bio": "Fall-loving extrovert who enjoys cooking and beach drives. Pet owner who loves brunching and television.",
+          "interests": ["cooking", "sunbathing", "beach drives", "Bravo shows"]
+        },
+        {
+          "name": "Marci",
+          "origin": "Hancock, NY",
+          "bio": "Mountain and beach enthusiast with varied interests. Performed national anthem at MLB game.",
+          "interests": ["mountains", "beach", "bourbon", "reading"]
+        },
+        {
+          "name": "Blythe",
+          "origin": "Richmond",
+          "bio": "Thoughtful introvert who loves reading, horses, and outdoor activities. Fan of vintage music styles.",
+          "interests": ["reading", "horseback riding", "yoga", "hiking"]
+        }
+      ]
+    },
+    {
+      "url": "/process",
+      "title": "Our Process",
+      "sections": [
+        {
+          "name": "Consult",
+          "content": "Initial phone call to learn about project, followed by complimentary visit to assess space and discuss how The House Finch can provide value"
+        },
+        {
+          "name": "Plan",
+          "content": "Create detailed plan with proposal including estimated timing, supplies, and rates. Coordinate project dates after proposal acceptance"
+        },
+        {
+          "name": "Organize",
+          "content": "Core organizing work begins. Team handles tasks while supporting client's desired level of involvement"
+        },
+        {
+          "name": "Reflect",
+          "content": "Follow-up check-in approximately one month after project completion to assess space maintenance"
+        }
+      ]
+    },
+    {
+      "url": "/pricing",
+      "title": "Pricing",
+      "content": {
+        "hourly_rate": "$100/hour per organizer",
+        "minimum_session": "4 hours",
+        "additional_costs": "Cost of supplies (bins, baskets, labels, etc) invoiced separately"
+      }
+    },
+    {
+      "url": "/membership",
+      "title": "Membership",
+      "content": {
+        "name": "The House Finch Monthly Membership",
+        "description": "Monthly organizing service with 4-hour sessions to maintain organized spaces",
+        "duration_hours": 4,
+        "frequency": "Monthly",
+        "discount": "10% off standard rates",
+        "benefits": [
+          "Four hours of professional organizing each month",
+          "Hands-on organization service",
+          "Consistent, high-value service",
+          "10% discount on standard rates"
+        ],
+        "signup_url": "https://thehousefinch.hbportal.co/public/653fdb67fa3a4e00771fa260"
+      }
+    },
+    {
+      "url": "/giftcards",
+      "title": "Gift of Organization",
+      "gift_options": [
+        {"name": "The Gift of Organization", "price": "from $200.00"},
+        {"name": "$500 Gift Card", "price": "$500.00"},
+        {"name": "$1,000 Gift Card", "price": "$1,000.00"},
+        {"name": "3 Month Membership", "price": "$1,080.00"}
+      ]
+    },
+    {
+      "url": "/contact",
+      "title": "Contact",
+      "content": {
+        "email": "info@thehousefinch.com",
+        "phone": "(804) 382-7953",
+        "location": "Richmond, VA"
+      }
+    },
+    {
+      "url": "/social",
+      "title": "Social",
+      "content": {
+        "instagram": "https://www.instagram.com/thehousefinch/",
+        "facebook": "https://www.facebook.com/SimplyPut-421251528440432/"
+      }
+    }
+  ]
+}

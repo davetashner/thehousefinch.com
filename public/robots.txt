@@ -1,0 +1,10 @@
+# Allow all robots to crawl the site
+User-agent: *
+Allow: /
+
+# Block staging URLs
+User-agent: *
+Disallow: /pr-*
+
+# Sitemap location (update when deployed)
+Sitemap: https://thehousefinch.com/sitemap.xml

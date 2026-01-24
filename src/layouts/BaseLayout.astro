@@ -1,0 +1,247 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Professional home organization in Richmond, VA. Everyone deserves a tidy nest.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title} | The House Finch</title>
+  </head>
+  <body>
+    <div class="site-wrapper">
+      <Header />
+
+      <main class="main-content" id="main-content">
+        <slot />
+      </main>
+
+      <Footer />
+    </div>
+
+    <style is:global>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        /* Brand Colors - matching current Squarespace site */
+        --color-header: #1a1a2e;
+        --color-primary: #1a1a2e;
+        --color-accent: #c9a87c;
+        --color-background: #ffffff;
+        --color-background-alt: #f8f8f8;
+        --color-text: #333333;
+        --color-text-light: #666666;
+        --color-border: #e5e5e5;
+
+        /* Typography */
+        --font-family-heading: 'Cormorant Garamond', Georgia, serif;
+        --font-family-body: 'Open Sans', system-ui, -apple-system, sans-serif;
+
+        /* Layout */
+        --max-width: 1200px;
+        --spacing-xs: 0.5rem;
+        --spacing-sm: 1rem;
+        --spacing-md: 1.5rem;
+        --spacing-lg: 2rem;
+        --spacing-xl: 3rem;
+        --spacing-2xl: 4rem;
+
+        /* Transitions */
+        --transition-fast: 150ms ease;
+        --transition-base: 250ms ease;
+      }
+
+      html {
+        font-family: var(--font-family-body);
+        background-color: var(--color-background);
+        color: var(--color-text);
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+
+      .site-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .main-content {
+        flex: 1;
+      }
+
+      /* Typography */
+      h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-family-heading);
+        color: var(--color-primary);
+        line-height: 1.3;
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 600;
+      }
+
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        font-weight: 600;
+      }
+
+      h3 {
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
+        font-weight: 500;
+      }
+
+      p {
+        margin-top: 0;
+        margin-bottom: 1rem;
+      }
+
+      a {
+        color: var(--color-primary);
+        transition: color var(--transition-fast);
+      }
+
+      a:hover {
+        color: var(--color-accent);
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Utility classes */
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 var(--spacing-sm);
+      }
+
+      .section {
+        padding: var(--spacing-xl) 0;
+      }
+
+      .section-alt {
+        background-color: var(--color-background-alt);
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Button styles */
+      .btn {
+        display: inline-block;
+        font-family: var(--font-family-body);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        padding: 0.875rem 2rem;
+        border: none;
+        cursor: pointer;
+        transition: background-color var(--transition-base), color var(--transition-base);
+      }
+
+      .btn-primary {
+        background-color: var(--color-primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--color-accent);
+        color: white;
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--color-primary);
+        border: 2px solid var(--color-primary);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--color-primary);
+        color: white;
+      }
+
+      /* Focus styles for accessibility */
+      :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+      }
+
+      /* Skip link for accessibility */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--color-primary);
+        color: white;
+        padding: 8px 16px;
+        z-index: 1000;
+        transition: top var(--transition-fast);
+      }
+
+      .skip-link:focus {
+        top: 0;
+      }
+
+      /* Responsive spacing */
+      @media (min-width: 768px) {
+        .container {
+          padding: 0 var(--spacing-md);
+        }
+
+        .section {
+          padding: var(--spacing-2xl) 0;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          padding: 0 var(--spacing-lg);
+        }
+      }
+    </style>
+  </body>
+</html>
