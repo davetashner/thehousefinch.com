@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 /**
  * Capture baseline screenshots from live Squarespace site
  * These serve as visual evidence of current state for regression testing
@@ -75,7 +76,7 @@ async function main(): Promise<void> {
           // Wait for page to settle
           await page.waitForTimeout(2000);
           await captureScreenshot(page, pageInfo.name, viewport.name);
-        } catch (error) {
+        } catch {
           console.log(`  ⚠ ${pageInfo.name}-${viewport.name}.png (retry with longer timeout)`);
           await page.goto(url, { waitUntil: 'load', timeout: 60000 });
           await page.waitForTimeout(3000);
