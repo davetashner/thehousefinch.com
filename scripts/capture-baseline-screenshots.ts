@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 /**
  * Capture baseline screenshots from live Squarespace site
  * These serve as visual evidence of current state for regression testing
