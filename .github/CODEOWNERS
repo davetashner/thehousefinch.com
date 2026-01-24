@@ -1,0 +1,20 @@
+# Code Owners
+# These owners will be requested for review when someone opens a PR
+# that modifies files they own.
+
+# Default owner for everything
+* @davetashner
+
+# CI/CD and infrastructure - extra scrutiny
+.github/ @davetashner
+scripts/ @davetashner
+*.yml @davetashner
+*.yaml @davetashner
+
+# Security-sensitive files
+.gitleaks.toml @davetashner
+SECURITY.md @davetashner
+.pre-commit-config.yaml @davetashner
+
+# Backlog changes
+.beads/ @davetashner
