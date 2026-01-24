@@ -5,43 +5,60 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title="Meet Meghan" description="Meet Meghan Brodie, founder of The House Finch in Richmond, VA. A lifelong organization enthusiast helping families create functional, beautiful spaces.">
-  <section class="page-header">
-    <div class="container">
-      <h1>Meet Meghan</h1>
+  <section class="hero" style={`background-image: url('${base}images/about/hero-banner.jpg')`}>
+    <div class="hero-overlay">
+      <img src={`${base}logo-white.png`} alt="The House Finch" class="hero-logo" />
     </div>
   </section>
 
   <section class="about-content section">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-image">
-          <img src={`${base}images/about/meghan-headshot.jpg`} alt="Meghan Brodie, founder of The House Finch" class="headshot" />
-        </div>
-        <div class="about-text">
-          <h2>Meghan Brodie, founder of The House Finch in Richmond, VA.</h2>
+      <div class="about-layout">
+        <aside class="about-sidebar">
+          <p class="sidebar-label">About</p>
+          <nav class="sidebar-nav">
+            <a href={`${base}about`} class="sidebar-link active">Meet Meghan</a>
+            <a href={`${base}team`} class="sidebar-link">Meet The Team</a>
+          </nav>
+        </aside>
+
+        <div class="about-main">
+          <h1>Meghan Brodie</h1>
+
+          <p class="intro">
+            Hi! I'm Meghan, the owner of The House Finch and a lifelong lover of all things organized!
+            My passion for order started early—our family's coat closet was the Tupperware cabinet every
+            time my family couldn't quite keep up with my systems!
+          </p>
+
+          <div class="about-image">
+            <img src={`${base}images/about/meghan-with-dog.jpg`} alt="Meghan Brodie with her dog Sadie" class="headshot" />
+          </div>
 
           <p>
-            Meghan is a lifelong organization enthusiast who discovered her true calling in transforming spaces.
-            She grew up in Hanover, VA, graduated from the University of Virginia, and worked in marketing,
-            consulting, and teaching before launching The House Finch in 2019.
+            I grew up in Hanover, VA, and after graduating from the University of Virginia, I embarked
+            on a journey that took me to stints for careers in marketing, consulting, and eventually
+            teaching. As an elementary school teacher for over six years, I adored shaping young minds,
+            but it was during a summer break that I found my true calling: organizing!
           </p>
 
           <p>
-            After six years as an elementary school teacher, Meghan apprenticed with Claire Kurtz of
-            The Well-Organized Woman, inspiring her to start her own organizing business.
+            I had the privilege of working with Claire Kurtz, owner of The Well-Organized Woman, and
+            discovered the joy of transforming spaces—from clutters to gorgeous, cozy places of calm
+            and efficiency. That experience inspired me to launch The House Finch in 2019 and share
+            my love for functional, beautiful spaces with others.
           </p>
 
           <p>
-            Meghan is based in Richmond's West End with her husband Kyle, their three children, and their
-            dog Sadie. When she's not helping clients organize their homes, she enjoys reading, tennis,
-            mahjong, and fitness classes.
+            Now based in the West End, I share my life with my husband, Kyle, our three little
+            adventurers and our pup lady, Sadie. When I'm not organizing, you'll find me hiding from
+            my children reading a book, playing tennis, attempting to play mahjong with friends, or
+            taking those Burn Bootcamp classes :).
           </p>
 
           <p>
-            As a self-described introvert, Meghan combines her thoughtful nature with a genuine passion
-            for helping families create functional, beautiful spaces that work for their lifestyles.
-            She believes that an organized home can transform daily life, reducing stress and creating
-            room for what matters most.
+            While I might be an introvert at heart, I thrive on helping others create spaces that
+            truly work for their families. Let's bring some peace and order to your home together!
           </p>
         </div>
       </div>
@@ -50,19 +67,27 @@ const base = import.meta.env.BASE_URL;
 </BaseLayout>
 
 <style>
-  .page-header {
-    background-color: var(--color-primary);
-    color: white;
-    padding: var(--spacing-xl) 0;
-    padding-top: calc(var(--spacing-xl) + 80px);
-    text-align: center;
+  .hero {
+    background-size: cover;
+    background-position: center;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
   }
 
-  .page-header h1 {
-    color: white;
-    margin: 0;
-    font-weight: 400;
-    letter-spacing: 0.02em;
+  .hero-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    padding-top: calc(var(--spacing-xl) + 80px);
+  }
+
+  .hero-logo {
+    max-width: 300px;
+    height: auto;
   }
 
   .about-content {
@@ -70,80 +95,144 @@ const base = import.meta.env.BASE_URL;
     padding-bottom: var(--spacing-xl);
   }
 
-  .about-grid {
+  .about-layout {
     display: grid;
     gap: var(--spacing-xl);
-    align-items: start;
+  }
+
+  .about-sidebar {
+    text-align: center;
+  }
+
+  .sidebar-label {
+    font-family: var(--font-family-heading);
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--color-text-light);
+    margin: 0 0 0.25rem 0;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sidebar-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .sidebar-link:hover {
+    color: var(--color-primary);
+  }
+
+  .sidebar-link.active {
+    color: var(--color-primary);
+  }
+
+  .about-main h1 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+    font-weight: 400;
+  }
+
+  .about-main .intro {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-lg);
   }
 
   .about-image {
-    display: flex;
-    justify-content: center;
+    margin: var(--spacing-lg) 0;
   }
 
   .headshot {
     width: 100%;
-    max-width: 400px;
+    max-width: 500px;
     height: auto;
     border-radius: 4px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   }
 
-  .about-text h2 {
-    font-size: 1.5rem;
-    margin-bottom: var(--spacing-md);
-    line-height: 1.4;
-  }
-
-  .about-text p {
+  .about-main p {
     color: var(--color-text-light);
     line-height: 1.8;
     font-size: 1.0625rem;
   }
 
-  .about-text p:last-child {
+  .about-main p:last-child {
     margin-bottom: 0;
   }
 
   @media (min-width: 768px) {
-    .page-header {
+    .hero {
+      min-height: 350px;
+    }
+
+    .hero-overlay {
       padding-top: calc(var(--spacing-xl) + 90px);
     }
 
-    .about-grid {
-      grid-template-columns: 1fr 1.5fr;
+    .hero-logo {
+      max-width: 400px;
+    }
+
+    .about-layout {
+      grid-template-columns: 150px 1fr;
       gap: var(--spacing-2xl);
     }
 
-    .about-image {
-      position: sticky;
-      top: calc(90px + var(--spacing-lg));
+    .about-sidebar {
+      text-align: left;
+      border-right: 1px solid var(--color-border);
+      padding-right: var(--spacing-lg);
+    }
+
+    .about-main h1 {
+      font-size: 2.5rem;
     }
 
     .headshot {
-      max-width: 100%;
+      float: right;
+      max-width: 350px;
+      margin: 0 0 var(--spacing-md) var(--spacing-lg);
     }
 
-    .about-text h2 {
-      font-size: 1.75rem;
+    .about-image {
+      margin: 0;
     }
   }
 
   @media (min-width: 1024px) {
-    .page-header {
+    .hero {
+      min-height: 400px;
+    }
+
+    .hero-overlay {
       padding-top: calc(var(--spacing-xl) + 100px);
     }
 
-    .about-image {
-      top: calc(100px + var(--spacing-lg));
+    .about-layout {
+      grid-template-columns: 180px 1fr;
     }
 
-    .about-text h2 {
-      font-size: 2rem;
+    .about-main h1 {
+      font-size: 3rem;
     }
 
-    .about-text p {
+    .about-main p {
       font-size: 1.125rem;
+    }
+
+    .headshot {
+      max-width: 400px;
     }
   }
 </style>
