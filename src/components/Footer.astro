@@ -3,6 +3,12 @@
 
 <footer class="site-footer">
   <div class="footer-container">
+    <a href="#" class="back-to-top" aria-label="Back to top">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6 1L1 6M6 1L11 6M6 1V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to Top
+    </a>
     <p class="footer-info">
       <span>The House Finch.</span>
       <span>Richmond, VA</span>
@@ -24,6 +30,23 @@
     max-width: var(--max-width);
     margin: 0 auto;
     text-align: center;
+  }
+
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgb(210, 214, 219);
+    text-decoration: none;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    transition: opacity 0.2s ease;
+  }
+
+  .back-to-top:hover {
+    opacity: 0.8;
   }
 
   .footer-info {
