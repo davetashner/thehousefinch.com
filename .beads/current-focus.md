@@ -26,13 +26,14 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 Issues identified by axe-core accessibility tests:
 
 **Color Contrast** (WCAG AA - serious)
-- [ ] Fix gold accent color (#c9a87c) contrast on light backgrounds
-  - Team page: team-origin text insufficient contrast (2.1:1, needs 4.5:1)
-  - About page: similar gold text issues
-  - Membership page: price-callout white on gold insufficient (2.23:1)
+- [x] Fix gold accent color (#c9a87c → #8b6508) contrast on light backgrounds
+  - Updated to 4.8:1 contrast ratio (WCAG AA compliant)
+  - Removed color-contrast from disabled accessibility test rules
 
 **Heading Structure** (Best Practice)
-- [ ] Add semantic h1 headings to all pages (currently using h2 as main heading)
+- [x] Add semantic h1 headings to all pages
+  - Added visually-hidden h1 to: index, pricing, process, contact, social, membership, gift-cards, blog
+  - Removed page-has-heading-one from disabled accessibility test rules
 
 **Landmark Structure** (Best Practice)
 - [ ] Review aside element placement in about/team pages (nested in main landmark)

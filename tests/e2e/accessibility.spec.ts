@@ -11,15 +11,8 @@ import AxeBuilder from '@axe-core/playwright';
  */
 
 // Rules to disable site-wide
-// page-has-heading-one: The site uses h2 as main headings with the logo as the visual h1
-// color-contrast: Known issue - gold accent color (#c9a87c) has insufficient contrast
-//   TODO: Fix color contrast issues in team, about, membership pages
 // landmark-complementary-is-top-level: Aside elements are used within main content sections
-const GLOBAL_DISABLED_RULES = [
-  'page-has-heading-one',
-  'color-contrast',
-  'landmark-complementary-is-top-level',
-];
+const GLOBAL_DISABLED_RULES = ['landmark-complementary-is-top-level'];
 
 const PAGES = [
   { path: './index.html', name: 'home' },
