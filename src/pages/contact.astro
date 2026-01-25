@@ -1,113 +1,147 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+// Calculate date constraints for timeline picker
+const today = new Date();
+const maxDate = new Date();
+maxDate.setDate(today.getDate() + 365);
+
+const formatDate = (date: Date) => date.toISOString().split('T')[0];
+const minDateStr = formatDate(today);
+const maxDateStr = formatDate(maxDate);
 ---
 
 <BaseLayout
   title="Contact"
-  description="Get in touch with The House Finch. Professional home organization services in Richmond, VA. Call, email, or send us a message."
+  description="Contact The House Finch for professional home organization services in Richmond, VA. Call or submit a form to schedule your consultation and get organized today."
 >
-  <section class="page-hero">
-    <div class="container">
-      <h1>Contact</h1>
+  <section class="hero" style={`background-image: url('${base}images/contact/hero-banner.jpg')`}>
+    <div class="hero-overlay">
+      <div class="container">
+        <p class="tagline">
+          Contact The House Finch for professional home organization services in Richmond, VA. Call
+          or submit a form to schedule your consultation and get organized today.
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="contact section">
+  <section class="contact-form-section section">
     <div class="container">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h2>Get in Touch</h2>
-          <p>
-            We'd love to hear from you! Whether you have questions about our services or are ready
-            to start organizing, reach out and we'll get back to you as soon as possible.
+      <div class="branding-header">
+        <img src={`${base}images/home/hf-crest.png`} alt="The House Finch" class="branding-logo" />
+        <p class="branding-tagline">Everyone deserves a tidy nest.</p>
+        <img
+          src={`${base}images/contact/closet.jpg`}
+          alt="Organized closet"
+          class="branding-image"
+        />
+      </div>
+
+      <div class="form-card">
+        <form class="contact-form" action="https://formspree.io/f/xpwzgjkd" method="POST">
+          <div class="form-group">
+            <label for="name">Full Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" required />
+            <span class="field-note">This question is required.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" required />
+            <span class="field-note">This question is required.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="E.g. 241 443 0705" />
+            <span class="field-note">This question is required.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Mailing address</label>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              placeholder="E.g. 793 Evergreen Terrace, Springfield"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message"
+              >Tell us what room(s) of your home you need help organizing and what your goal is for
+              the spaces. <span class="required">*</span></label
+            >
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <span class="field-note">This question is required.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="timeline">When would you like the project completed?</label>
+            <input type="date" id="timeline" name="timeline" min={minDateStr} max={maxDateStr} />
+          </div>
+
+          <div class="form-group">
+            <label for="birthday">When is your birthday? We'd love to celebrate you!</label>
+            <input type="date" id="birthday" name="birthday" />
+          </div>
+
+          <div class="form-group">
+            <label for="referral">How did you hear about The House Finch?</label>
+            <input type="text" id="referral" name="referral" />
+            <span class="field-note">This question is required.</span>
+          </div>
+
+          <p class="form-disclaimer">
+            Clicking 'Next' confirms you are okay with getting texts from The House Finch. Message
+            and data rates may apply. This site is protected by reCAPTCHA and the Google
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+              >Privacy Policy</a
+            >
+            and
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer"
+              >Terms of Service</a
+            > apply.
           </p>
 
-          <div class="contact-details">
-            <div class="contact-item">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                ></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <div>
-                <strong>Email</strong>
-                <a href="mailto:info@thehousefinch.com">info@thehousefinch.com</a>
-              </div>
-            </div>
+          <input type="hidden" name="_subject" value="New Contact Form Submission" />
+          <button type="submit" class="btn btn-primary">Next</button>
+        </form>
+      </div>
 
-            <div class="contact-item">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                ></path>
-              </svg>
-              <div>
-                <strong>Phone</strong>
-                <a href="tel:+18043827953">(804) 382-7953</a>
-              </div>
-            </div>
+      <div class="contact-info-centered">
+        <a href="mailto:info@thehousefinch.com">info@thehousefinch.com</a>
+        <span class="separator">·</span>
+        <a href="tel:+18043827953">T: (804) 382-7953</a>
+      </div>
+    </div>
+  </section>
 
-            <div class="contact-item">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <div>
-                <strong>Location</strong>
-                <span>Richmond, VA</span>
-              </div>
-            </div>
-          </div>
+  <section class="donation-guide section section-alt">
+    <div class="container">
+      <div class="donation-guide-content">
+        <div class="donation-guide-image">
+          <img
+            src={`${base}images/donation-guide.png`}
+            alt="The House Finch Donation Guide"
+            width="300"
+            height="300"
+          />
         </div>
-
-        <div class="contact-form-wrapper">
-          <h2>Send a Message</h2>
-          <form class="contact-form" action="#" method="post">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-dark">Send Message</button>
+        <div class="donation-guide-form">
+          <h2>Sign Up</h2>
+          <p>Sign up with your email address to download our Donation Guide.</p>
+          <form class="signup-form" action="https://formspree.io/f/xpwzgjkd" method="POST">
+            <input type="text" name="first_name" placeholder="First Name" required />
+            <input type="text" name="last_name" placeholder="Last Name" required />
+            <input type="email" name="email" placeholder="Email Address" required />
+            <input type="hidden" name="_subject" value="New Donation Guide Signup" />
+            <button type="submit" class="btn btn-dark">Sign Up</button>
           </form>
+          <p class="privacy-note">We respect your privacy.</p>
         </div>
       </div>
     </div>
@@ -115,78 +149,82 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  .page-hero {
-    background-color: var(--color-primary);
-    padding: var(--spacing-xl) 0;
-    padding-top: calc(80px + var(--spacing-xl));
-    text-align: center;
+  .hero {
+    background-size: cover;
+    background-position: center;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 80px;
   }
 
-  .page-hero h1 {
+  .hero-overlay {
+    width: 100%;
+    padding: var(--spacing-lg) 0;
+  }
+
+  .tagline {
+    font-family: var(--font-family-heading);
+    font-size: 1.125rem;
+    font-style: italic;
     color: white;
+    text-align: center;
     margin: 0;
-    font-size: clamp(2rem, 5vw, 3rem);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
 
-  .contact-grid {
-    display: grid;
-    gap: var(--spacing-xl);
+  .contact-form-section {
+    padding-top: var(--spacing-2xl);
+    padding-bottom: var(--spacing-xl);
   }
 
-  .contact-info h2,
-  .contact-form-wrapper h2 {
-    margin-bottom: var(--spacing-md);
-    font-size: 1.5rem;
+  .branding-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
   }
 
-  .contact-info > p {
+  .branding-logo {
+    width: 80px;
+    height: auto;
+    margin: 0 auto var(--spacing-md);
+  }
+
+  .branding-tagline {
+    font-family: var(--font-family-heading);
+    font-size: 1.25rem;
+    font-style: italic;
     color: var(--color-text-light);
-    line-height: 1.7;
-    margin-bottom: var(--spacing-lg);
+    margin: 0 0 var(--spacing-lg);
   }
 
-  .contact-details {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
+  .branding-image {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .contact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--spacing-sm);
-  }
-
-  .contact-item svg {
-    flex-shrink: 0;
-    color: var(--color-primary);
-    margin-top: 2px;
-  }
-
-  .contact-item strong {
-    display: block;
-    margin-bottom: 0.25rem;
-    color: var(--color-primary);
-  }
-
-  .contact-item a {
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .contact-item a:hover {
-    color: var(--color-primary);
-    text-decoration: underline;
-  }
-
-  .contact-item span {
-    color: var(--color-text);
+  .form-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
   }
 
   .contact-form {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
+    gap: var(--spacing-lg);
   }
 
   .form-group {
@@ -198,61 +236,191 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   .form-group label {
     font-weight: 500;
     color: var(--color-text);
+    font-size: 0.9375rem;
+  }
+
+  .required {
+    color: #c00;
   }
 
   .form-group input,
   .form-group textarea {
-    padding: 0.75rem 1rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    padding: 0.75rem 0;
+    border: none;
+    border-bottom: 1px solid #ddd;
     font-size: 1rem;
     font-family: var(--font-family-body);
+    background: transparent;
+    transition: border-color 0.2s ease;
   }
 
   .form-group input:focus,
   .form-group textarea:focus {
     outline: none;
-    border-color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+  }
+
+  .form-group input::placeholder {
+    color: #999;
   }
 
   .form-group textarea {
     resize: vertical;
-    min-height: 120px;
+    min-height: 100px;
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+    border-radius: 4px;
   }
 
-  .btn-dark {
+  .form-group textarea:focus {
+    border-color: var(--color-primary);
+  }
+
+  .field-note {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    font-style: italic;
+  }
+
+  .form-disclaimer {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+  }
+
+  .form-disclaimer a {
+    color: var(--color-text-light);
+    text-decoration: underline;
+  }
+
+  .contact-form .btn-primary {
+    align-self: flex-end;
+    padding: 0.75rem 2.5rem;
+  }
+
+  .contact-info-centered {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    font-size: 0.9375rem;
+  }
+
+  .contact-info-centered a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .contact-info-centered a:hover {
+    color: var(--color-primary);
+  }
+
+  .separator {
+    margin: 0 var(--spacing-sm);
+    color: var(--color-text-light);
+  }
+
+  /* Donation Guide Section */
+  .donation-guide-content {
+    display: grid;
+    gap: var(--spacing-lg);
+    align-items: center;
+    text-align: center;
+  }
+
+  .donation-guide-image img {
+    max-width: 250px;
+    height: auto;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+  }
+
+  .donation-guide-form h2 {
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .donation-guide-form > p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .signup-form input {
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+
+  .signup-form input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  .signup-form .btn-dark {
     background-color: #333;
     color: white;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     border: none;
-    padding: 0.875rem 2rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+    padding: 0.75rem 1.5rem;
     cursor: pointer;
     transition: background-color 0.2s ease;
-    align-self: flex-start;
   }
 
-  .btn-dark:hover {
+  .signup-form .btn-dark:hover {
     background-color: #555;
   }
 
+  .privacy-note {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    font-style: italic;
+    margin-top: var(--spacing-sm);
+  }
+
   @media (min-width: 768px) {
-    .page-hero {
-      padding-top: calc(90px + var(--spacing-xl));
+    .hero {
+      min-height: 350px;
+      padding-top: 90px;
     }
 
-    .contact-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-2xl);
-      align-items: start;
+    .tagline {
+      font-size: 1.5rem;
+    }
+
+    .form-card {
+      padding: var(--spacing-2xl);
+    }
+
+    .donation-guide-content {
+      grid-template-columns: auto 1fr;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .donation-guide-form {
+      text-align: left;
+    }
+
+    .signup-form {
+      margin: 0;
     }
   }
 
   @media (min-width: 1024px) {
-    .page-hero {
-      padding-top: calc(100px + var(--spacing-xl));
+    .hero {
+      min-height: 400px;
+      padding-top: 100px;
     }
   }
 </style>
