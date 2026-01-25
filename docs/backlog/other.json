@@ -3,13 +3,15 @@
     "id": "thehousefinch.com-5p9",
     "title": "Add favicon from original Squarespace site",
     "description": "The favicon on the new site doesn't match the original Squarespace site. Extract the favicon from the old site and add it to the new site so the browser tab icon matches.",
-    "status": "open",
+    "status": "closed",
     "priority": 1,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-24T09:09:27.823812-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T09:09:27.823812-05:00"
+    "updated_at": "2026-01-25T01:19:52.087689-05:00",
+    "closed_at": "2026-01-25T01:19:52.087689-05:00",
+    "close_reason": "Closed"
   },
   {
     "id": "thehousefinch.com-6sj",
@@ -80,12 +82,14 @@
     "id": "thehousefinch.com-hpv6",
     "title": "Split backlog into smaller files to prevent token limit issues",
     "description": "## Problem\nThe `.beads/issues.jsonl` file has grown large enough (34k+ tokens) that it exceeds the maximum allowed tokens for reading in one operation, making it difficult to review the full backlog.\n\n## Proposed Solution\nRestructure the backlog storage:\n1. Split by status: `issues-open.jsonl`, `issues-closed.jsonl`\n2. Or split by epic/phase: `phase1-mvp.jsonl`, `phase2-portal.jsonl`, etc.\n3. Or archive old closed issues to `issues-archive-YYYY-MM.jsonl`\n\n## Implementation Options\n- Option A: Auto-archive closed issues older than 30 days\n- Option B: Keep open issues in main file, archive closed to separate file\n- Option C: Split by epic/phase with cross-references\n\n## Acceptance Criteria\n- [ ] Main backlog file stays under 20k tokens\n- [ ] All issues remain searchable\n- [ ] Backlog visualization tool updated if needed\n- [ ] Migration script to reorganize existing issues",
-    "status": "open",
+    "status": "closed",
     "priority": 2,
     "issue_type": "task",
     "created_at": "2026-01-24T23:45:00-05:00",
     "created_by": "Claude",
-    "updated_at": "2026-01-24T23:45:00-05:00"
+    "updated_at": "2026-01-25T01:19:52.083315-05:00",
+    "closed_at": "2026-01-25T01:19:52.083315-05:00",
+    "close_reason": "Closed"
   },
   {
     "id": "thehousefinch.com-i0d",

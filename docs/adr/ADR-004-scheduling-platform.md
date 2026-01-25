@@ -45,6 +45,30 @@ The House Finch needs a scheduling platform for client bookings:
 - **Pros:** Managed Cal.com
 - **Cons:** Similar cost to Calendly, less control than self-hosted
 
+### Option E: Cal.com Cloud Free Tier
+- **Cost:** $0
+- **Pros:** No infrastructure to manage, basic booking works
+- **Cons:** Limited features, may not support 7 users or Round Robin, branding limitations
+- **Note:** Worth testing if basic individual booking links are sufficient
+
+### Option F: Calendly Free (Per Organizer)
+- **Cost:** $0
+- **Pros:** Each organizer gets their own free Calendly account with 1 event type
+- **Cons:** No Round Robin/"any available" booking, separate accounts to manage, Calendly branding
+- **Use case:** Simple individual booking links (thehousefinch.com/book lists 7 Calendly links)
+
+### Option G: Google Calendar Appointment Scheduling
+- **Cost:** $0 (with Google Workspace) or ~$6/user/month
+- **Pros:** Free if already using Google Workspace, integrates with existing calendars
+- **Cons:** Basic features, no Round Robin, limited intake form customization
+- **Use case:** If organizers already use Google Calendar
+
+### Option H: Manual Scheduling (Contact Form Only)
+- **Cost:** $0
+- **Pros:** Zero infrastructure, inquiries come via existing contact form
+- **Cons:** No self-service booking, staff must manually coordinate schedules
+- **Use case:** MVP or if booking volume is low enough to handle manually
+
 ## Decision
 
 **Cal.com self-hosted on AWS Fargate.**
@@ -118,6 +142,18 @@ Estimated Fargate costs:
 - Fargate (1 vCPU, 2GB, always-on): ~$25/month
 - RDS PostgreSQL (db.t4g.micro): ~$13/month
 - Total: ~$38/month
+
+## Alternatives to Revisit
+
+If the ~$38/month infrastructure cost is a concern, consider:
+
+1. **Start with Option F (Calendly Free)** - Each organizer gets a free booking link. List all 7 on a /book page. No Round Robin, but functional for MVP.
+
+2. **Start with Option H (Manual)** - Use the contact form for booking requests. Staff coordinates via phone/email. Upgrade to self-service booking once volume justifies it.
+
+3. **Test Option E (Cal.com Free)** - Check current Cal.com free tier limits. If it supports 7 users with individual booking pages, it could work without infrastructure.
+
+These can serve as stepping stones before investing in self-hosted Cal.com.
 
 ## Related Decisions
 - ADR-001: Hosting Architecture - Fargate for Cal.com, S3/CloudFront for main site

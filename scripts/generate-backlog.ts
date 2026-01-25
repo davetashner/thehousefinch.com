@@ -165,6 +165,7 @@ function generateHTML(issues: Issue[], outputPath: string): void {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="favicon.png">
   <title>The House Finch - Project Backlog</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -307,5 +308,11 @@ generatePhaseFiles(issues, outputDir);
 console.log('\nGenerating HTML visualization...');
 generateHTML(issues, path.join(outputDir, 'index.html'));
 console.log('  index.html generated');
+
+// Copy favicon
+const faviconSrc = path.join(rootDir, 'public', 'favicon.png');
+const faviconDest = path.join(outputDir, 'favicon.png');
+fs.copyFileSync(faviconSrc, faviconDest);
+console.log('  favicon.png copied');
 
 console.log('\nDone!');
