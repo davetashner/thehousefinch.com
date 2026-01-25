@@ -8,9 +8,13 @@ const base = import.meta.env.BASE_URL;
   title="Pricing"
   description="Professional home organization pricing. $100/hour per organizer with a 4-hour minimum session. Supplies invoiced separately."
 >
-  <section class="page-header">
-    <div class="container">
-      <h1>Pricing</h1>
+  <section class="hero" style={`background-image: url('${base}images/pricing/hero-banner.webp')`}>
+    <div class="hero-overlay">
+      <p class="hero-tagline">
+        At The House Finch, we believe organizing your home is an investment in your peace of
+        mind. Our goal is to provide exceptional service tailored to your needs—no stress, no
+        judgment.
+      </p>
     </div>
   </section>
 
@@ -21,6 +25,8 @@ const base = import.meta.env.BASE_URL;
           <span class="rate-amount">$100</span>
           <span class="rate-unit">per hour / per organizer</span>
         </div>
+
+        <hr class="divider" />
 
         <div class="pricing-details">
           <div class="detail-item">
@@ -36,6 +42,24 @@ const base = import.meta.env.BASE_URL;
             </p>
           </div>
         </div>
+
+        <hr class="divider" />
+
+        <div class="why-section">
+          <h2>Why 4 hours?</h2>
+          <p>
+            Because creating meaningful, lasting change takes time—and we want to ensure you see
+            real progress with every session.
+          </p>
+          <p>
+            Whether we're tackling a cluttered kitchen, a chaotic garage, or a playroom that needs
+            some love, we work efficiently and thoughtfully to transform your space.
+          </p>
+          <p>
+            Not sure where to start? Let's chat! We'd love to discuss your goals and create a plan
+            that works for you.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -50,19 +74,37 @@ const base = import.meta.env.BASE_URL;
 </BaseLayout>
 
 <style>
-  .page-header {
-    background-color: var(--color-primary);
-    padding: calc(80px + var(--spacing-xl)) 0 var(--spacing-xl);
-    text-align: center;
+  .hero {
+    background-size: cover;
+    background-position: center;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
   }
 
-  .page-header h1 {
+  .hero-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    padding-top: calc(var(--spacing-xl) + 80px);
+  }
+
+  .hero-tagline {
+    font-family: var(--font-family-heading);
+    font-size: 1.25rem;
+    font-style: italic;
     color: white;
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.6;
     margin: 0;
   }
 
   .pricing-card {
-    max-width: 600px;
+    max-width: 700px;
     margin: 0 auto;
     text-align: center;
   }
@@ -71,7 +113,7 @@ const base = import.meta.env.BASE_URL;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
   }
 
   .rate-amount {
@@ -88,16 +130,17 @@ const base = import.meta.env.BASE_URL;
     margin-top: var(--spacing-xs);
   }
 
+  .divider {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: var(--spacing-lg) 0;
+  }
+
   .pricing-details {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-lg);
-  }
-
-  .detail-item {
-    padding: var(--spacing-md);
-    background-color: var(--color-background-alt);
-    border-radius: 4px;
+    text-align: left;
   }
 
   .detail-item h2 {
@@ -109,6 +152,25 @@ const base = import.meta.env.BASE_URL;
     color: var(--color-text-light);
     margin: 0;
     line-height: 1.7;
+  }
+
+  .why-section {
+    text-align: left;
+  }
+
+  .why-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .why-section p {
+    color: var(--color-text-light);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .why-section p:last-child {
+    margin-bottom: 0;
   }
 
   .cta-section h2 {
@@ -124,8 +186,17 @@ const base = import.meta.env.BASE_URL;
   }
 
   @media (min-width: 768px) {
-    .page-header {
-      padding: calc(90px + var(--spacing-xl)) 0 var(--spacing-xl);
+    .hero {
+      min-height: 350px;
+    }
+
+    .hero-overlay {
+      padding-top: calc(var(--spacing-xl) + 90px);
+    }
+
+    .hero-tagline {
+      font-size: 1.5rem;
+      max-width: 700px;
     }
 
     .pricing-details {
@@ -135,11 +206,19 @@ const base = import.meta.env.BASE_URL;
     .detail-item {
       flex: 1;
     }
+
+    .why-section h2 {
+      font-size: 1.5rem;
+    }
   }
 
   @media (min-width: 1024px) {
-    .page-header {
-      padding: calc(100px + var(--spacing-2xl)) 0 var(--spacing-2xl);
+    .hero {
+      min-height: 400px;
+    }
+
+    .hero-overlay {
+      padding-top: calc(var(--spacing-xl) + 100px);
     }
   }
 </style>
