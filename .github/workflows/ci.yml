@@ -356,7 +356,7 @@ jobs:
         if: steps.should-deploy.outputs.skip != 'true' && steps.check-package.outputs.has_package == 'true'
         run: npm run build
         env:
-          BASE_PATH: /pr-${{ github.event.pull_request.number }}
+          BASE_PATH: /pr-${{ github.event.pull_request.number }}/
 
       - name: Configure AWS credentials
         if: steps.should-deploy.outputs.skip != 'true'

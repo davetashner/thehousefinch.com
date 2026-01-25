@@ -1,0 +1,242 @@
+[
+  {
+    "id": "thehousefinch.com-1gp",
+    "title": "Phase 4: Integration",
+    "description": "Connect systems to eliminate double-booking and streamline operations.\n\n## Scope\n- Integrate scheduling/CRM with Connectteams\n- Eliminate need to book in multiple systems\n- Connectteams remains for team ops (chat, clock hours, organizer availability)\n\n## Definition of Done\n- Single point of booking entry\n- Connectteams reflects bookings automatically\n- No manual double-entry required",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "epic",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T21:59:27.610795-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T21:59:27.610795-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-1gp",
+        "depends_on_id": "thehousefinch.com-0wk",
+        "type": "parent",
+        "created_at": "2026-01-23T21:59:45.147046-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-1gp",
+        "depends_on_id": "thehousefinch.com-8si",
+        "type": "blocks",
+        "created_at": "2026-01-23T21:59:52.55571-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-1ob",
+    "title": "ADR-005: CRM & Invoicing Platform",
+    "description": "Decide on CRM and invoicing solution.\n\n## Context\nCurrent state: HoneyBook handles:\n- Lead/contact management\n- Email communication tracking\n- Project status tracking\n- Invoicing (manual + supply add-ons)\n- Automated invoice reminders\n- Appointment confirmations/changes/cancellations\n\nPain points:\n- Scheduling is unreliable (moving to Calendly)\n- Double-booking required with Connectteams\n- 'Too complicated for its own good'\n\n## Requirements\n- Lead capture and tracking\n- Contact management\n- Invoicing with manual line items (supplies)\n- Automated invoice reminders (X days overdue - number TBD)\n- Appointment notification emails\n- Integration potential with Calendly and Connectteams\n\n## Options\n\n### Option A: Keep HoneyBook (for CRM/Invoicing only)\n- **Pros**: Already set up, familiar, no migration needed\n- **Cons**: Monthly cost continues, doesn't solve complexity issues\n- **Cost**: $19-79/month depending on plan\n\n### Option B: Dubsado\n- **Pros**: Similar to HoneyBook, good automation, forms, contracts\n- **Cons**: Learning curve, migration effort\n- **Cost**: $20-40/month\n\n### Option C: 17hats\n- **Pros**: All-in-one for service businesses, simpler than HoneyBook\n- **Cons**: Less modern UI, smaller community\n- **Cost**: $15-45/month\n\n### Option D: HubSpot CRM + Stripe Invoicing\n- **Pros**: HubSpot CRM is free, Stripe handles payments, both have good APIs\n- **Cons**: Two systems to manage, less integrated workflow\n- **Cost**: Free (HubSpot CRM) + Stripe fees\n\n### Option E: Custom Solution (Simple CRM + Invoicing)\n- **Pros**: Exactly what you need, can integrate with Connectteams\n- **Cons**: Development effort, ongoing maintenance\n- **Cost**: AWS hosting only\n\n### Option F: Notion + Stripe\n- **Pros**: Flexible, good for small teams, low cost\n- **Cons**: Not purpose-built for CRM, manual processes\n- **Cost**: $10/month\n\n## Recommendation\nTBD - depends on integration requirements and willingness to migrate.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:01:18.395651-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:24:14.421778-05:00",
+    "closed_at": "2026-01-24T00:24:14.421778-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-1ob",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:32.910395-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-24v",
+    "title": "Implement invoicing system",
+    "description": "Build or configure invoicing capabilities.\n\n## Requirements\n- Create invoices with line items\n- Add supplies/extras to invoice\n- Send invoice to client via email\n- Track payment status (sent, paid, overdue)\n- Manual payment recording\n\n## Acceptance Criteria\n- [ ] Can create invoices\n- [ ] Can add line items (sessions, supplies)\n- [ ] Invoice sent to client email\n- [ ] Payment status tracked",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:04:40.661633-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:04:40.661633-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-24v",
+        "depends_on_id": "thehousefinch.com-8si",
+        "type": "parent",
+        "created_at": "2026-01-23T22:04:54.950757-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-24v",
+        "depends_on_id": "thehousefinch.com-377",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:04:55.856668-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-377",
+    "title": "Set up CRM platform",
+    "description": "Implement or configure CRM based on ADR-005.\n\n## Requirements\n- Contact/lead database\n- Lead status tracking (new, contacted, booked, active, inactive)\n- Contact details (name, email, phone, address)\n- Notes/history per contact\n- Integration with website contact form\n\n## Acceptance Criteria\n- [ ] CRM platform configured\n- [ ] Can create/edit contacts\n- [ ] Lead status can be tracked\n- [ ] Contact form submissions create leads",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:04:39.479536-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:04:39.479536-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-377",
+        "depends_on_id": "thehousefinch.com-8si",
+        "type": "parent",
+        "created_at": "2026-01-23T22:04:54.641923-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-377",
+        "depends_on_id": "thehousefinch.com-1ob",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:04:55.560408-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-6se",
+    "title": "Research Connectteams API/integration options",
+    "description": "Investigate how to integrate with Connectteams.\n\n## Goal\nEliminate double-booking between scheduling/CRM and Connectteams.\n\n## Questions to Answer\n- Does Connectteams have an API?\n- What integration options exist (webhooks, Zapier, etc.)?\n- What data needs to sync?\n  - Appointments/bookings\n  - Organizer assignments\n  - Time/location details\n- What are the limitations?\n\n## Acceptance Criteria\n- [ ] Integration options documented\n- [ ] API capabilities understood\n- [ ] Feasibility assessment complete",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:05:14.508548-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:05:14.508548-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-6se",
+        "depends_on_id": "thehousefinch.com-1gp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:05:27.042233-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-7ti",
+    "title": "Design integration architecture",
+    "description": "Design how scheduling/CRM will sync with Connectteams.\n\n## Requirements\n- Single point of entry for bookings\n- Automatic sync to Connectteams\n- Handle conflicts/errors gracefully\n- Audit trail for sync operations\n\n## Deliverables\n- Integration architecture diagram\n- Data flow documentation\n- Error handling strategy\n\n## Acceptance Criteria\n- [ ] Architecture documented\n- [ ] Data flow clear\n- [ ] Error handling defined",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:05:15.628042-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:05:15.628042-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-7ti",
+        "depends_on_id": "thehousefinch.com-1gp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:05:27.231015-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-7ti",
+        "depends_on_id": "thehousefinch.com-6se",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:05:27.857406-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-8si",
+    "title": "Phase 3: CRM & Invoicing",
+    "description": "Implement or integrate CRM and invoicing capabilities.\n\n## Scope\n- Lead management\n- Contact tracking\n- Invoicing (manual entry + supply add-ons)\n- Automated invoice reminders\n- Appointment confirmations/changes/cancellations\n- Client email communications\n\n## Definition of Done\n- Leads captured and tracked\n- Invoices can be created and sent\n- Automated reminders working\n- Appointment notifications sent to clients",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "epic",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T21:59:27.214823-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T21:59:27.214823-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-8si",
+        "depends_on_id": "thehousefinch.com-0wk",
+        "type": "parent",
+        "created_at": "2026-01-23T21:59:44.777529-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-8si",
+        "depends_on_id": "thehousefinch.com-2rc",
+        "type": "blocks",
+        "created_at": "2026-01-23T21:59:52.201664-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-eht",
+    "title": "Implement automated invoice reminders",
+    "description": "Set up automatic reminders for unpaid invoices.\n\n## Requirements\n- Reminder sent X days after invoice if unpaid\n- Configurable reminder interval (TBD - ask client for number)\n- Stop reminders when paid\n- Track reminder history\n\n## Acceptance Criteria\n- [ ] Reminders sent automatically\n- [ ] Correct interval configured\n- [ ] Reminders stop when paid\n- [ ] Reminder history visible",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:04:41.234845-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:04:41.234845-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-eht",
+        "depends_on_id": "thehousefinch.com-8si",
+        "type": "parent",
+        "created_at": "2026-01-23T22:04:55.104198-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-eht",
+        "depends_on_id": "thehousefinch.com-24v",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:04:56.004286-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-n5z",
+    "title": "Implement contact form to CRM integration",
+    "description": "Connect website contact form to CRM.\n\n## Requirements\n- Form submissions create leads in CRM\n- Lead assigned 'new' status\n- Notification sent to admin\n- Auto-response to submitter (optional)\n\n## Acceptance Criteria\n- [ ] Form submission creates CRM lead\n- [ ] Lead has correct status\n- [ ] Admin notified of new lead",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:04:40.078734-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:04:40.078734-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-n5z",
+        "depends_on_id": "thehousefinch.com-8si",
+        "type": "parent",
+        "created_at": "2026-01-23T22:04:54.799498-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-n5z",
+        "depends_on_id": "thehousefinch.com-377",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:04:55.708645-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  }
+]

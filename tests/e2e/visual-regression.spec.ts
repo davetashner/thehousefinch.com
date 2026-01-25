@@ -3,19 +3,23 @@ import { test, expect } from '@playwright/test';
 /**
  * Visual Regression Tests
  *
- * These tests compare the Astro site against baseline screenshots from the
- * original Squarespace site. Since we're rebuilding from scratch with a different
- * framework, we expect significant differences. These tests serve to:
+ * These tests compare the Astro site against baseline screenshots.
+ * They serve to:
  *
- * 1. Document the visual state of the new site
+ * 1. Document the visual state of the site
  * 2. Catch unintended regressions during development
  * 3. Provide visual diffs for review
  *
  * Run with: npx playwright test visual-regression
  * Update snapshots with: npx playwright test visual-regression --update-snapshots
  *
- * Linux snapshots for CI are generated using Docker with the Playwright image.
+ * NOTE: These tests are skipped on PR staging deployments because the base path
+ * differs (/pr-N/ vs /) which causes false positives. Run against production only.
  */
+
+// Skip visual regression tests on PR staging deployments (base path differs)
+const isStaging = process.env.PLAYWRIGHT_BASE_URL?.includes('/pr-');
+test.skip(() => isStaging, 'Skipping visual regression on staging (base path differs)');
 
 // Use relative paths with explicit index.html for home since CloudFront doesn't auto-serve index.html for subdirectories
 const PAGES = [

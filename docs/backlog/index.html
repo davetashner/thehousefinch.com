@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The House Finch - Project Backlog</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f5f5f5;
+        padding: 2rem;
+        color: #333;
+      }
+      h1 {
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+      }
+      .subtitle {
+        color: #666;
+        margin-bottom: 2rem;
+      }
+      .stats {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+      .stat {
+        background: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+      .stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #3498db;
+      }
+      .stat-label {
+        color: #666;
+        font-size: 0.875rem;
+      }
+      .stat.closed .stat-value {
+        color: #27ae60;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+      .column {
+        background: white;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+      .column h2 {
+        font-size: 1rem;
+        color: #666;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .column h2 span {
+        background: #eee;
+        padding: 0.125rem 0.5rem;
+        border-radius: 10px;
+        font-size: 0.75rem;
+        margin-left: 0.5rem;
+      }
+      .issue {
+        background: #f9f9f9;
+        padding: 0.75rem;
+        border-radius: 4px;
+        margin-bottom: 0.5rem;
+        border-left: 3px solid #3498db;
+      }
+      .issue-title {
+        font-weight: 500;
+        font-size: 0.875rem;
+      }
+      .issue-id {
+        color: #999;
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+      }
+      .phase1 .issue {
+        border-left-color: #e74c3c;
+      }
+      .phase2 .issue {
+        border-left-color: #9b59b6;
+      }
+      .phase3 .issue {
+        border-left-color: #f39c12;
+      }
+      .phase4 .issue {
+        border-left-color: #1abc9c;
+      }
+      .infrastructure .issue {
+        border-left-color: #34495e;
+      }
+      .adr .issue {
+        border-left-color: #95a5a6;
+      }
+      footer {
+        margin-top: 2rem;
+        text-align: center;
+        color: #999;
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>The House Finch - Project Backlog</h1>
+    <p class="subtitle">Generated 1/25/2026</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">31</div>
+        <div class="stat-label">Open</div>
+      </div>
+      <div class="stat closed">
+        <div class="stat-value">48</div>
+        <div class="stat-label">Closed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">61%</div>
+        <div class="stat-label">Complete</div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column phase1">
+        <h2>Phase 1: MVP<span>8</span></h2>
+        <div class="issue">
+          <div class="issue-title">Configure DNS and domain cutover</div>
+          <div class="issue-id">thehousefinch.com-0rk</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">
+            Implement appointment reminder emails with organizer profile
+          </div>
+          <div class="issue-id">thehousefinch.com-167</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement newsletter signup</div>
+          <div class="issue-id">thehousefinch.com-4x0</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Build Gift Cards page with Stripe checkout</div>
+          <div class="issue-id">thehousefinch.com-8bh</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Migrate existing newsletter subscribers</div>
+          <div class="issue-id">thehousefinch.com-h31</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Integrate Cal.com for scheduling</div>
+          <div class="issue-id">thehousefinch.com-i9g</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Phase 1: MVP - Website + Basic Scheduling</div>
+          <div class="issue-id">thehousefinch.com-oab</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement analytics</div>
+          <div class="issue-id">thehousefinch.com-xko</div>
+        </div>
+      </div>
+
+      <div class="column phase2">
+        <h2>Phase 2: Member Portal<span>9</span></h2>
+        <div class="issue">
+          <div class="issue-title">The House Finch Website Migration</div>
+          <div class="issue-id">thehousefinch.com-0wk</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Phase 2: Member Portal</div>
+          <div class="issue-id">thehousefinch.com-2rc</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Build admin dashboard for CRM</div>
+          <div class="issue-id">thehousefinch.com-a7d</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Build member appointment view</div>
+          <div class="issue-id">thehousefinch.com-cbc</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement member self-booking</div>
+          <div class="issue-id">thehousefinch.com-d5g</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Build member dashboard</div>
+          <div class="issue-id">thehousefinch.com-e0a</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement member authentication</div>
+          <div class="issue-id">thehousefinch.com-ipn</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Build member hour tracking</div>
+          <div class="issue-id">thehousefinch.com-jbs</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement hour purchase for members</div>
+          <div class="issue-id">thehousefinch.com-ynw</div>
+        </div>
+      </div>
+
+      <div class="column phase3">
+        <h2>Phase 3: CRM & Invoicing<span>8</span></h2>
+        <div class="issue">
+          <div class="issue-title">Phase 4: Integration</div>
+          <div class="issue-id">thehousefinch.com-1gp</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement invoicing system</div>
+          <div class="issue-id">thehousefinch.com-24v</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Set up CRM platform</div>
+          <div class="issue-id">thehousefinch.com-377</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Research Connectteams API/integration options</div>
+          <div class="issue-id">thehousefinch.com-6se</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Design integration architecture</div>
+          <div class="issue-id">thehousefinch.com-7ti</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Phase 3: CRM &amp; Invoicing</div>
+          <div class="issue-id">thehousefinch.com-8si</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement automated invoice reminders</div>
+          <div class="issue-id">thehousefinch.com-eht</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement contact form to CRM integration</div>
+          <div class="issue-id">thehousefinch.com-n5z</div>
+        </div>
+      </div>
+
+      <div class="column phase4">
+        <h2>Phase 4: Integration<span>3</span></h2>
+        <div class="issue">
+          <div class="issue-title">Test and validate integration</div>
+          <div class="issue-id">thehousefinch.com-0w6</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement appointment notification emails</div>
+          <div class="issue-id">thehousefinch.com-flb</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">Implement scheduling to Connectteams sync</div>
+          <div class="issue-id">thehousefinch.com-wrv</div>
+        </div>
+      </div>
+
+      <div class="column infrastructure">
+        <h2>Infrastructure<span>3</span></h2>
+        <div class="issue">
+          <div class="issue-title">Implement performance testing</div>
+          <div class="issue-id">thehousefinch.com-8sh</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">
+            Match hero section translucent overlay styling to original site
+          </div>
+          <div class="issue-id">thehousefinch.com-hpv2</div>
+        </div>
+        <div class="issue">
+          <div class="issue-title">
+            Replace or supplement Ready to Get Started CTA with proper homepage sections
+          </div>
+          <div class="issue-id">thehousefinch.com-hpv5</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        Data from .beads/issues.jsonl |
+        <a href="https://github.com/davetashner/thehousefinch.com">View Repository</a>
+      </p>
+    </footer>
+  </body>
+</html>
