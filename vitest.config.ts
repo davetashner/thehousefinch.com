@@ -7,8 +7,24 @@ export default defineConfig({
     environment: 'node',
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'lcov'],
-      exclude: ['node_modules/', 'tests/', 'dist/', '.astro/', 'sanity/'],
+      reporter: ['text', 'lcov', 'json-summary'],
+      include: ['sanity/lib/**/*.ts'],
+      exclude: [
+        'node_modules/',
+        'tests/',
+        'dist/',
+        '.astro/',
+        '**/*.config.*',
+        '**/*.d.ts',
+        'scripts/',
+        'src/**/*.astro',
+      ],
+      thresholds: {
+        statements: 60,
+        branches: 60,
+        functions: 60,
+        lines: 60,
+      },
     },
   },
 });
