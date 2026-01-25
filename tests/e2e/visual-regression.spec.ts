@@ -14,8 +14,7 @@ import { test, expect } from '@playwright/test';
  * Run with: npx playwright test visual-regression
  * Update snapshots with: npx playwright test visual-regression --update-snapshots
  *
- * Note: These tests are skipped in CI since baseline snapshots need to be
- * generated locally first. Run locally and commit snapshots to enable in CI.
+ * Linux snapshots for CI are generated using Docker with the Playwright image.
  */
 
 // Use relative paths with explicit index.html for home since CloudFront doesn't auto-serve index.html for subdirectories
@@ -27,16 +26,12 @@ const PAGES = [
   { path: './pricing', name: 'pricing' },
   { path: './membership', name: 'membership' },
   { path: './contact', name: 'contact' },
-  // Add more pages as they are built
-  // { path: './social', name: 'social' },
-  // { path: './blog', name: 'blog' },
-  // { path: './gift-cards', name: 'giftcards' },
+  { path: './social', name: 'social' },
+  { path: './blog', name: 'blog' },
+  { path: './gift-cards', name: 'gift-cards' },
 ];
 
-// Skip visual regression tests in CI - they require baseline snapshots to be committed first
-// Run locally with: npx playwright test visual-regression --update-snapshots
 test.describe('Visual Regression', () => {
-  test.skip(!!process.env.CI, 'Visual regression tests skipped in CI - no baseline snapshots');
   test.describe('Desktop', () => {
     test.use({ viewport: { width: 1440, height: 900 } });
 
