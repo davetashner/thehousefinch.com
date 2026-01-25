@@ -32,15 +32,30 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 - [x] Add E2E test job that runs after staging deployment
 
 **Phase 2 - Core Testing**
-- [ ] Integrate accessibility tests (axe-core) into E2E job
-- [ ] Add Lighthouse CI for performance regression detection
+- [x] Integrate accessibility tests (axe-core) into E2E job
+- [x] Add Lighthouse CI for performance regression detection
 - [ ] Set up coverage thresholds (e.g., 60% minimum)
 - [ ] Remove unnecessary AWS credentials from validate-staging (only needs curl)
 
 **Phase 3 - Advanced**
-- [ ] Visual regression testing with snapshot storage strategy
+- [x] Visual regression testing with snapshot storage strategy
 - [ ] Component-level tests for React components
 - [ ] Bundle size tracking with size-limit
+
+#### Accessibility Fixes (Discovered in Testing)
+Best-practice issues identified by axe-core accessibility tests:
+
+**Color Contrast** (WCAG AA - serious)
+- [ ] Fix gold accent color (#c9a87c) contrast on light backgrounds
+  - Team page: team-origin text insufficient contrast (2.1:1, needs 4.5:1)
+  - About page: similar gold text issues
+  - Membership page: price-callout white on gold insufficient (2.23:1)
+
+**Heading Structure** (Best Practice)
+- [ ] Add semantic h1 headings to all pages (currently using h2 as main heading)
+
+**Landmark Structure** (Best Practice)
+- [ ] Review aside element placement in about/team pages (nested in main landmark)
 
 #### ADRs (No Blockers)
 1. **ADR-001: Hosting Architecture** (thehousefinch.com-7i0) - Decide static vs serverless vs container

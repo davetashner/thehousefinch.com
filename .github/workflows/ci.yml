@@ -606,6 +606,64 @@ jobs:
             echo "- ❌ Some E2E tests failed - check Playwright report artifact" >> $GITHUB_STEP_SUMMARY
           fi
 
+  # Run Lighthouse against staging deployment
+  lighthouse-ci:
+    name: Lighthouse CI
+    needs: [deploy-staging]
+    if: always() && needs.deploy-staging.result == 'success' && needs.deploy-staging.outputs.deployed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Lighthouse
+        run: npm install -g lighthouse
+
+      - name: Run Lighthouse audit
+        run: |
+          lighthouse "${{ needs.deploy-staging.outputs.staging-base-url }}index.html" \
+            --output=json,html \
+            --output-path=./lighthouse-report \
+            --chrome-flags="--headless --no-sandbox" \
+            --only-categories=performance,accessibility,best-practices,seo
+
+      - name: Check scores and report
+        run: |
+          PERF=$(jq '.categories.performance.score * 100' lighthouse-report.report.json)
+          A11Y=$(jq '.categories.accessibility.score * 100' lighthouse-report.report.json)
+          BP=$(jq '.categories["best-practices"].score * 100' lighthouse-report.report.json)
+          SEO=$(jq '.categories.seo.score * 100' lighthouse-report.report.json)
+
+          echo "### Lighthouse Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Category | Score |" >> $GITHUB_STEP_SUMMARY
+          echo "|----------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Performance | ${PERF%.*}% |" >> $GITHUB_STEP_SUMMARY
+          echo "| Accessibility | ${A11Y%.*}% |" >> $GITHUB_STEP_SUMMARY
+          echo "| Best Practices | ${BP%.*}% |" >> $GITHUB_STEP_SUMMARY
+          echo "| SEO | ${SEO%.*}% |" >> $GITHUB_STEP_SUMMARY
+
+          # Fail if accessibility below 90%
+          if (( $(echo "$A11Y < 90" | bc -l) )); then
+            echo "::error::Accessibility score (${A11Y%.*}%) is below 90%"
+            exit 1
+          fi
+
+      - name: Upload Lighthouse report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-report
+          path: |
+            lighthouse-report.report.json
+            lighthouse-report.report.html
+          retention-days: 7
+
   # Validate production deployment
   validate-production:
     name: Validate Production
