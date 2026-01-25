@@ -294,6 +294,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       deployed: ${{ steps.should-deploy.outputs.skip != 'true' && steps.infra.outputs.stack_exists == 'true' }}
+      staging-url: ${{ steps.deploy.outputs.url }}
+      staging-base-url: ${{ steps.deploy.outputs.base_url }}
     environment:
       name: staging
       url: ${{ steps.deploy.outputs.url }}
@@ -403,7 +405,51 @@ jobs:
 
           # Note: CloudFront doesn't auto-serve index.html for subdirs, so include it explicitly
           STAGING_URL="https://${{ steps.infra.outputs.staging-url }}/pr-${PR_NUMBER}/index.html"
+          # Base URL with trailing slash for Playwright
+          STAGING_BASE_URL="https://${{ steps.infra.outputs.staging-url }}/pr-${PR_NUMBER}/"
           echo "url=$STAGING_URL" >> $GITHUB_OUTPUT
+          echo "base_url=$STAGING_BASE_URL" >> $GITHUB_OUTPUT
+
+      - name: Validate staging deployment
+        if: steps.should-deploy.outputs.skip != 'true' && steps.infra.outputs.stack_exists == 'true'
+        run: |
+          echo "Testing: ${{ steps.deploy.outputs.url }}"
+
+          # Retry up to 3 times with delay (CloudFront propagation)
+          for i in 1 2 3; do
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "${{ steps.deploy.outputs.url }}")
+            if [ "$HTTP_STATUS" = "200" ]; then
+              echo "✅ HTTP 200 OK"
+              break
+            fi
+            echo "Attempt $i: HTTP $HTTP_STATUS, retrying in 10s..."
+            sleep 10
+          done
+
+          if [ "$HTTP_STATUS" != "200" ]; then
+            echo "::error::Staging site returned HTTP $HTTP_STATUS"
+            exit 1
+          fi
+
+      - name: Check security headers
+        if: steps.should-deploy.outputs.skip != 'true' && steps.infra.outputs.stack_exists == 'true'
+        run: |
+          HEADERS=$(curl -sI --max-time 30 "${{ steps.deploy.outputs.url }}")
+
+          echo "### Staging Security Headers" >> $GITHUB_STEP_SUMMARY
+
+          # CloudFront managed headers
+          if echo "$HEADERS" | grep -qi "x-content-type-options"; then
+            echo "- ✅ X-Content-Type-Options present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ⚠️ X-Content-Type-Options missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          if echo "$HEADERS" | grep -qi "x-frame-options"; then
+            echo "- ✅ X-Frame-Options present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ⚠️ X-Frame-Options missing" >> $GITHUB_STEP_SUMMARY
+          fi
 
       - name: Comment PR with staging URL
         if: steps.should-deploy.outputs.skip != 'true' && steps.infra.outputs.stack_exists == 'true'
@@ -499,77 +545,11 @@ jobs:
           echo "- URL: ${{ needs.deploy-infrastructure.outputs.production-url }}" >> $GITHUB_STEP_SUMMARY
           echo "- Bucket: \`${{ needs.deploy-infrastructure.outputs.production-bucket }}\`" >> $GITHUB_STEP_SUMMARY
 
-  # Validate staging deployment
-  validate-staging:
-    name: Validate Staging
-    needs: [deploy-staging]
-    if: always() && needs.deploy-staging.result == 'success' && needs.deploy-staging.outputs.deployed == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v5
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
-
-      - name: Get staging URL
-        id: url
-        run: |
-          OUTPUTS=$(aws cloudformation describe-stacks \
-            --stack-name ${{ env.STACK_NAME }} \
-            --query 'Stacks[0].Outputs' \
-            --output json)
-
-          STAGING_DOMAIN=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingDistributionDomain") | .OutputValue')
-          PR_NUMBER=${{ github.event.pull_request.number }}
-          STAGING_URL="https://${STAGING_DOMAIN}/pr-${PR_NUMBER}/index.html"
-          echo "staging_url=$STAGING_URL" >> $GITHUB_OUTPUT
-
-      - name: HTTP smoke test
-        run: |
-          echo "Testing: ${{ steps.url.outputs.staging_url }}"
-
-          # Retry up to 3 times with delay (CloudFront propagation)
-          for i in 1 2 3; do
-            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "${{ steps.url.outputs.staging_url }}")
-            if [ "$HTTP_STATUS" = "200" ]; then
-              echo "✅ HTTP 200 OK"
-              break
-            fi
-            echo "Attempt $i: HTTP $HTTP_STATUS, retrying in 10s..."
-            sleep 10
-          done
-
-          if [ "$HTTP_STATUS" != "200" ]; then
-            echo "::error::Staging site returned HTTP $HTTP_STATUS"
-            exit 1
-          fi
-
-      - name: Check security headers
-        run: |
-          HEADERS=$(curl -sI --max-time 30 "${{ steps.url.outputs.staging_url }}")
-
-          echo "### Staging Security Headers" >> $GITHUB_STEP_SUMMARY
-
-          # CloudFront managed headers
-          if echo "$HEADERS" | grep -qi "x-content-type-options"; then
-            echo "- ✅ X-Content-Type-Options present" >> $GITHUB_STEP_SUMMARY
-          else
-            echo "- ⚠️ X-Content-Type-Options missing" >> $GITHUB_STEP_SUMMARY
-          fi
-
-          if echo "$HEADERS" | grep -qi "x-frame-options"; then
-            echo "- ✅ X-Frame-Options present" >> $GITHUB_STEP_SUMMARY
-          else
-            echo "- ⚠️ X-Frame-Options missing" >> $GITHUB_STEP_SUMMARY
-          fi
-
   # Run E2E tests against staging deployment
   e2e-tests:
     name: E2E Tests
-    needs: [deploy-staging, validate-staging]
-    if: always() && needs.deploy-staging.result == 'success' && needs.deploy-staging.outputs.deployed == 'true' && needs.validate-staging.result == 'success'
+    needs: [deploy-staging]
+    if: always() && needs.deploy-staging.result == 'success' && needs.deploy-staging.outputs.deployed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -584,34 +564,27 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
       - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
 
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v5
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
-
-      - name: Get staging URL
-        id: url
-        run: |
-          OUTPUTS=$(aws cloudformation describe-stacks \
-            --stack-name ${{ env.STACK_NAME }} \
-            --query 'Stacks[0].Outputs' \
-            --output json)
-
-          STAGING_DOMAIN=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingDistributionDomain") | .OutputValue')
-          PR_NUMBER=${{ github.event.pull_request.number }}
-          # Trailing slash is required for Playwright baseURL to resolve relative paths correctly
-          STAGING_URL="https://${STAGING_DOMAIN}/pr-${PR_NUMBER}/"
-          echo "staging_url=$STAGING_URL" >> $GITHUB_OUTPUT
+      - name: Install Playwright deps (if cached)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
 
       - name: Run E2E tests
         run: npx playwright test --project=chromium
         env:
-          PLAYWRIGHT_BASE_URL: ${{ steps.url.outputs.staging_url }}
+          PLAYWRIGHT_BASE_URL: ${{ needs.deploy-staging.outputs.staging-base-url }}
           CI: true
 
       - name: Upload Playwright report
@@ -626,7 +599,7 @@ jobs:
         if: always()
         run: |
           echo "### E2E Test Results" >> $GITHUB_STEP_SUMMARY
-          echo "- Base URL: ${{ steps.url.outputs.staging_url }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Base URL: ${{ needs.deploy-staging.outputs.staging-base-url }}" >> $GITHUB_STEP_SUMMARY
           if [ "${{ job.status }}" = "success" ]; then
             echo "- ✅ All E2E tests passed" >> $GITHUB_STEP_SUMMARY
           else
