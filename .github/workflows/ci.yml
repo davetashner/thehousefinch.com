@@ -189,6 +189,10 @@ jobs:
         if: steps.check-package.outputs.has_package == 'true'
         run: npm run lint --if-present
 
+      - name: Format check
+        if: steps.check-package.outputs.has_package == 'true'
+        run: npm run format:check --if-present
+
       - name: Type check
         if: steps.check-package.outputs.has_package == 'true'
         run: npm run typecheck --if-present
@@ -559,6 +563,74 @@ jobs:
             echo "- ✅ X-Frame-Options present" >> $GITHUB_STEP_SUMMARY
           else
             echo "- ⚠️ X-Frame-Options missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  # Run E2E tests against staging deployment
+  e2e-tests:
+    name: E2E Tests
+    needs: [deploy-staging, validate-staging]
+    if: always() && needs.deploy-staging.result == 'success' && needs.deploy-staging.outputs.deployed == 'true' && needs.validate-staging.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Get staging URL
+        id: url
+        run: |
+          OUTPUTS=$(aws cloudformation describe-stacks \
+            --stack-name ${{ env.STACK_NAME }} \
+            --query 'Stacks[0].Outputs' \
+            --output json)
+
+          STAGING_DOMAIN=$(echo $OUTPUTS | jq -r '.[] | select(.OutputKey=="StagingDistributionDomain") | .OutputValue')
+          PR_NUMBER=${{ github.event.pull_request.number }}
+          # Trailing slash is required for Playwright baseURL to resolve relative paths correctly
+          STAGING_URL="https://${STAGING_DOMAIN}/pr-${PR_NUMBER}/"
+          echo "staging_url=$STAGING_URL" >> $GITHUB_OUTPUT
+
+      - name: Run E2E tests
+        run: npx playwright test --project=chromium
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ steps.url.outputs.staging_url }}
+          CI: true
+
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+      - name: E2E test summary
+        if: always()
+        run: |
+          echo "### E2E Test Results" >> $GITHUB_STEP_SUMMARY
+          echo "- Base URL: ${{ steps.url.outputs.staging_url }}" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "- ✅ All E2E tests passed" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ❌ Some E2E tests failed - check Playwright report artifact" >> $GITHUB_STEP_SUMMARY
           fi
 
   # Validate production deployment

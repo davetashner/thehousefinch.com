@@ -24,7 +24,25 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 
 ### Recommended Next Items
 
-#### Immediate (No Blockers)
+#### QA/Pipeline Improvements (Ready Now)
+
+**Phase 1 - Quick Wins**
+- [ ] Add `npm run format:check` to CI Build & Test job
+- [ ] Fix broken SARIF upload in security.yml (npm audit doesn't generate this file)
+- [ ] Add E2E test job that runs after staging deployment
+
+**Phase 2 - Core Testing**
+- [ ] Integrate accessibility tests (axe-core) into E2E job
+- [ ] Add Lighthouse CI for performance regression detection
+- [ ] Set up coverage thresholds (e.g., 60% minimum)
+- [ ] Remove unnecessary AWS credentials from validate-staging (only needs curl)
+
+**Phase 3 - Advanced**
+- [ ] Visual regression testing with snapshot storage strategy
+- [ ] Component-level tests for React components
+- [ ] Bundle size tracking with size-limit
+
+#### ADRs (No Blockers)
 1. **ADR-001: Hosting Architecture** (thehousefinch.com-7i0) - Decide static vs serverless vs container
 2. **ADR-002: CMS Selection** (thehousefinch.com-8eo) - Choose content management approach
 3. **ADR-003: Payment/Checkout** (thehousefinch.com-jvy) - Stripe integration approach
@@ -42,6 +60,14 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 - [x] Staging deployment working (PR previews)
 - [x] ADR-010: Infrastructure Deployment Strategy
 - [x] ADR-011: CloudFormation Stack Pattern
+- [x] Content pages: About, Team, Process, Pricing, Membership, Contact (#20)
+- [x] CloudFront routing fix for static pages + favicon (#22)
+- [x] About dropdown menu expansion + image shadows (#23)
+- [x] CI fix: Dependabot PRs skip deployment gracefully (#27, #28)
+- [x] Dependabot: actions/download-artifact v4→v7 (#24)
+- [x] Dependabot: aws-actions/configure-aws-credentials v4→v5 (#25)
+
+- [x] Dependabot: codecov/codecov-action v4→v5 (#26)
 
 ### Previously Completed
 - [x] GitHub repository created and pushed

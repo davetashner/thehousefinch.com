@@ -44,27 +44,51 @@ const currentPath = Astro.url.pathname;
       <li class="has-dropdown">
         <button class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
           About
-          <svg class="dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg
+            class="dropdown-arrow"
+            width="10"
+            height="6"
+            viewBox="0 0 10 6"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M1 1L5 5L9 1"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
           </svg>
         </button>
         <ul class="dropdown-menu" role="list">
-          {aboutSubmenu.map((link) => (
-            <li>
-              <a
-                href={`${base}${link.href}`}
-                class:list={['dropdown-link', { active: currentPath === `${base}${link.href}` || currentPath === `${base}${link.href}/` }]}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {
+            aboutSubmenu.map((link) => (
+              <li>
+                <a
+                  href={`${base}${link.href}`}
+                  class:list={[
+                    'dropdown-link',
+                    {
+                      active:
+                        currentPath === `${base}${link.href}` ||
+                        currentPath === `${base}${link.href}/`,
+                    },
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </li>
       <li>
         <a
           href={`${base}blog`}
-          class:list={['nav-link', { active: currentPath === `${base}blog` || currentPath === `${base}blog/` }]}
+          class:list={[
+            'nav-link',
+            { active: currentPath === `${base}blog` || currentPath === `${base}blog/` },
+          ]}
         >
           Blog
         </a>
@@ -72,7 +96,10 @@ const currentPath = Astro.url.pathname;
       <li>
         <a
           href={`${base}gift-cards`}
-          class:list={['nav-link', { active: currentPath === `${base}gift-cards` || currentPath === `${base}gift-cards/` }]}
+          class:list={[
+            'nav-link',
+            { active: currentPath === `${base}gift-cards` || currentPath === `${base}gift-cards/` },
+          ]}
         >
           Gift of Organization
         </a>
@@ -100,16 +127,24 @@ const currentPath = Astro.url.pathname;
       <span class="close-icon">&times;</span>
     </button>
     <ul class="mobile-nav-links" role="list">
-      {mobileNavLinks.map((link) => (
-        <li>
-          <a
-            href={`${base}${link.href}`}
-            class:list={['mobile-nav-link', { active: currentPath === `${base}${link.href}` || currentPath === `${base}${link.href}/` }]}
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
+      {
+        mobileNavLinks.map((link) => (
+          <li>
+            <a
+              href={`${base}${link.href}`}
+              class:list={[
+                'mobile-nav-link',
+                {
+                  active:
+                    currentPath === `${base}${link.href}` || currentPath === `${base}${link.href}/`,
+                },
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
       <li>
         <a href={`${base}contact`} class="mobile-nav-link contact-link">Contact</a>
       </li>
@@ -212,7 +247,10 @@ const currentPath = Astro.url.pathname;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s ease;
   }
 
   .has-dropdown:hover .dropdown-menu,
@@ -251,7 +289,9 @@ const currentPath = Astro.url.pathname;
     padding: 0.6rem 1.25rem;
     border-radius: 20px;
     border: 2px solid white;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
 
   .contact-btn:hover {
@@ -276,7 +316,9 @@ const currentPath = Astro.url.pathname;
     width: 24px;
     height: 2px;
     background-color: white;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
   }
 
   /* Mobile Navigation Overlay */
@@ -294,7 +336,9 @@ const currentPath = Astro.url.pathname;
     justify-content: center;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
   }
 
   .mobile-nav-overlay.open {

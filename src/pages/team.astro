@@ -8,42 +8,45 @@ const teamMembers = [
     name: 'Julie',
     image: 'julie.jpg',
     origin: 'Ellington, CT',
-    bio: `Julie is a creative spirit who enjoys sewing, crafting, and camping adventures with her young daughter. A true fall enthusiast who loves to travel, she brings her background as a former business and IT consultant to every organizing project. Julie has a particular disdain for inefficient processes, which makes her perfect for creating streamlined, functional spaces.`
+    bio: `Julie is a creative spirit who enjoys sewing, crafting, and camping adventures with her young daughter. A true fall enthusiast who loves to travel, she brings her background as a former business and IT consultant to every organizing project. Julie has a particular disdain for inefficient processes, which makes her perfect for creating streamlined, functional spaces.`,
   },
   {
     name: 'LC',
     image: 'lc.jpg',
     origin: 'East Tennessee',
-    bio: `LC is an East Tennessee native who enjoys needlepoint, hot yoga, and searching for shark teeth on Florida beaches. A self-described "solar-powered" introvert, she treasures time with her husband and two sons. When asked about her dream organizing job, LC says she'd love to organize Kenny Chesney's belongings!`
+    bio: `LC is an East Tennessee native who enjoys needlepoint, hot yoga, and searching for shark teeth on Florida beaches. A self-described "solar-powered" introvert, she treasures time with her husband and two sons. When asked about her dream organizing job, LC says she'd love to organize Kenny Chesney's belongings!`,
   },
   {
     name: 'Melanie',
     image: 'melanie.jpg',
     origin: 'Mount Airy, MD',
-    bio: `Melanie is a planner who thrives on mystery books, beach trips, and organizing any closet she can get her hands on. Originally from Mount Airy, MD, she's now a mother of two children and two chocolate labs. She has a weakness for Reese's peanut butter treats and, if she could have any superpower, she'd choose mind-reading.`
+    bio: `Melanie is a planner who thrives on mystery books, beach trips, and organizing any closet she can get her hands on. Originally from Mount Airy, MD, she's now a mother of two children and two chocolate labs. She has a weakness for Reese's peanut butter treats and, if she could have any superpower, she'd choose mind-reading.`,
   },
   {
     name: 'Nicole',
     image: 'nicole.jpg',
     origin: 'York, PA',
-    bio: `Nicole is a fall-loving extrovert who enjoys cooking, sunbathing, and beach drives. Originally from York, PA, she now calls Richmond home with her two Maltipoos. She loves Bravo shows and brunching at Joe's Inn. Her dream destination is Greece, and she values reliability in the people around her.`
+    bio: `Nicole is a fall-loving extrovert who enjoys cooking, sunbathing, and beach drives. Originally from York, PA, she now calls Richmond home with her two Maltipoos. She loves Bravo shows and brunching at Joe's Inn. Her dream destination is Greece, and she values reliability in the people around her.`,
   },
   {
     name: 'Marci',
     image: 'marci.jpg',
     origin: 'Hancock, NY',
-    bio: `Marci originally hails from Hancock, NY and has a deep love for both mountains and beaches. She enjoys bourbon, reading, and spending time with her collection of pets. A mix of introvert and extrovert, Marci has an impressive claim to fame: she once sang the national anthem at a Major League Baseball game!`
+    bio: `Marci originally hails from Hancock, NY and has a deep love for both mountains and beaches. She enjoys bourbon, reading, and spending time with her collection of pets. A mix of introvert and extrovert, Marci has an impressive claim to fame: she once sang the national anthem at a Major League Baseball game!`,
   },
   {
     name: 'Blythe',
     image: 'blythe.jpg',
     origin: 'Richmond, VA',
-    bio: `Blythe is a Richmond native and fall enthusiast who loves reading, riding horses, yoga, and hiking. She prefers cozy loungewear and beach vacations. A thoughtful introvert with an interest in visiting Japan, Blythe has eclectic taste in music; she enjoys both grunge and 1980s hair bands.`
-  }
+    bio: `Blythe is a Richmond native and fall enthusiast who loves reading, riding horses, yoga, and hiking. She prefers cozy loungewear and beach vacations. A thoughtful introvert with an interest in visiting Japan, Blythe has eclectic taste in music; she enjoys both grunge and 1980s hair bands.`,
+  },
 ];
 ---
 
-<BaseLayout title="Meet the Team" description="Meet the team behind The House Finch - professional home organizers in Richmond, VA dedicated to helping you create a tidy nest.">
+<BaseLayout
+  title="Meet the Team"
+  description="Meet the team behind The House Finch - professional home organizers in Richmond, VA dedicated to helping you create a tidy nest."
+>
   <section class="hero" style={`background-image: url('${base}images/team/hero-banner.jpg')`}>
     <div class="hero-overlay">
       <img src={`${base}logo-white.png`} alt="The House Finch" class="hero-logo" />
@@ -66,25 +69,27 @@ const teamMembers = [
           <p class="intro">The people behind your tidy nest</p>
 
           <div class="team-grid">
-            {teamMembers.map((member) => (
-              <article class="team-card">
-                <div class="team-image-wrapper">
-                  <img
-                    src={`${base}images/team/${member.image}`}
-                    alt={member.name}
-                    class="team-image"
-                    loading="lazy"
-                    width="300"
-                    height="300"
-                  />
-                </div>
-                <div class="team-card-content">
-                  <h2 class="team-name">{member.name}</h2>
-                  <p class="team-origin">{member.origin}</p>
-                  <p class="team-bio">{member.bio}</p>
-                </div>
-              </article>
-            ))}
+            {
+              teamMembers.map((member) => (
+                <article class="team-card">
+                  <div class="team-image-wrapper">
+                    <img
+                      src={`${base}images/team/${member.image}`}
+                      alt={member.name}
+                      class="team-image"
+                      loading="lazy"
+                      width="300"
+                      height="300"
+                    />
+                  </div>
+                  <div class="team-card-content">
+                    <h2 class="team-name">{member.name}</h2>
+                    <p class="team-origin">{member.origin}</p>
+                    <p class="team-bio">{member.bio}</p>
+                  </div>
+                </article>
+              ))
+            }
           </div>
         </div>
       </div>
@@ -192,7 +197,9 @@ const teamMembers = [
     background-color: var(--color-background-alt);
     border-radius: 8px;
     padding: var(--spacing-lg);
-    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    transition:
+      transform var(--transition-base),
+      box-shadow var(--transition-base);
   }
 
   .team-card:hover {

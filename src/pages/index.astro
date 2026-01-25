@@ -4,11 +4,18 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Home" description="Professional home organization in Richmond, VA. Everyone deserves a tidy nest. The House Finch helps clients make the most of their spaces.">
+<BaseLayout
+  title="Home"
+  description="Professional home organization in Richmond, VA. Everyone deserves a tidy nest. The House Finch helps clients make the most of their spaces."
+>
   <section class="hero" style={`background-image: url('${base}images/home/hero-background.webp')`}>
     <div class="hero-overlay">
       <div class="container">
-        <p class="tagline">Professional Home Organizers in Richmond, VA Specializing in Busy Families, Empty Nesters, And Movers. We Have Products For Any Budget. One of RVA's Most Established Professional Organizers.</p>
+        <p class="tagline">
+          Professional Home Organizers in Richmond, VA Specializing in Busy Families, Empty Nesters,
+          And Movers. We Have Products For Any Budget. One of RVA's Most Established Professional
+          Organizers.
+        </p>
       </div>
     </div>
   </section>
@@ -16,15 +23,19 @@ const base = import.meta.env.BASE_URL;
   <section class="intro section">
     <div class="container">
       <div class="intro-content">
-        <img src={`${base}images/home/hf-crest.png`} alt="The House Finch" class="hf-crest" width="120" height="120" />
+        <img
+          src={`${base}images/home/hf-crest.png`}
+          alt="The House Finch"
+          class="hf-crest"
+          width="120"
+          height="120"
+        />
         <div class="intro-text">
           <p class="lead">
             <em>The House Finch</em> helps clients make the most of the areas in which they live and work
             since everyone deserves a tidy nest.
           </p>
-          <p>
-            We are professional organizers who can help in any room of your home or business.
-          </p>
+          <p>We are professional organizers who can help in any room of your home or business.</p>
           <p class="stages-intro">
             Below are a few stages of life where <em>The House Finch</em> specializes.
           </p>
@@ -37,13 +48,19 @@ const base = import.meta.env.BASE_URL;
     <div class="container">
       <div class="services-grid">
         <article class="service-card">
-          <img src={`${base}images/home/busy-family.jpg`} alt="Organized storage bins for busy families" class="service-image" loading="lazy" />
+          <img
+            src={`${base}images/home/busy-family.jpg`}
+            alt="Organized storage bins for busy families"
+            class="service-image"
+            loading="lazy"
+          />
           <div class="service-content">
             <h2>Busy Family</h2>
             <p>
-              Whether you want to deal with those messy closets, keep your seasonal kid clothes organized,
-              or need a playroom workover, The House Finch can help. Allow us to guide you in
-              optimizing your storage and show you with happy spaces for your family to enjoy.
+              Whether you want to deal with those messy closets, keep your seasonal kid clothes
+              organized, or need a playroom workover, The House Finch can help. Allow us to guide
+              you in optimizing your storage and show you with happy spaces for your family to
+              enjoy.
             </p>
             <p>
               We acknowledge that many of you are fully capable of organizing, but either don't have
@@ -53,14 +70,19 @@ const base = import.meta.env.BASE_URL;
         </article>
 
         <article class="service-card">
-          <img src={`${base}images/home/empty-nesting.jpg`} alt="Empty nest representing new chapter of life" class="service-image" loading="lazy" />
+          <img
+            src={`${base}images/home/empty-nesting.jpg`}
+            alt="Empty nest representing new chapter of life"
+            class="service-image"
+            loading="lazy"
+          />
           <div class="service-content">
             <h2>Empty Nesting</h2>
             <p>
-              Have your children moved away and left you with loads inside your home? Allow us to help
-              to purpose your spaces in the new life. The House Finch can make room for new hobbies,
-              grandchildren, or just give you some more room to breathe easier. We'll help donate
-              and sell any belongings that are no longer needed.
+              Have your children moved away and left you with loads inside your home? Allow us to
+              help to purpose your spaces in the new life. The House Finch can make room for new
+              hobbies, grandchildren, or just give you some more room to breathe easier. We'll help
+              donate and sell any belongings that are no longer needed.
             </p>
             <p>
               Taking time to get organized now will clear your mind to make plans for your future!
@@ -69,17 +91,22 @@ const base = import.meta.env.BASE_URL;
         </article>
 
         <article class="service-card">
-          <img src={`${base}images/home/moving.jpg`} alt="Moving boxes being packed" class="service-image" loading="lazy" />
+          <img
+            src={`${base}images/home/moving.jpg`}
+            alt="Moving boxes being packed"
+            class="service-image"
+            loading="lazy"
+          />
           <div class="service-content">
             <h2>Moving</h2>
             <p>
-              Whether you're buying, selling or moving into a new rental, this is the perfect opportunity
-              to assess your belongings and decide what's worth bringing along. We'll help you sort,
-              purge and do some light packing to help you get ready to make a move.
+              Whether you're buying, selling or moving into a new rental, this is the perfect
+              opportunity to assess your belongings and decide what's worth bringing along. We'll
+              help you sort, purge and do some light packing to help you get ready to make a move.
             </p>
             <p>
-              We also love being a part of the "unpacking" process and can help optimize storage areas,
-              getting you settled into your new home quickly.
+              We also love being a part of the "unpacking" process and can help optimize storage
+              areas, getting you settled into your new home quickly.
             </p>
           </div>
         </article>
@@ -91,7 +118,12 @@ const base = import.meta.env.BASE_URL;
     <div class="container">
       <div class="donation-guide-content">
         <div class="donation-guide-image">
-          <img src={`${base}images/donation-guide.png`} alt="The House Finch Donation Guide" width="300" height="300" />
+          <img
+            src={`${base}images/donation-guide.png`}
+            alt="The House Finch Donation Guide"
+            width="300"
+            height="300"
+          />
         </div>
         <div class="donation-guide-form">
           <h2>Sign Up</h2>
@@ -107,18 +139,49 @@ const base = import.meta.env.BASE_URL;
       </div>
       <div class="social-icons">
         <a href="mailto:info@thehousefinch.com" aria-label="Email">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+            ><path
+              d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+            ></path></svg
+          >
         </a>
-        <a href="https://facebook.com/thehousefinch" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        <a
+          href="https://facebook.com/thehousefinch"
+          aria-label="Facebook"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+            ><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+            ></path></svg
+          >
         </a>
-        <a href="https://instagram.com/thehousefinch" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        <a
+          href="https://instagram.com/thehousefinch"
+          aria-label="Instagram"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path
+              d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line
+              x1="17.5"
+              y1="6.5"
+              x2="17.51"
+              y2="6.5"></line></svg
+          >
         </a>
       </div>
     </div>
   </section>
-
 </BaseLayout>
 
 <style>
@@ -335,7 +398,6 @@ const base = import.meta.env.BASE_URL;
       font-size: 1.5rem;
     }
 
-
     .services-grid {
       grid-template-columns: repeat(3, 1fr);
     }
@@ -352,6 +414,5 @@ const base = import.meta.env.BASE_URL;
       min-height: 450px;
       padding-top: 100px;
     }
-
   }
 </style>

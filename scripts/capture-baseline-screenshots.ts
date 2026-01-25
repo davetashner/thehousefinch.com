@@ -92,19 +92,13 @@ async function main(): Promise<void> {
       source: BASE_URL,
       viewports: VIEWPORTS,
       pages: PAGES,
-      files: VIEWPORTS.flatMap(v =>
-        PAGES.map(p => `${v.name}/${p.name}-${v.name}.png`)
-      ),
+      files: VIEWPORTS.flatMap((v) => PAGES.map((p) => `${v.name}/${p.name}-${v.name}.png`)),
     };
 
-    fs.writeFileSync(
-      path.join(OUTPUT_DIR, 'manifest.json'),
-      JSON.stringify(manifest, null, 2)
-    );
+    fs.writeFileSync(path.join(OUTPUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
     console.log(`\n✓ Captured ${PAGES.length * VIEWPORTS.length} screenshots`);
     console.log(`  Manifest: ${path.join(OUTPUT_DIR, 'manifest.json')}`);
-
   } finally {
     await browser.close();
   }

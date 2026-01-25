@@ -7,7 +7,10 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Professional home organization in Richmond, VA. Everyone deserves a tidy nest.' } = Astro.props;
+const {
+  title,
+  description = 'Professional home organization in Richmond, VA. Everyone deserves a tidy nest.',
+} = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -21,7 +24,10 @@ const base = import.meta.env.BASE_URL;
     <link rel="icon" type="image/png" href={`${base}favicon.png`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <title>{title} | The House Finch</title>
   </head>
   <body>
@@ -97,7 +103,12 @@ const base = import.meta.env.BASE_URL;
       }
 
       /* Typography */
-      h1, h2, h3, h4, h5, h6 {
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
         font-family: var(--font-family-heading);
         color: var(--color-primary);
         line-height: 1.3;
@@ -182,7 +193,9 @@ const base = import.meta.env.BASE_URL;
         padding: 0.875rem 2rem;
         border: none;
         cursor: pointer;
-        transition: background-color var(--transition-base), color var(--transition-base);
+        transition:
+          background-color var(--transition-base),
+          color var(--transition-base);
       }
 
       .btn-primary {
