@@ -173,7 +173,7 @@ Resources:
             - EventType: viewer-request
               FunctionARN: !GetAtt UrlRewriteFunction.FunctionMetadata.FunctionARN
 
-        # Custom error page for actual 404s
+        # Custom error pages - S3 with OAC returns 403 for missing objects
         CustomErrorResponses:
           - ErrorCode: 404
             ResponseCode: 404
@@ -181,6 +181,7 @@ Resources:
             ErrorCachingMinTTL: 10
           - ErrorCode: 403
             ResponseCode: 403
+            ResponsePagePath: /index.html
             ErrorCachingMinTTL: 10
 
         # Custom domain configuration (conditional)
@@ -229,7 +230,7 @@ Resources:
             - EventType: viewer-request
               FunctionARN: !GetAtt UrlRewriteFunction.FunctionMetadata.FunctionARN
 
-        # Custom error page for actual 404s
+        # Custom error pages - S3 with OAC returns 403 for missing objects
         CustomErrorResponses:
           - ErrorCode: 404
             ResponseCode: 404
@@ -237,6 +238,7 @@ Resources:
             ErrorCachingMinTTL: 0
           - ErrorCode: 403
             ResponseCode: 403
+            ResponsePagePath: /index.html
             ErrorCachingMinTTL: 0
       Tags:
         - Key: Project
