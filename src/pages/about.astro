@@ -16,59 +16,48 @@ const base = import.meta.env.BASE_URL;
 
   <section class="about-content section">
     <div class="container">
-      <div class="about-layout">
-        <aside class="about-sidebar">
-          <p class="sidebar-label">About</p>
-          <nav class="sidebar-nav">
-            <a href={`${base}about`} class="sidebar-link active">Meet Meghan</a>
-            <a href={`${base}team`} class="sidebar-link">Meet The Team</a>
-          </nav>
-        </aside>
+      <div class="about-main">
+        <h1>Meghan Brodie</h1>
 
-        <div class="about-main">
-          <h1>Meghan Brodie</h1>
+        <p class="intro">
+          Hi! I'm Meghan, the owner of The House Finch and a lifelong lover of all things organized!
+          My passion for order started early—our family's coat closet was the Tupperware cabinet
+          every time my family couldn't quite keep up with my systems!
+        </p>
 
-          <p class="intro">
-            Hi! I'm Meghan, the owner of The House Finch and a lifelong lover of all things
-            organized! My passion for order started early—our family's coat closet was the
-            Tupperware cabinet every time my family couldn't quite keep up with my systems!
-          </p>
-
-          <div class="about-image">
-            <img
-              src={`${base}images/about/meghan-with-dog.jpg`}
-              alt="Meghan Brodie with her dog Sadie"
-              class="headshot"
-            />
-          </div>
-
-          <p>
-            I grew up in Hanover, VA, and after graduating from the University of Virginia, I
-            embarked on a journey that took me to stints for careers in marketing, consulting, and
-            eventually teaching. As an elementary school teacher for over six years, I adored
-            shaping young minds, but it was during a summer break that I found my true calling:
-            organizing!
-          </p>
-
-          <p>
-            I had the privilege of working with Claire Kurtz, owner of The Well-Organized Woman, and
-            discovered the joy of transforming spaces—from clutters to gorgeous, cozy places of calm
-            and efficiency. That experience inspired me to launch The House Finch in 2019 and share
-            my love for functional, beautiful spaces with others.
-          </p>
-
-          <p>
-            Now based in the West End, I share my life with my husband, Kyle, our three little
-            adventurers and our pup lady, Sadie. When I'm not organizing, you'll find me hiding from
-            my children reading a book, playing tennis, attempting to play mahjong with friends, or
-            taking those Burn Bootcamp classes :).
-          </p>
-
-          <p>
-            While I might be an introvert at heart, I thrive on helping others create spaces that
-            truly work for their families. Let's bring some peace and order to your home together!
-          </p>
+        <div class="about-image">
+          <img
+            src={`${base}images/about/meghan-with-dog.jpg`}
+            alt="Meghan Brodie with her dog Sadie"
+            class="headshot"
+          />
         </div>
+
+        <p>
+          I grew up in Hanover, VA, and after graduating from the University of Virginia, I embarked
+          on a journey that took me to stints for careers in marketing, consulting, and eventually
+          teaching. As an elementary school teacher for over six years, I adored shaping young
+          minds, but it was during a summer break that I found my true calling: organizing!
+        </p>
+
+        <p>
+          I had the privilege of working with Claire Kurtz, owner of The Well-Organized Woman, and
+          discovered the joy of transforming spaces—from clutters to gorgeous, cozy places of calm
+          and efficiency. That experience inspired me to launch The House Finch in 2019 and share my
+          love for functional, beautiful spaces with others.
+        </p>
+
+        <p>
+          Now based in the West End, I share my life with my husband, Kyle, our three little
+          adventurers and our pup lady, Sadie. When I'm not organizing, you'll find me hiding from
+          my children reading a book, playing tennis, attempting to play mahjong with friends, or
+          taking those Burn Bootcamp classes :).
+        </p>
+
+        <p>
+          While I might be an introvert at heart, I thrive on helping others create spaces that
+          truly work for their families. Let's bring some peace and order to your home together!
+        </p>
       </div>
     </div>
   </section>
@@ -103,45 +92,9 @@ const base = import.meta.env.BASE_URL;
     padding-bottom: var(--spacing-xl);
   }
 
-  .about-layout {
-    display: grid;
-    gap: var(--spacing-xl);
-  }
-
-  .about-sidebar {
-    text-align: center;
-  }
-
-  .sidebar-label {
-    font-family: var(--font-family-heading);
-    font-size: 0.875rem;
-    font-style: italic;
-    color: var(--color-text-light);
-    margin: 0 0 0.25rem 0;
-  }
-
-  .sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .sidebar-link {
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-text-light);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .sidebar-link:hover {
-    color: var(--color-primary);
-  }
-
-  .sidebar-link.active {
-    color: var(--color-primary);
+  .about-main {
+    max-width: 800px;
+    margin: 0 auto;
   }
 
   .about-main h1 {
@@ -192,17 +145,6 @@ const base = import.meta.env.BASE_URL;
       max-width: 400px;
     }
 
-    .about-layout {
-      grid-template-columns: 150px 1fr;
-      gap: var(--spacing-2xl);
-    }
-
-    .about-sidebar {
-      text-align: left;
-      border-right: 1px solid var(--color-border);
-      padding-right: var(--spacing-lg);
-    }
-
     .about-main h1 {
       font-size: 2.5rem;
     }
@@ -225,10 +167,6 @@ const base = import.meta.env.BASE_URL;
 
     .hero-overlay {
       padding-top: calc(var(--spacing-xl) + 100px);
-    }
-
-    .about-layout {
-      grid-template-columns: 180px 1fr;
     }
 
     .about-main h1 {
