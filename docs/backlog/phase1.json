@@ -1,0 +1,487 @@
+[
+  {
+    "id": "thehousefinch.com-0rk",
+    "title": "Configure DNS and domain cutover",
+    "description": "Point thehousefinch.com to the new AWS infrastructure.\n\n## Tasks\n- Document current DNS configuration\n- Plan cutover (minimize downtime)\n- Update DNS records to point to AWS\n- Verify propagation\n- Monitor for issues\n\n## Acceptance Criteria\n- [ ] DNS updated\n- [ ] Site accessible at thehousefinch.com\n- [ ] SSL working on production domain\n- [ ] Email delivery unaffected (if using domain for email)\n- [ ] Old Squarespace site can be retired",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:02:59.813799-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:02:59.813799-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-0rk",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:26.444818-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-0rk",
+        "depends_on_id": "thehousefinch.com-4pz",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:44.512301-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-167",
+    "title": "Implement appointment reminder emails with organizer profile",
+    "description": "Set up personalized appointment reminder emails.\n\n## Requirements\n- Reminders sent:\n  - 1 week before appointment\n  - 1 day before appointment\n- Day-before email includes:\n  - Welcome blurb specific to assigned organizer\n  - Photo of the organizer\n  - Appointment details\n- SMS reminder opt-in (1 week and 1 day before)\n\n## Technical Approach (per ADR-004)\n- Cal.com webhook triggers on booking creation and reminder times\n- Lambda function processes webhook, fetches organizer profile from Sanity\n- SES sends personalized HTML email with organizer photo and blurb\n- SMS integration via Twilio or AWS SNS\n\n## Architecture\n```\nCal.com → Webhook → Lambda → Sanity (organizer data)\n                      ↓\n                    SES/SNS → Client\n```\n\n## Subtasks\n- [ ] Configure Cal.com webhooks for booking events\n- [ ] Create Lambda function for webhook processing\n- [ ] Design email template with organizer profile section\n- [ ] Integrate with Sanity to fetch organizer photos/blurbs\n- [ ] Set up SES for transactional emails\n- [ ] Implement SMS opt-in and reminder flow\n\n## Dependencies\n- Cal.com deployed and configured (ADR-004)\n- Organizer profiles in Sanity (ADR-002)\n\n## Acceptance Criteria\n- [ ] Week-before reminder sent automatically\n- [ ] Day-before reminder includes organizer photo and welcome blurb\n- [ ] SMS opt-in option available at booking\n- [ ] SMS reminders sent if opted in",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:02:42.102757-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:21:39.632907-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-167",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:25.855618-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-167",
+        "depends_on_id": "thehousefinch.com-i9g",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:43.756174-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-167",
+        "depends_on_id": "thehousefinch.com-feh",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:43.90255-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-20w",
+    "title": "ADR-007: Analytics Approach",
+    "description": "Decide on website analytics solution.\n\n## Context\nNeed to understand:\n- Traffic patterns\n- Popular pages\n- Conversion tracking (newsletter signups, gift card purchases, booking clicks)\n\n## Options\n\n### Option A: Google Analytics 4 (GA4)\n- **Pros**: Free, powerful, industry standard, integrates with everything\n- **Cons**: Privacy concerns, complex UI, data sampling, cookie consent required\n- **Cost**: Free\n\n### Option B: Plausible\n- **Pros**: Privacy-focused, simple dashboard, no cookies, GDPR compliant by default\n- **Cons**: Less detailed data, monthly cost\n- **Cost**: $9/month (up to 10K pageviews)\n\n### Option C: Fathom\n- **Pros**: Privacy-focused, simple, no cookies, good reputation\n- **Cons**: Monthly cost, less granular data\n- **Cost**: $14/month (up to 100K pageviews)\n\n### Option D: Umami (Self-hosted)\n- **Pros**: Free, privacy-focused, own your data\n- **Cons**: Must host and maintain\n- **Cost**: Free (hosting costs only)\n\n### Option E: CloudFlare Analytics\n- **Pros**: Free with CloudFlare, server-side (no JS needed)\n- **Cons**: Basic metrics only, requires CloudFlare\n- **Cost**: Free\n\n### Option F: No Analytics\n- **Pros**: Simplest, no privacy concerns\n- **Cons**: No insight into site performance\n- **Cost**: Free\n\n## Recommendation\nPlausible or CloudFlare Analytics - simple, privacy-respecting, minimal overhead.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:01:19.420996-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:26:26.093514-05:00",
+    "closed_at": "2026-01-24T00:26:26.093514-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-20w",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:33.791275-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-4ks",
+    "title": "Build Contact page with form and Donation Guide signup",
+    "description": "Create the contact page with forms.\n\n\n## Content Source\n- Contact info: `assets/extracted/content/pages.json` → \"/contact\" entry\n- Donation Guide PDF: `assets/extracted/images/donation-guide.png` (image, need actual PDF)\n- Screenshots: `assets/extracted/screenshots/*/contact-*.png`\n\n## Extracted Content\n- Email: info@thehousefinch.com\n- Phone: (804) 382-7953\n- Location: Richmond, VA\n\n## Components\n1. Contact Form\n   - Name, email, message\n   - Submissions sent to email (and CRM if integrated)\n\n2. Donation Guide Signup\n   - Email capture\n   - Delivers PDF guide on where to donate items\n   - Adds to newsletter list\n\n## Acceptance Criteria\n- [ ] Contact form submits successfully\n- [ ] Form submissions received via email\n- [ ] Donation Guide signup captures email\n- [ ] PDF delivered after signup\n- [ ] Responsive on all devices",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:02:41.143046-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T01:48:13.783465-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-4ks",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:25.563854-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-4ks",
+        "depends_on_id": "thehousefinch.com-out",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:43.457621-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ],
+    "closed_at": "2026-01-24T23:59:00-05:00",
+    "close_reason": "Completed - contact.astro exists with form and Donation Guide signup"
+  },
+  {
+    "id": "thehousefinch.com-4pz",
+    "title": "Deploy to AWS and configure infrastructure",
+    "description": "Deploy the site to AWS based on ADR-001 hosting decision.\n\n## Completed\n- [x] Set up hosting infrastructure (S3 + CloudFront via CloudFormation)\n- [x] Configure SSL/TLS certificates (CloudFront default certificate)\n- [x] Configure caching and performance optimization (CloudFront CDN)\n- [x] Set up staging environment (separate CloudFront distribution for PR previews)\n\n## Deferred\n- [ ] Set up CloudWatch monitoring/alerts (future enhancement)\n- [ ] Custom domain SSL certificate (requires DNS cutover)\n\n## Infrastructure Details\n- **Production URL**: https://d1xo0mwkpss7h6.cloudfront.net\n- **Staging URL**: https://dqgzrfwp2k9hb.cloudfront.net/pr-{number}/index.html\n- **CloudFormation Stack**: thehousefinch-website\n- **Template**: infrastructure/cloudformation.yml\n\n## Acceptance Criteria\n- [x] Site accessible via HTTPS\n- [x] SSL certificate valid (CloudFront default)\n- [ ] Monitoring in place (deferred)\n- [x] Staging environment available\n- [x] Performance acceptable (CDN-backed)",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:02:59.328056-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T23:39:43.810005-05:00",
+    "closed_at": "2026-01-23T23:39:43.810005-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-4pz",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:26.293476-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-4pz",
+        "depends_on_id": "thehousefinch.com-8oj",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:44.366101-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-4x0",
+    "title": "Implement newsletter signup",
+    "description": "Add newsletter signup functionality based on ADR-006.\n\n## Requirements\n- Signup form in footer or dedicated section\n- Email validation\n- Success/error feedback\n- Integration with chosen email provider\n- GDPR/CAN-SPAM compliant (unsubscribe link in emails)\n\n## Acceptance Criteria\n- [ ] Signup form works\n- [ ] Emails added to newsletter list\n- [ ] Confirmation shown after signup\n- [ ] Integration with email provider verified",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:02:58.319208-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:02:58.319208-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-4x0",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:26.000291-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-4x0",
+        "depends_on_id": "thehousefinch.com-iol",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:44.047259-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-7i0",
+    "title": "ADR-001: Hosting Architecture",
+    "description": "Decide on hosting architecture for the website.\n\n## Context\nNeed to host a website with:\n- ~10 static pages + blog\n- Dynamic scheduling integration (Calendly embed)\n- Gift card checkout (Stripe)\n- Newsletter signup\n- Contact forms\n- Future: Member portal with authentication\n\nAWS account will be isolated (new account for this tenant).\n\n## Options\n\n### Option A: Static Site (S3 + CloudFront)\n- **Pros**: Cheapest, most reliable, minimal attack surface, CDN included\n- **Cons**: No server-side logic, all dynamic features via client-side JS or external services\n- **Cost**: ~$1-5/month\n\n### Option B: Serverless (Lambda + API Gateway)\n- **Pros**: Pay-per-use, scales automatically, can handle custom logic\n- **Cons**: More complex, cold starts, more moving parts\n- **Cost**: ~$5-20/month depending on traffic\n\n### Option C: Container (ECS/Fargate or App Runner)\n- **Pros**: Full server capabilities, familiar deployment model\n- **Cons**: Higher baseline cost, more to manage\n- **Cost**: ~$20-50/month minimum\n\n### Option D: Amplify Hosting\n- **Pros**: Managed, includes CI/CD, supports SSR frameworks\n- **Cons**: Less control, potential lock-in\n- **Cost**: ~$5-15/month\n\n## Recommendation\nTBD after evaluating CMS and member portal requirements.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:00:36.210504-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:12:49.881932-05:00",
+    "closed_at": "2026-01-24T00:12:49.881932-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-7i0",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:31.290896-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-8bh",
+    "title": "Build Gift Cards page with Stripe checkout",
+    "description": "Create the gift cards page with e-commerce checkout.\n\n\n## Content Source\n- Gift card info: `assets/extracted/content/pages.json` → \"/giftcards\" entry\n- Screenshots: `assets/extracted/screenshots/*/giftcards-*.png`\n\n## Extracted Content - Products\n- The Gift of Organization: from $200.00\n- $500 Gift Card: $500.00\n- $1,000 Gift Card: $1,000.00\n- 3 Month Membership: $1,080.00\n\n## Products\n- 3-month membership: $1,080\n- Gift cards: $500, $1,000\n- Organizing packages: $200, $300, $400, $600\n\n## Copy\n'The Gift of Organization - Give the gift of organization! Allow us to help a friend or a loved one feel more organized in their space. Each $100 given represents 1 hour of organizing. Sessions are a minimum of 4 hours, so any amount given less than $400 will be applied towards a 4 hour session.'\n\n## Requirements\n- Product display with descriptions\n- Add to cart or direct checkout (per ADR-003)\n- Stripe integration for payment\n- Confirmation/receipt handling\n\n## Acceptance Criteria\n- [ ] All products displayed with prices\n- [ ] Checkout flow works\n- [ ] Stripe payments processed\n- [ ] Confirmation shown after purchase\n- [ ] Responsive on all devices",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:02:40.640382-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T01:48:13.785515-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-8bh",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:25.41089-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-8bh",
+        "depends_on_id": "thehousefinch.com-jvy",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:43.14395-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-8bh",
+        "depends_on_id": "thehousefinch.com-out",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:43.304669-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-h31",
+    "title": "Migrate existing newsletter subscribers",
+    "description": "Export subscribers from Squarespace and import to new provider.\n\n## Tasks\n- Export subscriber list from Squarespace\n- Clean/dedupe list if needed\n- Import to new newsletter provider\n- Verify import successful\n\n## Acceptance Criteria\n- [ ] All subscribers exported from Squarespace\n- [ ] Subscribers imported to new provider\n- [ ] Count verified (before/after match)",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:02:58.825228-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:02:58.825228-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-h31",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:26.143796-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-h31",
+        "depends_on_id": "thehousefinch.com-4x0",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:44.19955-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-hpv3",
+    "title": "Add Donation Guide signup form to homepage",
+    "description": "## Problem\nThe original site has a Donation Guide email signup form on the homepage, which is missing from the new site. Instead, the new site has a 'Ready to Get Started?/Contact Us' CTA section.\n\n## Original Site Content\nThe Donation Guide signup section includes:\n- Headline prompting users to sign up\n- Form fields: First Name, Last Name, Email Address\n- 'Sign Up' button\n- Privacy assurance text: 'We respect your privacy'\n- Delivers a PDF guide on where to donate items in Richmond, VA\n\n## Current State\nThe new site has a 'Ready to Get Started?' section with a Contact Us button instead.\n\n## Expected State\nAdd a Donation Guide signup section to the homepage that:\n1. Captures email addresses (optionally name)\n2. Delivers the Donation Guide PDF\n3. Adds subscribers to the newsletter list\n4. Matches the visual styling of the original site\n\n## Related Issues\n- thehousefinch.com-4ks: Build Contact page with form and Donation Guide signup (Donation Guide also on Contact page)\n- thehousefinch.com-4x0: Implement newsletter signup\n\n## Acceptance Criteria\n- [ ] Donation Guide signup form visible on homepage\n- [ ] Form fields match original (First Name, Last Name, Email)\n- [ ] Form submission triggers PDF delivery\n- [ ] Email added to newsletter/mailing list\n- [ ] Styling matches original site\n- [ ] Responsive on mobile devices",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "created_at": "2026-01-24T23:45:00-05:00",
+    "created_by": "Claude",
+    "updated_at": "2026-01-24T23:45:00-05:00",
+    "closed_at": "2026-01-25T00:00:00-05:00",
+    "close_reason": "Completed - donation-guide section on homepage"
+  },
+  {
+    "id": "thehousefinch.com-i9g",
+    "title": "Integrate Cal.com for scheduling",
+    "description": "Deploy and configure Cal.com for appointment scheduling (per ADR-004).\n\n## Infrastructure Setup\n- [ ] Deploy Cal.com container to Fargate\n- [ ] Provision RDS PostgreSQL for Cal.com database\n- [ ] Configure ALB and SSL for cal.thehousefinch.com subdomain\n- [ ] Set up CloudWatch monitoring and alarms\n\n## Cal.com Configuration\n- [ ] Create accounts for 7 organizers\n- [ ] Configure individual booking pages (cal.thehousefinch.com/jane, etc.)\n- [ ] Set up team/Round Robin for \"next available\" booking\n- [ ] Configure standard 4-hour session (9am-1pm)\n- [ ] Create custom intake form:\n  - Address (required)\n  - Phone number (required)\n  - Job description (required)\n  - Request time deviation (optional)\n- [ ] Configure booking restrictions (members/returning clients note)\n\n## Website Integration\n- [ ] Add scheduling page with organizer selection\n- [ ] Embed Cal.com booking widget or link to hosted pages\n- [ ] Ensure responsive design on all devices\n\n## Acceptance Criteria\n- [ ] Can select specific organizer to book\n- [ ] Can view 'next available across all organizers'\n- [ ] Required fields enforced on intake form\n- [ ] Booking confirmation received\n- [ ] Cal.com accessible and reliable\n- [ ] Responsive on all devices",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:02:41.634579-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:21:54.317298-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-i9g",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:25.710515-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-i9g",
+        "depends_on_id": "thehousefinch.com-pap",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:43.6045-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-iol",
+    "title": "ADR-006: Newsletter Provider",
+    "description": "Decide on email newsletter service.\n\n## Context\n- Currently using Squarespace for newsletter\n- Existing subscribers need to be migrated\n- Monthly newsletter, manually pushed\n- Need signup form on website\n\n## Requirements\n- Import existing subscriber list\n- Embeddable signup form\n- Easy newsletter creation and sending\n- Basic analytics (opens, clicks)\n- GDPR/CAN-SPAM compliance\n\n## Options\n\n### Option A: Mailchimp\n- **Pros**: Industry standard, generous free tier (500 contacts), good templates\n- **Cons**: Gets expensive at scale, complex UI for simple needs\n- **Cost**: Free up to 500 contacts, then $13+/month\n\n### Option B: ConvertKit\n- **Pros**: Creator-focused, good automation, clean UI\n- **Cons**: No free tier for sending, less template variety\n- **Cost**: Free up to 10K subscribers (limited), $15+/month for full features\n\n### Option C: Buttondown\n- **Pros**: Simple, developer-friendly, affordable, indie\n- **Cons**: Less polished editor, smaller feature set\n- **Cost**: Free up to 100 subscribers, $9/month after\n\n### Option D: Substack\n- **Pros**: Free, built-in audience discovery, simple\n- **Cons**: Takes cut of paid subscriptions, limited customization, separate site\n- **Cost**: Free (10% of paid subscriptions if any)\n\n### Option E: Amazon SES + Custom\n- **Pros**: Cheapest at scale, full control\n- **Cons**: Must build sending infrastructure, compliance handling\n- **Cost**: $0.10 per 1,000 emails\n\n### Option F: SendGrid / Mailjet\n- **Pros**: Transactional + marketing in one, good APIs\n- **Cons**: More technical, less template-focused\n- **Cost**: Free tier available, then usage-based\n\n## Recommendation\nMailchimp or ConvertKit - both proven, easy to use, free tiers for starting.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:01:18.936582-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:25:00.449234-05:00",
+    "closed_at": "2026-01-24T00:25:00.449234-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-iol",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:33.301851-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-jvy",
+    "title": "ADR-003: Payment/Checkout Approach",
+    "description": "Decide on payment processing for gift cards and packages.\n\n## Context\nNeed to sell:\n- 3-month membership ($1,080)\n- Gift cards: $500, $1,000\n- Organizing packages: $200, $300, $400, $600\n- Each $100 = 1 hour, 4-hour minimum\n\nCurrently using Stripe through Squarespace.\n\n## Options\n\n### Option A: Stripe Checkout (Hosted)\n- **Pros**: PCI compliant, minimal code, trusted UI, handles taxes\n- **Cons**: Redirects to Stripe-hosted page\n- **Cost**: 2.9% + $0.30 per transaction\n- **Implementation**: Simple - just create payment links or checkout sessions\n\n### Option B: Stripe Elements (Embedded)\n- **Pros**: Custom UI, stays on site, full control\n- **Cons**: More code, must handle PCI compliance considerations\n- **Cost**: Same as above\n- **Implementation**: Medium complexity\n\n### Option C: Square Online Checkout\n- **Pros**: If already using Square for in-person payments\n- **Cons**: Less developer-friendly than Stripe\n- **Cost**: 2.9% + $0.30 per transaction\n\n### Option D: Shopify Buy Button\n- **Pros**: Full cart experience, inventory management\n- **Cons**: Monthly fee ($5-39/mo), overkill for simple products\n- **Cost**: $5-39/mo + 2.9% + $0.30\n\n## Recommendation\nStripe Checkout (hosted) - simplest, most secure, minimal code, trusted by customers.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:00:37.05625-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:17:36.1423-05:00",
+    "closed_at": "2026-01-24T00:17:36.1423-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-jvy",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:32.13094-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-oab",
+    "title": "Phase 1: MVP - Website + Basic Scheduling",
+    "description": "Get the website live with core functionality.\n\n## Scope\n- Migrate ~10 pages from Squarespace\n- Migrate blog (~24 monthly posts since March 2023)\n- Calendly integration for scheduling\n- Gift card/package checkout with Stripe\n- Newsletter signup\n- Donation Guide lead magnet\n- Contact form\n- Mobile-first, modern design\n\n## Definition of Done\n- Website is live on AWS at thehousefinch.com\n- All existing content migrated\n- Scheduling works for specific organizer OR all availability view\n- Gift cards can be purchased\n- Newsletter signups captured\n- Contact form submissions received",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "epic",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T21:59:26.408189-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T21:59:26.408189-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-oab",
+        "depends_on_id": "thehousefinch.com-0wk",
+        "type": "parent",
+        "created_at": "2026-01-23T21:59:44.059208-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-oab",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "blocks",
+        "created_at": "2026-01-23T21:59:51.491707-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-out",
+    "title": "Build responsive base layout and navigation",
+    "description": "Create the mobile-first responsive layout with navigation.\n\n## Requirements\n- Mobile-first design approach\n- Responsive breakpoints (mobile, tablet, desktop)\n- Navigation menu (hamburger on mobile, full on desktop)\n- Footer with contact info and social links\n- Consistent with current site branding\n\n## Pages in Navigation\n- Home\n- Services/Process\n- About (Staff pages)\n- Blog\n- Testimonials\n- Membership\n- Gift Cards\n- Contact/Book\n\n## Acceptance Criteria\n- [ ] Layout works on mobile (320px+)\n- [ ] Layout works on tablet (768px+)\n- [ ] Layout works on desktop (1024px+)\n- [ ] Navigation is accessible (keyboard, screen reader)\n- [ ] Matches current site branding",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:01:56.845628-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T01:48:16.072829-05:00",
+    "closed_at": "2026-01-24T01:48:16.072831-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-out",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:24.364294-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-out",
+        "depends_on_id": "thehousefinch.com-e9l",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:41.937233-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-out",
+        "depends_on_id": "thehousefinch.com-p5j",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:42.084692-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-pap",
+    "title": "ADR-004: Scheduling Platform",
+    "description": "Decide on scheduling platform for booking appointments.\n\n## Context\nRequirements:\n- 7 organizers need to be bookable\n- Two viewing modes: specific organizer OR all organizers (next available)\n- Cannot book multiple organizers in one session\n- Standard session: 9am-1pm (4 hours)\n- Required fields: address, phone, job description\n- Optional: request time deviations\n- Appointment reminders: 1 week out, 1 day before\n- Day-before email includes organizer photo and welcome blurb\n- SMS opt-in for reminders\n- Members/returning clients only for self-booking\n\nCurrent state: HoneyBook scheduling is unreliable (shows wrong availability).\n\n## Options\n\n### Option A: Calendly Teams\n- **Pros**: Reliable, well-known, Round Robin for 'any available' booking, custom questions, SMS reminders (add-on)\n- **Cons**: $16/user/month × 7 = $112/month, limited email customization\n- **Round Robin**: Shows collective availability, assigns to one organizer\n- **Custom Questions**: Can require address, phone, job description\n- **Personalized emails**: May need webhook + external email service for organizer photo/blurb\n\n### Option B: Calendly Standard\n- **Pros**: Cheaper ($12/user/month), covers basics\n- **Cons**: No Round Robin, would need workaround for 'all organizers' view\n- **Cost**: $12 × 7 = $84/month\n\n### Option C: Acuity Scheduling\n- **Pros**: Owned by Squarespace, good customization, supports multiple staff\n- **Cons**: $50/month (Growing plan) for multiple calendars\n- **Features**: Custom intake forms, SMS, good Stripe integration\n\n### Option D: Cal.com (Open Source)\n- **Pros**: Self-hosted = free, highly customizable, API-first\n- **Cons**: Must host and maintain, less polished UI\n- **Cost**: Free (self-hosted) or $15-30/user/month (cloud)\n\n### Option E: Custom Solution\n- **Pros**: Full control, exactly what you need\n- **Cons**: Significant development effort, ongoing maintenance\n\n## Key Consideration\nThe 'organizer photo + welcome blurb' in day-before emails likely requires:\n- Webhook when appointment is booked/reminded\n- Custom email service (SendGrid, SES) to send personalized emails\n- Or: Calendly's email templates with limited customization\n\n## Recommendation\nTBD - need to verify Calendly Teams meets the 'book specific OR any available' requirement with custom landing page.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:00:37.510681-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:21:17.650559-05:00",
+    "closed_at": "2026-01-24T00:21:17.650559-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-pap",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:32.527034-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-v7y.1",
+    "title": "Add CloudFront security headers via Response Headers Policy",
+    "description": "Add a CloudFront Response Headers Policy to enforce security headers on all responses.\n\n## Headers to Add\n- **Strict-Transport-Security**: HSTS with 1-year max-age, includeSubdomains\n- **X-Content-Type-Options**: nosniff\n- **X-Frame-Options**: DENY\n- **X-XSS-Protection**: 1; mode=block\n\n## Implementation\n1. Add `AWS::CloudFront::ResponseHeadersPolicy` resource to `infrastructure/cloudformation.yml`\n2. Attach policy to both Production and Staging distributions\n3. Verify headers appear in responses after deployment\n\n## Acceptance Criteria\n- [ ] Response Headers Policy created in CloudFormation\n- [ ] Policy attached to ProductionDistribution\n- [ ] Policy attached to StagingDistribution\n- [ ] validate-production job confirms headers present\n- [ ] validate-staging job confirms headers present",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-24T00:03:25.405609-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:05:07.985973-05:00",
+    "closed_at": "2026-01-24T00:05:07.985973-05:00",
+    "close_reason": "Implemented: Added ResponseHeadersPolicy to CloudFormation with HSTS, X-Content-Type-Options, X-Frame-Options, X-XSS-Protection, Referrer-Policy, and CSP headers",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-v7y.1",
+        "depends_on_id": "thehousefinch.com-v7y",
+        "type": "parent-child",
+        "created_at": "2026-01-24T00:03:25.406519-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-xko",
+    "title": "Implement analytics",
+    "description": "Add website analytics based on ADR-007.\n\n## ⚠️ BLOCKED: Awaiting Final Decision\n\nADR-007 proposes GA4 but is not yet finalized. Do not implement until analytics platform decision is confirmed.\n\n## Requirements (once unblocked)\n- Page view tracking\n- Conversion tracking:\n  - Newsletter signups\n  - Gift card purchases\n  - Booking clicks/completions\n- Privacy-compliant implementation\n- Cookie consent banner (if GA4)\n\n## Acceptance Criteria\n- [ ] Analytics platform decision finalized (ADR-007)\n- [ ] Analytics tracking installed\n- [ ] Page views recording\n- [ ] Key conversions tracked\n- [ ] Cookie consent implemented (if required)\n- [ ] Dashboard accessible",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:03:00.29471-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:26:34.351459-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-xko",
+        "depends_on_id": "thehousefinch.com-oab",
+        "type": "parent",
+        "created_at": "2026-01-23T22:03:26.594909-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-xko",
+        "depends_on_id": "thehousefinch.com-20w",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:03:44.657121-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  }
+]
