@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import testimonials from '../data/testimonials.json';
+import instagramPosts from '../data/instagram.json';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -74,7 +75,54 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
-  <section class="testimonials section section-alt">
+  <section class="instagram-feed section section-alt">
+    <div class="container">
+      <h2 class="text-center">Recently...</h2>
+      <div class="instagram-grid">
+        {
+          instagramPosts.map((post) => (
+            <a href={post.url} class="instagram-item" target="_blank" rel="noopener noreferrer">
+              <img src={`${base}${post.image.replace(/^\//, '')}`} alt={post.alt} loading="lazy" />
+              <div class="instagram-overlay">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                  <rect
+                    x="2"
+                    y="2"
+                    width="20"
+                    height="20"
+                    rx="5"
+                    ry="5"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                  />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2" />
+                </svg>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      <div class="text-center" style="margin-top: var(--spacing-lg);">
+        <a
+          href="https://instagram.com/thehousefinch"
+          class="btn btn-outline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Follow @thehousefinch
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials section">
     <div class="container">
       <h2 class="text-center">What Our Clients Say</h2>
       <div class="testimonials-grid">
@@ -215,6 +263,52 @@ const base = import.meta.env.BASE_URL;
     box-shadow: 0 4px 12px rgba(189, 8, 28, 0.4);
   }
 
+  .instagram-feed h2 {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .instagram-item {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .instagram-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .instagram-item:hover img {
+    transform: scale(1.05);
+  }
+
+  .instagram-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .instagram-item:hover .instagram-overlay {
+    opacity: 1;
+  }
+
   .testimonials h2 {
     margin-bottom: var(--spacing-xl);
   }
@@ -337,6 +431,10 @@ const base = import.meta.env.BASE_URL;
 
     .tagline {
       font-size: 1.5rem;
+    }
+
+    .instagram-grid {
+      grid-template-columns: repeat(5, 1fr);
     }
 
     .testimonials-grid {
