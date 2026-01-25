@@ -230,37 +230,23 @@ const base = import.meta.env.BASE_URL;
     border-radius: 4px;
     text-decoration: none;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.875rem;
     transition: all 0.2s ease;
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+  }
+
+  .social-btn:hover {
+    background-color: var(--color-primary);
     color: white;
   }
 
-  .social-btn.instagram {
-    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-  }
-
-  .social-btn.instagram:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(220, 39, 67, 0.4);
-  }
-
-  .social-btn.facebook {
-    background-color: #1877f2;
-  }
-
-  .social-btn.facebook:hover {
-    background-color: #0d65d9;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
-  }
-
-  .social-btn.pinterest {
-    background-color: #bd081c;
-  }
-
-  .social-btn.pinterest:hover {
-    background-color: #a00718;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(189, 8, 28, 0.4);
+  .social-btn svg {
+    width: 20px;
+    height: 20px;
   }
 
   .instagram-feed h2 {
