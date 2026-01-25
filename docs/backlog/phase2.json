@@ -135,7 +135,9 @@
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T22:02:18.064057-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T01:48:13.78727-05:00",
+    "updated_at": "2026-01-25T00:29:34.190043-05:00",
+    "closed_at": "2026-01-25T00:29:34.190043-05:00",
+    "close_reason": "Membership page (membership.astro) created with benefits list, pricing card, and donation guide section. Responsive design implemented.",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-cve",
@@ -151,9 +153,7 @@
         "created_at": "2026-01-23T22:03:42.992818-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-24T23:59:00-05:00",
-    "close_reason": "Completed - membership.astro exists"
+    ]
   },
   {
     "id": "thehousefinch.com-d5g",
@@ -221,7 +221,9 @@
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T22:02:16.208938-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T01:48:13.788043-05:00",
+    "updated_at": "2026-01-25T00:29:32.672358-05:00",
+    "closed_at": "2026-01-25T00:29:32.672358-05:00",
+    "close_reason": "About page (about.astro) and Team page (team.astro) created with all 7 organizer profiles, photos, and responsive design. CMS integration pending as separate effort.",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-feh",
@@ -237,23 +239,19 @@
         "created_at": "2026-01-23T22:03:42.392612-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-24T23:59:00-05:00",
-    "close_reason": "Completed - about.astro and team.astro exist"
+    ]
   },
   {
     "id": "thehousefinch.com-guk",
     "title": "Set up visual regression testing against baseline screenshots",
     "description": "## Context\nBaseline screenshots of the current Squarespace site have been captured in assets/extracted/screenshots/.\n\n## Requirements\n- Create Playwright visual comparison tests that compare new site pages against baseline screenshots\n- Test both desktop (1440x900) and mobile (375x812) viewports\n- Generate visual diff reports when differences are detected\n- Allow updating baselines when intentional changes are made\n\n## Pages to Test\nAll 10 pages: home, about, meet-the-team, process, pricing, membership, social, blog, giftcards, contact\n\n## Acceptance Criteria\n- [ ] Visual regression tests pass when new site matches baseline (within threshold)\n- [ ] Tests fail with diff report when visual changes detected\n- [ ] Easy mechanism to update baselines (npm run update-baselines or similar)\n- [ ] Integrated into CI pipeline\n\n## Reference\n- Baseline screenshots: assets/extracted/screenshots/\n- Manifest: assets/extracted/screenshots/manifest.json",
-    "status": "closed",
+    "status": "open",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-24T01:01:51.621351-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T01:01:51.621351-05:00",
-    "closed_at": "2026-01-25T00:00:00-05:00",
-    "close_reason": "Completed - PR #35"
+    "updated_at": "2026-01-24T01:01:51.621351-05:00"
   },
   {
     "id": "thehousefinch.com-hpv4",
@@ -264,9 +262,8 @@
     "issue_type": "task",
     "created_at": "2026-01-24T23:45:00-05:00",
     "created_by": "Claude",
-    "updated_at": "2026-01-24T23:45:00-05:00",
-    "closed_at": "2026-01-25T00:00:00-05:00",
-    "close_reason": "Completed - PR #23"
+    "updated_at": "2026-01-25T00:02:31.891806-05:00",
+    "closed_at": "2026-01-25T00:00:00-05:00"
   },
   {
     "id": "thehousefinch.com-ipn",

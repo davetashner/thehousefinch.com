@@ -112,7 +112,7 @@
     "id": "thehousefinch.com-v7y",
     "title": "Phase 5: CI/CD & Infrastructure",
     "description": "Set up continuous integration, testing, security, and project visibility.\n\n## Scope\n- GitHub Actions for CI/CD\n- Security scanning\n- Test coverage enforcement\n- Performance testing\n- GitHub Pages backlog visualization\n\n## Definition of Done\n- All CI checks passing\n- Security scans automated\n- Test coverage tracked\n- Backlog visible on GitHub Pages",
-    "status": "closed",
+    "status": "open",
     "priority": 2,
     "issue_type": "epic",
     "owner": "dave@mainstreetlogic.com",
@@ -127,9 +127,7 @@
         "created_at": "2026-01-23T22:05:41.697976-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-25T00:00:00-05:00",
-    "close_reason": "Completed - all subtasks done"
+    ]
   },
   {
     "id": "thehousefinch.com-wrv",

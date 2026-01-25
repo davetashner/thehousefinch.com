@@ -1,12 +1,12 @@
 {
-  "generated": "2026-01-25T05:06:51.050Z",
+  "generated": "2026-01-25T05:47:13.326Z",
   "total": 79,
-  "open": 31,
-  "closed": 48,
+  "open": 36,
+  "closed": 43,
   "categories": {
     "infrastructure": {
       "total": 23,
-      "open": 3
+      "open": 4
     },
     "phase1": {
       "total": 18,
@@ -14,11 +14,11 @@
     },
     "phase4": {
       "total": 6,
-      "open": 3
+      "open": 4
     },
     "phase2": {
       "total": 16,
-      "open": 9
+      "open": 10
     },
     "phase3": {
       "total": 9,
@@ -26,7 +26,7 @@
     },
     "other": {
       "total": 7,
-      "open": 0
+      "open": 2
     }
   }
 }
