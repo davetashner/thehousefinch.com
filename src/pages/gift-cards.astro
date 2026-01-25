@@ -1,0 +1,214 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const giftCards = [
+  {
+    title: 'The Gift of Organization',
+    price: 'From $200.00',
+    image: 'hf-crest.png',
+    useLogoStyle: true,
+    link: '#',
+  },
+  {
+    title: '$500 Gift Card',
+    price: '$500.00',
+    image: '500.png',
+    useLogoStyle: false,
+    link: '#',
+  },
+  {
+    title: '$1,000 Gift Card',
+    price: '$1,000.00',
+    image: '1000.png',
+    useLogoStyle: false,
+    link: '#',
+  },
+  {
+    title: '3 Month Membership',
+    price: '$1,080.00',
+    image: 'hf-crest.png',
+    useLogoStyle: true,
+    link: '#',
+  },
+];
+---
+
+<BaseLayout
+  title="Gift Cards"
+  description="Give the gift of organization! The House Finch gift certificates make perfect presents for Richmond families, new parents, empty nesters, or anyone moving or downsizing."
+>
+  <section class="hero" style={`background-image: url('${base}images/giftcards/hero-banner.jpg')`}>
+    <div class="hero-overlay">
+      <div class="container">
+        <p class="tagline">
+          Give the gift of organization! The House Finch gift certificates make perfect presents for
+          Richmond families, new parents, empty nesters, or anyone moving or downsizing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gift-cards section">
+    <div class="container">
+      <div class="gift-cards-grid">
+        {
+          giftCards.map((card) => (
+            <a href={card.link} class="gift-card">
+              <div class={`gift-card-image ${card.useLogoStyle ? 'logo-style' : ''}`}>
+                <img
+                  src={`${base}images/${card.useLogoStyle ? 'home' : 'giftcards'}/${card.image}`}
+                  alt={card.title}
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="gift-card-title">{card.title}</h3>
+              <p class="gift-card-price">{card.price}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section section section-alt">
+    <div class="container text-center">
+      <h2>Questions About Gift Cards?</h2>
+      <p>Contact us if you have any questions about purchasing a gift card or membership.</p>
+      <a href={`${base}contact`} class="btn btn-primary">Get in Touch</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background-size: cover;
+    background-position: center;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 80px;
+  }
+
+  .hero-overlay {
+    width: 100%;
+    padding: var(--spacing-lg) 0;
+  }
+
+  .tagline {
+    font-family: var(--font-family-heading);
+    font-size: 1.125rem;
+    font-style: italic;
+    color: white;
+    text-align: center;
+    margin: 0;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .gift-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .gift-card {
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
+  }
+
+  .gift-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .gift-card-image {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-sm);
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .gift-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gift-card-image.logo-style {
+    background-color: var(--color-background-alt);
+    border: 1px solid var(--color-border);
+  }
+
+  .gift-card-image.logo-style img {
+    width: 60%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .gift-card-title {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-primary);
+  }
+
+  .gift-card-price {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  .cta-section h2 {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .cta-section p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      min-height: 400px;
+      padding-top: 90px;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+    }
+
+    .gift-cards-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gift-card-title {
+      font-size: 1.125rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: 450px;
+      padding-top: 100px;
+    }
+
+    .gift-cards-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
