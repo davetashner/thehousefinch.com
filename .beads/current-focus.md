@@ -26,10 +26,10 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 
 #### QA/Pipeline Improvements (Ready Now)
 
-**Phase 1 - Quick Wins**
-- [ ] Add `npm run format:check` to CI Build & Test job
-- [ ] Fix broken SARIF upload in security.yml (npm audit doesn't generate this file)
-- [ ] Add E2E test job that runs after staging deployment
+**Phase 1 - Quick Wins** ✅ Completed in PR #29
+- [x] Add `npm run format:check` to CI Build & Test job
+- [x] Fix broken SARIF upload in security.yml
+- [x] Add E2E test job that runs after staging deployment
 
 **Phase 2 - Core Testing**
 - [ ] Integrate accessibility tests (axe-core) into E2E job
@@ -68,6 +68,14 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 - [x] Dependabot: aws-actions/configure-aws-credentials v4→v5 (#25)
 
 - [x] Dependabot: codecov/codecov-action v4→v5 (#26)
+- [x] QA Pipeline Phase 1: format check, SARIF fix, E2E tests (#29)
+- [x] IAM permissions + CloudFormation fixes (#30)
+- [x] Page styling updates: process, pricing, membership, about (#31)
+- [x] Pre-commit hook for Prettier formatting
+- [x] Social and blog pages with Instagram feed grid (#33)
+- [x] Blog images fixed: spring-break, spring-cleaning, valentines (converted to proper JPG)
+- [x] Social page: updated Connect With Us buttons to outlined style matching site design
+- [x] Gift Cards page: product grid with 4 gift card options
 
 ### Previously Completed
 - [x] GitHub repository created and pushed
