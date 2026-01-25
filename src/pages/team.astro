@@ -55,42 +55,32 @@ const teamMembers = [
 
   <section class="team-content section">
     <div class="container">
-      <div class="team-layout">
-        <aside class="team-sidebar">
-          <p class="sidebar-label">About</p>
-          <nav class="sidebar-nav">
-            <a href={`${base}about`} class="sidebar-link">Meet Meghan</a>
-            <a href={`${base}team`} class="sidebar-link active">Meet The Team</a>
-          </nav>
-        </aside>
+      <div class="team-main">
+        <h1>Meet the Team</h1>
+        <p class="intro">The people behind your tidy nest</p>
 
-        <div class="team-main">
-          <h1>Meet the Team</h1>
-          <p class="intro">The people behind your tidy nest</p>
-
-          <div class="team-grid">
-            {
-              teamMembers.map((member) => (
-                <article class="team-card">
-                  <div class="team-image-wrapper">
-                    <img
-                      src={`${base}images/team/${member.image}`}
-                      alt={member.name}
-                      class="team-image"
-                      loading="lazy"
-                      width="300"
-                      height="300"
-                    />
-                  </div>
-                  <div class="team-card-content">
-                    <h2 class="team-name">{member.name}</h2>
-                    <p class="team-origin">{member.origin}</p>
-                    <p class="team-bio">{member.bio}</p>
-                  </div>
-                </article>
-              ))
-            }
-          </div>
+        <div class="team-grid">
+          {
+            teamMembers.map((member) => (
+              <article class="team-card">
+                <div class="team-image-wrapper">
+                  <img
+                    src={`${base}images/team/${member.image}`}
+                    alt={member.name}
+                    class="team-image"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                  />
+                </div>
+                <div class="team-card-content">
+                  <h2 class="team-name">{member.name}</h2>
+                  <p class="team-origin">{member.origin}</p>
+                  <p class="team-bio">{member.bio}</p>
+                </div>
+              </article>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -124,47 +114,6 @@ const teamMembers = [
   .team-content {
     padding-top: var(--spacing-xl);
     padding-bottom: var(--spacing-xl);
-  }
-
-  .team-layout {
-    display: grid;
-    gap: var(--spacing-xl);
-  }
-
-  .team-sidebar {
-    text-align: center;
-  }
-
-  .sidebar-label {
-    font-family: var(--font-family-heading);
-    font-size: 0.875rem;
-    font-style: italic;
-    color: var(--color-text-light);
-    margin: 0 0 0.25rem 0;
-  }
-
-  .sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .sidebar-link {
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-text-light);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .sidebar-link:hover {
-    color: var(--color-primary);
-  }
-
-  .sidebar-link.active {
-    color: var(--color-primary);
   }
 
   .team-main h1 {
@@ -265,17 +214,6 @@ const teamMembers = [
       max-width: 400px;
     }
 
-    .team-layout {
-      grid-template-columns: 150px 1fr;
-      gap: var(--spacing-2xl);
-    }
-
-    .team-sidebar {
-      text-align: left;
-      border-right: 1px solid var(--color-border);
-      padding-right: var(--spacing-lg);
-    }
-
     .team-main h1 {
       font-size: 2.5rem;
     }
@@ -288,10 +226,6 @@ const teamMembers = [
 
     .hero-overlay {
       padding-top: calc(var(--spacing-xl) + 100px);
-    }
-
-    .team-layout {
-      grid-template-columns: 180px 1fr;
     }
 
     .team-grid {

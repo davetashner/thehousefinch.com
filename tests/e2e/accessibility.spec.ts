@@ -10,9 +10,8 @@ import AxeBuilder from '@axe-core/playwright';
  * Run with: npx playwright test accessibility --project=chromium
  */
 
-// Rules to disable site-wide
-// landmark-complementary-is-top-level: Aside elements are used within main content sections
-const GLOBAL_DISABLED_RULES = ['landmark-complementary-is-top-level'];
+// Rules to disable site-wide (none currently)
+const GLOBAL_DISABLED_RULES: string[] = [];
 
 const PAGES = [
   { path: './index.html', name: 'home' },

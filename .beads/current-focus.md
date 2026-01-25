@@ -1,6 +1,6 @@
 # Current Focus
 
-## Session: 2026-01-24
+## Session: 2026-01-25
 
 ### Project Overview
 Migrating thehousefinch.com from Squarespace to AWS with:
@@ -19,35 +19,27 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 ### Backlog Status
 - **ADRs**: 8 of 9 complete (ADR-007 Analytics pending final decision)
 - **QA Pipeline**: Phases 1-2 complete, Phase 3 in progress
+- **Accessibility**: All identified issues resolved
 
 ### Recommended Next Items
 
-#### 1. Accessibility Fixes (High Priority - User-Facing)
-Issues identified by axe-core accessibility tests:
-
-**Color Contrast** (WCAG AA - serious)
-- [x] Fix gold accent color (#c9a87c → #8b6508) contrast on light backgrounds
-  - Updated to 4.8:1 contrast ratio (WCAG AA compliant)
-  - Removed color-contrast from disabled accessibility test rules
-
-**Heading Structure** (Best Practice)
-- [x] Add semantic h1 headings to all pages
-  - Added visually-hidden h1 to: index, pricing, process, contact, social, membership, gift-cards, blog
-  - Removed page-has-heading-one from disabled accessibility test rules
-
-**Landmark Structure** (Best Practice)
-- [ ] Review aside element placement in about/team pages (nested in main landmark)
-
-#### 2. ADR-007: Analytics (Quick Decision)
+#### 1. ADR-007: Analytics (Quick Decision)
 - [ ] Finalize GA4 decision (currently "Proposed", leaning GA4)
 
-#### 3. Phase 1 Implementation (Ready to Start)
+#### 2. Phase 1 Implementation (Ready to Start)
 With ADRs complete, can begin actual feature implementation:
 - [ ] Sanity CMS integration (content management)
 - [ ] Stripe Checkout integration (gift cards, memberships)
 - [ ] Cal.com setup (scheduling)
 - [ ] Member authentication (magic links)
 - [ ] Custom domain setup (DNS cutover)
+
+#### 3. Sanity Content Sync (New)
+Automated sync of Sanity CMS content back to Git for version control:
+- [ ] Create sync script (`scripts/sync-sanity-content.ts`) - fetches pages/posts via GROQ, saves as JSON
+- [ ] Set up Sanity webhook to trigger on content publish (create/update/delete)
+- [ ] Create GitHub Action for auto-sync on webhook (commits changes automatically)
+- [ ] Add scheduled daily sync as backup
 
 #### 4. QA Pipeline Phase 3 (Lower Priority)
 - [ ] Component-level tests for React components
@@ -57,6 +49,7 @@ With ADRs complete, can begin actual feature implementation:
 - ✅ Phase 1: Format check, SARIF fix, E2E tests (#29)
 - ✅ Phase 2: axe-core, Lighthouse CI, coverage thresholds (#35, #36)
 - ✅ Visual regression testing with snapshots (#35)
+- ✅ Accessibility fixes: color contrast, h1 headings, landmark structure (#38, pending PR)
 
 ### Completed ADRs
 | ADR | Decision |
@@ -71,6 +64,9 @@ With ADRs complete, can begin actual feature implementation:
 | ADR-009 Testing | Vitest + Playwright + axe-core |
 
 ### Completed This Session
+- [x] Remove redundant sidebar nav from about/team pages (fixes landmark accessibility issue)
+- [x] Re-enable landmark-complementary-is-top-level accessibility rule
+- [x] Update visual regression snapshots for about/team pages
 - [x] AWS Organizations setup (management account + member accounts)
 - [x] AWS account for thehousefinch.com (via Organizations)
 - [x] IAM Identity Center (SSO) for account access
