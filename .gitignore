@@ -94,3 +94,4 @@ temp/
 
 # Extracted screenshots (can regenerate with: npx tsx scripts/capture-baseline-screenshots.ts)
 assets/extracted/screenshots/
+.claude/
