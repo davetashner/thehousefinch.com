@@ -1,0 +1,60 @@
+name: Sync Client Requests
+
+on:
+  # Run on schedule (every 6 hours)
+  schedule:
+    - cron: '0 */6 * * *'
+  # Manual trigger
+  workflow_dispatch:
+  # Run when issues are labeled
+  issues:
+    types: [labeled, closed]
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  sync:
+    name: Sync GitHub Issues to Backlog
+    runs-on: ubuntu-latest
+    # Only run for client-request label events (or scheduled/manual)
+    if: |
+      github.event_name != 'issues' ||
+      contains(github.event.issue.labels.*.name, 'client-request')
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync client requests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync-client-requests
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet docs/backlog/client-requests.*; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit and push changes
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add docs/backlog/client-requests.*
+          git commit -m "chore: sync client requests from GitHub issues"
+          git push
