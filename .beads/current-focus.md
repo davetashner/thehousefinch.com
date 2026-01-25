@@ -77,6 +77,7 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 - [x] Social page: updated Connect With Us buttons to outlined style matching site design
 - [x] Gift Cards page: product grid with 4 gift card options
 - [x] Contact page: restyled to match Squarespace with hero, logo, tagline, closet image, full form fields, and date picker validation
+- [x] CI pipeline optimizations: merged validate-staging into deploy-staging, added Playwright browser caching, removed duplicate AWS API calls
 
 ### Previously Completed
 - [x] GitHub repository created and pushed
