@@ -29,11 +29,7 @@ test.describe('Homepage', () => {
     // Navigate to index.html explicitly since CloudFront doesn't auto-serve index.html for subdirectories
     await page.goto('./index.html');
 
-    const accessibilityResults = await new AxeBuilder({ page })
-      // Exclude best-practice rule - homepage currently uses p.tagline instead of h1
-      // TODO: Add proper h1 to homepage and remove this exclusion
-      .disableRules(['page-has-heading-one'])
-      .analyze();
+    const accessibilityResults = await new AxeBuilder({ page }).analyze();
 
     expect(accessibilityResults.violations).toEqual([]);
   });

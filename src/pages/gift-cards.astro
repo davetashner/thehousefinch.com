@@ -39,6 +39,8 @@ const giftCards = [
   title="Gift Cards"
   description="Give the gift of organization! The House Finch gift certificates make perfect presents for Richmond families, new parents, empty nesters, or anyone moving or downsizing."
 >
+  <h1 class="visually-hidden">Gift Cards</h1>
+
   <section class="hero" style={`background-image: url('${base}images/giftcards/hero-banner.jpg')`}>
     <div class="hero-overlay">
       <div class="container">
@@ -63,7 +65,7 @@ const giftCards = [
                   loading="lazy"
                 />
               </div>
-              <h3 class="gift-card-title">{card.title}</h3>
+              <h2 class="gift-card-title">{card.title}</h2>
               <p class="gift-card-price">{card.price}</p>
             </a>
           ))
