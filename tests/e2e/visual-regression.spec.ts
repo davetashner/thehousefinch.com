@@ -19,7 +19,7 @@ import { test, expect } from '@playwright/test';
 
 // Skip visual regression tests on PR staging deployments (base path differs)
 const isStaging = process.env.PLAYWRIGHT_BASE_URL?.includes('/pr-');
-const testFn = isStaging ? test.skip : test;
+test.skip(() => isStaging, 'Skipping visual regression on staging (base path differs)');
 
 // Use relative paths with explicit index.html for home since CloudFront doesn't auto-serve index.html for subdirectories
 const PAGES = [
@@ -35,12 +35,12 @@ const PAGES = [
   { path: './gift-cards', name: 'gift-cards' },
 ];
 
-testFn.describe('Visual Regression', () => {
-  testFn.describe('Desktop', () => {
-    testFn.use({ viewport: { width: 1440, height: 900 } });
+test.describe('Visual Regression', () => {
+  test.describe('Desktop', () => {
+    test.use({ viewport: { width: 1440, height: 900 } });
 
     for (const page of PAGES) {
-      testFn(`${page.name} page matches snapshot`, async ({ page: playwrightPage }) => {
+      test(`${page.name} page matches snapshot`, async ({ page: playwrightPage }) => {
         await playwrightPage.goto(page.path);
         await playwrightPage.waitForLoadState('networkidle');
 
@@ -55,11 +55,11 @@ testFn.describe('Visual Regression', () => {
     }
   });
 
-  testFn.describe('Mobile', () => {
-    testFn.use({ viewport: { width: 375, height: 812 } });
+  test.describe('Mobile', () => {
+    test.use({ viewport: { width: 375, height: 812 } });
 
     for (const page of PAGES) {
-      testFn(`${page.name} page matches snapshot`, async ({ page: playwrightPage }) => {
+      test(`${page.name} page matches snapshot`, async ({ page: playwrightPage }) => {
         await playwrightPage.goto(page.path);
         await playwrightPage.waitForLoadState('networkidle');
 
