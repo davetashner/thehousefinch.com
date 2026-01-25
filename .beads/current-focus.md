@@ -34,7 +34,14 @@ With ADRs complete, can begin actual feature implementation:
 - [ ] Member authentication (magic links)
 - [ ] Custom domain setup (DNS cutover)
 
-#### 3. QA Pipeline Phase 3 (Lower Priority)
+#### 3. Sanity Content Sync (New)
+Automated sync of Sanity CMS content back to Git for version control:
+- [ ] Create sync script (`scripts/sync-sanity-content.ts`) - fetches pages/posts via GROQ, saves as JSON
+- [ ] Set up Sanity webhook to trigger on content publish (create/update/delete)
+- [ ] Create GitHub Action for auto-sync on webhook (commits changes automatically)
+- [ ] Add scheduled daily sync as backup
+
+#### 4. QA Pipeline Phase 3 (Lower Priority)
 - [ ] Component-level tests for React components
 - [ ] Bundle size tracking with size-limit
 
