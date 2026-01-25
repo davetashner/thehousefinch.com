@@ -101,7 +101,7 @@ async function fetchGitHubIssues(repo: string, label: string): Promise<GitHubIss
         html_url: issue.url,
         user: { login: (issue.author as { login: string })?.login || 'unknown' },
       }));
-    } catch (error) {
+    } catch {
       throw new Error(
         'Failed to fetch issues via gh CLI. Either set GITHUB_TOKEN or authenticate with `gh auth login`.'
       );
