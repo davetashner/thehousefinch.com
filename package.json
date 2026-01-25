@@ -18,7 +18,8 @@
     "sanity:dev": "sanity dev",
     "sanity:build": "sanity build",
     "sanity:deploy": "sanity deploy",
-    "backlog": "tsx scripts/generate-backlog.ts"
+    "backlog": "tsx scripts/generate-backlog.ts",
+    "sync-client-requests": "tsx scripts/sync-github-issues.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.0",
