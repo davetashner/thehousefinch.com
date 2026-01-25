@@ -40,7 +40,7 @@
     "id": "thehousefinch.com-11k",
     "title": "Build GitHub Pages backlog visualization",
     "description": "Create a pretty, interactive visualization of the project backlog on GitHub Pages.\n\n## Requirements\n- Generate static HTML page from beads database\n- Display all epics with collapsible dropdowns\n- Show issue status (open, in_progress, closed)\n- Show dependencies between issues\n- Mobile-friendly design\n- Auto-update via GitHub Actions\n\n## Features\n- Epic cards with progress indicators\n- Expand/collapse to see issues within each epic\n- Issue cards showing title, status, blocked-by\n- Visual dependency graph (optional)\n- Filter by status\n- Search\n\n## Technical Approach\n- GitHub Action to export beads to JSON\n- Static site generator or vanilla HTML/JS\n- Deploy to GitHub Pages on push to main\n\n## Acceptance Criteria\n- [ ] Page accessible at GitHub Pages URL\n- [ ] All epics visible\n- [ ] Issues expandable within epics\n- [ ] Status clearly indicated\n- [ ] Updates automatically on push",
-    "status": "closed",
+    "status": "open",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
@@ -62,9 +62,7 @@
         "created_at": "2026-01-23T22:07:35.337613-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-25T00:06:00-05:00",
-    "close_reason": "GitHub Pages visualization at docs/backlog/index.html"
+    ]
   },
   {
     "id": "thehousefinch.com-3x2",
@@ -116,13 +114,15 @@
     "id": "thehousefinch.com-8sh",
     "title": "Implement performance testing",
     "description": "Add automated performance testing to CI.\n\n## Tests\n- Lighthouse CI for web vitals\n- Bundle size tracking\n- Load time benchmarks\n- Core Web Vitals thresholds\n\n## Acceptance Criteria\n- [ ] Performance measured on every build\n- [ ] Regressions detected\n- [ ] Performance budget enforced\n- [ ] Results visible in PRs",
-    "status": "open",
+    "status": "closed",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T22:06:07.18924-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T22:06:07.18924-05:00",
+    "updated_at": "2026-01-25T00:28:23.186142-05:00",
+    "closed_at": "2026-01-25T00:28:23.186142-05:00",
+    "close_reason": "Lighthouse CI configured in ci.yml: runs against staging, enforces 90% accessibility threshold, uploads reports as artifacts.",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-8sh",
@@ -150,7 +150,9 @@
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T22:02:17.149112-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T01:48:13.786484-05:00",
+    "updated_at": "2026-01-25T00:29:57.507297-05:00",
+    "closed_at": "2026-01-25T00:29:57.507297-05:00",
+    "close_reason": "Testimonials integrated into social.astro page with client quotes displayed in responsive grid. Instagram embeds structure ready for content.",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-c8u",
@@ -166,9 +168,7 @@
         "created_at": "2026-01-23T22:03:42.686889-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-24T23:59:00-05:00",
-    "close_reason": "Completed - testimonials included on social.astro"
+    ]
   },
   {
     "id": "thehousefinch.com-cis",
@@ -203,7 +203,9 @@
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T22:06:08.316402-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T22:06:08.316402-05:00",
+    "updated_at": "2026-01-25T00:27:53.189739-05:00",
+    "closed_at": "2026-01-25T00:27:53.189739-05:00",
+    "close_reason": "Automated deployment working: PR deploys to staging with E2E tests, merge to main deploys to production with CloudFront invalidation. Rollback via git revert.",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-cnm",
@@ -219,9 +221,7 @@
         "created_at": "2026-01-23T22:07:40.647061-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-25T00:00:00-05:00",
-    "close_reason": "Completed - CI/CD pipeline deploys to staging and production"
+    ]
   },
   {
     "id": "thehousefinch.com-e0r",
@@ -233,7 +233,9 @@
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T22:06:06.044518-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T22:12:19.674564-05:00",
+    "updated_at": "2026-01-25T00:28:23.913497-05:00",
+    "closed_at": "2026-01-25T00:28:23.913497-05:00",
+    "close_reason": "Security scanning implemented: Gitleaks + TruffleHog for secrets, npm audit for dependencies, pre-commit hooks for local checks, Dependabot configured.",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-e0r",
@@ -249,9 +251,7 @@
         "created_at": "2026-01-23T22:07:19.279144-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-25T00:00:00-05:00",
-    "close_reason": "Completed - gitleaks pre-commit + security.yml workflow"
+    ]
   },
   {
     "id": "thehousefinch.com-e9l",
@@ -300,7 +300,9 @@
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T23:47:12.915067-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T23:47:12.915067-05:00",
+    "updated_at": "2026-01-25T00:27:42.594512-05:00",
+    "closed_at": "2026-01-25T00:27:42.594512-05:00",
+    "close_reason": "README.md exists with all required content: project overview, tech stack, deployment URLs, setup instructions, and links to ADRs",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-g1s",
@@ -309,9 +311,7 @@
         "created_at": "2026-01-23T23:47:19.919381-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-25T00:06:00-05:00",
-    "close_reason": "README.md updated with complete project info"
+    ]
   },
   {
     "id": "thehousefinch.com-hb3",
@@ -323,7 +323,9 @@
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T22:06:06.61712-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T22:06:06.61712-05:00",
+    "updated_at": "2026-01-25T00:28:05.139447-05:00",
+    "closed_at": "2026-01-25T00:28:05.139447-05:00",
+    "close_reason": "Coverage tracking implemented: Vitest with V8 provider, Codecov integration in CI, 60% threshold mentioned in README. Coverage visible in PRs.",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-hb3",
@@ -346,9 +348,7 @@
         "created_at": "2026-01-23T22:18:36.929467-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-25T00:00:00-05:00",
-    "close_reason": "Completed - codecov + vitest coverage thresholds"
+    ]
   },
   {
     "id": "thehousefinch.com-hpv2",
@@ -359,7 +359,7 @@
     "issue_type": "task",
     "created_at": "2026-01-24T23:45:00-05:00",
     "created_by": "Claude",
-    "updated_at": "2026-01-24T23:45:00-05:00"
+    "updated_at": "2026-01-24T15:32:39.142732-05:00"
   },
   {
     "id": "thehousefinch.com-hpv5",
@@ -370,20 +370,18 @@
     "issue_type": "task",
     "created_at": "2026-01-24T23:45:00-05:00",
     "created_by": "Claude",
-    "updated_at": "2026-01-24T23:45:00-05:00"
+    "updated_at": "2026-01-24T15:32:39.145494-05:00"
   },
   {
     "id": "thehousefinch.com-hpv7",
     "title": "Add Back to Top link to footer",
     "description": "## Problem\nThe original site has a 'Back to Top' link that aids navigation on long pages. This is missing from the new site's footer.\n\n## Current State\nThe `src/components/Footer.astro` contains contact info and social links but no 'Back to Top' functionality.\n\n## Expected State\nAdd a 'Back to Top' link (or button) that:\n1. Scrolls smoothly to the top of the page\n2. Matches the styling of the original site\n3. Is positioned appropriately in the footer or as a floating element\n\n## Implementation Options\n- Static link in footer that scrolls to top\n- Floating button that appears after scrolling down\n- Both approaches\n\n## Acceptance Criteria\n- [ ] Back to Top functionality available\n- [ ] Smooth scroll animation\n- [ ] Accessible (keyboard navigable, proper ARIA)\n- [ ] Matches original site placement/styling",
-    "status": "closed",
+    "status": "open",
     "priority": 2,
     "issue_type": "task",
     "created_at": "2026-01-24T23:45:00-05:00",
     "created_by": "Claude",
-    "updated_at": "2026-01-24T23:45:00-05:00",
-    "closed_at": "2026-01-25T00:00:00-05:00",
-    "close_reason": "Completed - back-to-top in Footer"
+    "updated_at": "2026-01-24T23:45:00-05:00"
   },
   {
     "id": "thehousefinch.com-ndp",

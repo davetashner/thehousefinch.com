@@ -95,7 +95,9 @@
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T22:02:41.143046-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T01:48:13.783465-05:00",
+    "updated_at": "2026-01-25T00:29:56.687502-05:00",
+    "closed_at": "2026-01-25T00:29:56.687502-05:00",
+    "close_reason": "Contact page (contact.astro) built with comprehensive form (name, email, phone, address, message, timeline, birthday, referral), Formspree integration, and Donation Guide signup. Contact info displayed.",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-4ks",
@@ -111,9 +113,7 @@
         "created_at": "2026-01-23T22:03:43.457621-05:00",
         "created_by": "Dave Tashner"
       }
-    ],
-    "closed_at": "2026-01-24T23:59:00-05:00",
-    "close_reason": "Completed - contact.astro exists with form and Donation Guide signup"
+    ]
   },
   {
     "id": "thehousefinch.com-4pz",
@@ -268,9 +268,8 @@
     "issue_type": "task",
     "created_at": "2026-01-24T23:45:00-05:00",
     "created_by": "Claude",
-    "updated_at": "2026-01-24T23:45:00-05:00",
-    "closed_at": "2026-01-25T00:00:00-05:00",
-    "close_reason": "Completed - donation-guide section on homepage"
+    "updated_at": "2026-01-25T00:02:31.8907-05:00",
+    "closed_at": "2026-01-25T00:00:00-05:00"
   },
   {
     "id": "thehousefinch.com-i9g",
