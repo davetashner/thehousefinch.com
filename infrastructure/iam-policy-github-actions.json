@@ -24,14 +24,20 @@
       "Effect": "Allow",
       "Action": [
         "cloudfront:CreateDistribution",
+        "cloudfront:CreateFunction",
         "cloudfront:CreateInvalidation",
         "cloudfront:CreateOriginAccessControl",
         "cloudfront:DeleteDistribution",
+        "cloudfront:DeleteFunction",
         "cloudfront:DeleteOriginAccessControl",
+        "cloudfront:DescribeFunction",
         "cloudfront:GetDistribution",
+        "cloudfront:GetFunction",
         "cloudfront:GetOriginAccessControl",
+        "cloudfront:PublishFunction",
         "cloudfront:TagResource",
         "cloudfront:UpdateDistribution",
+        "cloudfront:UpdateFunction",
         "cloudfront:UpdateOriginAccessControl"
       ],
       "Resource": "*"
