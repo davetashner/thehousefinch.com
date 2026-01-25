@@ -1,32 +1,36 @@
 {
-  "generated": "2026-01-25T12:42:41.827Z",
-  "total": 79,
-  "open": 34,
-  "closed": 45,
+  "generated": "2026-01-25T14:23:40.604Z",
+  "total": 83,
+  "open": 35,
+  "closed": 48,
   "categories": {
-    "infrastructure": {
-      "total": 23,
-      "open": 4
+    "other": {
+      "total": 15,
+      "open": 7
     },
     "phase1": {
-      "total": 18,
+      "total": 22,
       "open": 8
     },
     "phase4": {
-      "total": 6,
-      "open": 4
+      "total": 5,
+      "open": 5
     },
-    "phase2": {
-      "total": 16,
-      "open": 10
+    "infrastructure": {
+      "total": 15,
+      "open": 1
+    },
+    "adr": {
+      "total": 12,
+      "open": 0
     },
     "phase3": {
-      "total": 9,
-      "open": 8
-    },
-    "other": {
       "total": 7,
-      "open": 0
+      "open": 7
+    },
+    "phase2": {
+      "total": 7,
+      "open": 7
     }
   }
 }

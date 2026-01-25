@@ -28,103 +28,78 @@
     ]
   },
   {
-    "id": "thehousefinch.com-8h0",
-    "title": "Set up GitHub Actions CI pipeline",
-    "description": "Configure continuous integration with GitHub Actions.\n\n## Workflows\n- Build and test on every PR\n- Lint and format check\n- Type checking (if using TypeScript)\n- Deploy preview for PRs (optional)\n\n## Acceptance Criteria\n- [ ] CI runs on every PR\n- [ ] Build must pass to merge\n- [ ] Clear feedback on failures",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:06:05.490113-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T00:08:46.765065-05:00",
-    "closed_at": "2026-01-24T00:08:46.765065-05:00",
-    "close_reason": "Implemented: CI runs on every PR and push to main via .github/workflows/ci.yml. Build, lint, typecheck, test jobs configured. Clear feedback via GitHub Actions.",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-8h0",
-        "depends_on_id": "thehousefinch.com-v7y",
-        "type": "parent",
-        "created_at": "2026-01-23T22:06:42.26339-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-8h0",
-        "depends_on_id": "thehousefinch.com-6sj",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:07:13.933493-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-flb",
-    "title": "Implement appointment notification emails",
-    "description": "Send emails when appointments are created, changed, or cancelled.\n\n## Requirements\n- Confirmation email when appointment booked\n- Notification when appointment rescheduled\n- Notification when appointment cancelled\n- All emails include relevant details (date, time, organizer, address)\n\n## Acceptance Criteria\n- [ ] Booking confirmation sent\n- [ ] Reschedule notification sent\n- [ ] Cancellation notification sent\n- [ ] Emails contain correct details",
-    "status": "open",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:04:41.77034-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T22:04:41.77034-05:00",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-flb",
-        "depends_on_id": "thehousefinch.com-8si",
-        "type": "parent",
-        "created_at": "2026-01-23T22:04:55.261074-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-flb",
-        "depends_on_id": "thehousefinch.com-377",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:04:56.150558-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-glo",
-    "title": "ADR-009: Testing Strategy",
-    "description": "Decide on testing approach for the project.\n\n## Context\nNeed a testing strategy that covers:\n- Component/unit testing\n- Integration testing (Stripe, Calendly, CMS)\n- End-to-end testing (user flows)\n- Visual regression testing (optional)\n- Accessibility testing\n\n## Requirements\n- Tests run in CI before deploy\n- Coverage thresholds enforced\n- Easy to write and maintain\n- Fast feedback loop\n\n## Options\n\n### Unit/Component Testing\n\n#### Option A: Jest\n- **Pros**: Industry standard, huge ecosystem, good React support\n- **Cons**: Slower than alternatives, complex config\n\n#### Option B: Vitest\n- **Pros**: Fast (Vite-native), Jest-compatible API, modern\n- **Cons**: Newer, smaller ecosystem\n- **Recommendation**: Vitest for speed\n\n### E2E Testing\n\n#### Option A: Playwright\n- **Pros**: Multi-browser, fast, good DX, built-in assertions\n- **Cons**: Newer than Cypress\n\n#### Option B: Cypress\n- **Pros**: Great DX, time-travel debugging, large community\n- **Cons**: Slower, paid for some features\n\n#### Option C: Playwright + Axe\n- **Pros**: E2E + accessibility in one\n- **Recommendation**: Playwright (fast, reliable)\n\n### Integration Testing\n- Mock external services (Stripe, Calendly) in unit tests\n- Use test/sandbox accounts for E2E tests\n- Stripe has test mode, Calendly has sandbox\n\n### Visual Regression\n\n#### Option A: Playwright screenshots\n- **Pros**: Built-in, no extra service\n- **Cons**: Basic comparison\n\n#### Option B: Percy/Chromatic\n- **Pros**: Smart diffing, review UI\n- **Cons**: Monthly cost\n\n## Recommended Stack\n- **Unit/Component**: Vitest + React Testing Library\n- **E2E**: Playwright\n- **Accessibility**: axe-core (via Playwright)\n- **Visual**: Playwright screenshots (upgrade to Percy if needed)\n\n## Test Structure\n```\ntests/\n  unit/           # Vitest unit tests\n  integration/    # API integration tests\n  e2e/            # Playwright E2E tests\n  fixtures/       # Shared test data\n```\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:18:25.92421-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T00:29:03.650608-05:00",
-    "closed_at": "2026-01-24T00:29:03.650608-05:00",
-    "close_reason": "Closed",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-glo",
-        "depends_on_id": "thehousefinch.com-ndp",
-        "type": "parent",
-        "created_at": "2026-01-23T22:18:31.289315-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-v7y",
-    "title": "Phase 5: CI/CD & Infrastructure",
-    "description": "Set up continuous integration, testing, security, and project visibility.\n\n## Scope\n- GitHub Actions for CI/CD\n- Security scanning\n- Test coverage enforcement\n- Performance testing\n- GitHub Pages backlog visualization\n\n## Definition of Done\n- All CI checks passing\n- Security scans automated\n- Test coverage tracked\n- Backlog visible on GitHub Pages",
+    "id": "thehousefinch.com-1gp",
+    "title": "Phase 4: Integration",
+    "description": "Connect systems to eliminate double-booking and streamline operations.\n\n## Scope\n- Integrate scheduling/CRM with Connectteams\n- Eliminate need to book in multiple systems\n- Connectteams remains for team ops (chat, clock hours, organizer availability)\n\n## Definition of Done\n- Single point of booking entry\n- Connectteams reflects bookings automatically\n- No manual double-entry required",
     "status": "open",
     "priority": 2,
     "issue_type": "epic",
     "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:05:35.308672-05:00",
+    "created_at": "2026-01-23T21:59:27.610795-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T22:05:35.308672-05:00",
+    "updated_at": "2026-01-23T21:59:27.610795-05:00",
     "dependencies": [
       {
-        "issue_id": "thehousefinch.com-v7y",
+        "issue_id": "thehousefinch.com-1gp",
         "depends_on_id": "thehousefinch.com-0wk",
         "type": "parent",
-        "created_at": "2026-01-23T22:05:41.697976-05:00",
+        "created_at": "2026-01-23T21:59:45.147046-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-1gp",
+        "depends_on_id": "thehousefinch.com-8si",
+        "type": "blocks",
+        "created_at": "2026-01-23T21:59:52.55571-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-6se",
+    "title": "Research Connectteams API/integration options",
+    "description": "Investigate how to integrate with Connectteams.\n\n## Goal\nEliminate double-booking between scheduling/CRM and Connectteams.\n\n## Questions to Answer\n- Does Connectteams have an API?\n- What integration options exist (webhooks, Zapier, etc.)?\n- What data needs to sync?\n  - Appointments/bookings\n  - Organizer assignments\n  - Time/location details\n- What are the limitations?\n\n## Acceptance Criteria\n- [ ] Integration options documented\n- [ ] API capabilities understood\n- [ ] Feasibility assessment complete",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:05:14.508548-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:05:14.508548-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-6se",
+        "depends_on_id": "thehousefinch.com-1gp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:05:27.042233-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-7ti",
+    "title": "Design integration architecture",
+    "description": "Design how scheduling/CRM will sync with Connectteams.\n\n## Requirements\n- Single point of entry for bookings\n- Automatic sync to Connectteams\n- Handle conflicts/errors gracefully\n- Audit trail for sync operations\n\n## Deliverables\n- Integration architecture diagram\n- Data flow documentation\n- Error handling strategy\n\n## Acceptance Criteria\n- [ ] Architecture documented\n- [ ] Data flow clear\n- [ ] Error handling defined",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:05:15.628042-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T22:05:15.628042-05:00",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-7ti",
+        "depends_on_id": "thehousefinch.com-1gp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:05:27.231015-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-7ti",
+        "depends_on_id": "thehousefinch.com-6se",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:05:27.857406-05:00",
         "created_by": "Dave Tashner"
       }
     ]

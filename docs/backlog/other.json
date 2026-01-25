@@ -1,5 +1,43 @@
 [
   {
+    "id": "thehousefinch.com-04y",
+    "title": "Add CI checks for deprecated packages and dependency health",
+    "description": "## Summary\nAdded automated checks to prevent deprecated packages from accumulating in the codebase.\n\n## Implementation\n1. **Deprecation check on every PR/push** - Fails CI if `npm ci` outputs deprecation warnings\n2. **Security audit on every PR/push** - Reports vulnerabilities, fails on critical\n3. **Weekly dependency health check** - Scheduled job (Mondays 9am UTC) that:\n   - Lists all outdated packages with current/wanted/latest versions\n   - Summarizes security vulnerabilities by severity\n   - Can be triggered manually via workflow_dispatch\n\n## Files Changed\n- `.github/workflows/ci.yml` - Added deprecation check, security audit, and dependency-health job\n\n## Why\nDeprecated packages are a security risk. This ensures:\n- Immediate feedback when deprecated packages slip in\n- Proactive alerts before dependencies become deprecated\n- Visibility into overall security posture\n\n## Status\nImplemented in PR #14",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-24T01:21:01.102184-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T01:21:07.153438-05:00",
+    "closed_at": "2026-01-24T01:21:07.153438-05:00",
+    "close_reason": "Implemented in PR #14 - commit 23cb7c6"
+  },
+  {
+    "id": "thehousefinch.com-0wk",
+    "title": "The House Finch Website Migration",
+    "description": "Migrate thehousefinch.com from Squarespace to AWS with improved scheduling, member portal, CRM integration, and operational workflows.\n\n## Business Context\nThe House Finch is a home organizing company with 7 organizers serving clients in their homes and businesses.\n\n## Current Pain Points\n- HoneyBook scheduling unreliable (shows availability incorrectly)\n- No member hour tracking visibility\n- Double-booking required between Connectteams and HoneyBook\n- Manual invoicing processes\n\n## Target State\n- Modern, mobile-first website on AWS\n- Reliable Calendly-based scheduling\n- Member portal with hour tracking\n- Streamlined CRM/invoicing\n- Integration to eliminate double-booking\n\n## Phases\n1. MVP: Website + Basic Scheduling (ADRs first)\n2. Member Portal\n3. CRM & Invoicing\n4. Integration (Connectteams sync)",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "epic",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T21:59:03.333097-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T21:59:03.333097-05:00"
+  },
+  {
+    "id": "thehousefinch.com-1aj",
+    "title": "Upgrade Vitest from v2 to v4",
+    "description": "## Overview\nUpgrade Vitest and @vitest/coverage-v8 from 2.1.9 to 4.x\n\n## Breaking Changes to Address\n- `poolOptions` configuration moves to top-level of test config\n- `coverage.all` option removed\n- `coverage.ignoreEmptyLines` option removed\n- Mock behavior changes:\n  - `vi.fn().getMockName()` returns `vi.fn()` instead of `spy`\n  - `vi.restoreAllMocks()` no longer resets `vi.fn()` mocks\n  - `mock.invocationCallOrder` starts at 1 instead of 0\n- `basic` reporter removed (use `default` with `summary: false`)\n\n## Steps\n1. Update packages: `npm install vitest@latest @vitest/coverage-v8@latest`\n2. Update vitest.config.ts for any poolOptions changes\n3. Run tests and fix any failures\n4. Update snapshots if mock names changed\n\n## Resources\n- https://vitest.dev/guide/migration.html\n- https://vitest.dev/blog/vitest-4",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-25T01:22:50.863393-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-25T01:22:50.863393-05:00"
+  },
+  {
     "id": "thehousefinch.com-5p9",
     "title": "Add favicon from original Squarespace site",
     "description": "The favicon on the new site doesn't match the original Squarespace site. Extract the favicon from the old site and add it to the new site so the browser tab icon matches.",
@@ -14,57 +52,28 @@
     "close_reason": "Closed"
   },
   {
-    "id": "thehousefinch.com-6sj",
-    "title": "Set up GitHub repository",
-    "description": "Initialize Git repository and push to GitHub.\n\n## Tasks\n- Initialize git repository\n- Create .gitignore\n- Set up branch protection rules\n- Configure repository settings\n\n## Acceptance Criteria\n- [ ] Git repo initialized\n- [ ] Pushed to GitHub\n- [ ] Branch protection on main\n- [ ] README with project overview",
-    "status": "closed",
+    "id": "thehousefinch.com-ckm",
+    "title": "Upgrade Astro from v4 to v5",
+    "description": "## Overview\nUpgrade Astro from 4.16.19 to 5.x - benefits include ~30% faster builds and improved Content Layer API\n\n## Breaking Changes to Address\n- Content collections use new Content Layer API\n- Config file moves: `src/content/config.ts` → `src/content.config.ts`\n- Dynamic routes: `slug` → `id` parameter\n- `output: 'hybrid'` removed (now default behavior)\n- Script hoisting behavior changed (scripts no longer auto-hoisted to head)\n- Collection sort order now non-deterministic (must sort manually if needed)\n- Layout field no longer supported in Markdown collection entries\n\n## Steps\n1. Run upgrade tool: `npx @astrojs/upgrade`\n2. Move content config file if exists\n3. Update any dynamic route parameters from slug to id\n4. Test all pages for script/styling issues\n5. Verify content collections work correctly\n\n## Resources\n- https://docs.astro.build/en/guides/upgrade-to/v5/",
+    "status": "open",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:06:04.892734-05:00",
+    "created_at": "2026-01-25T01:22:51.310952-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T00:08:41.338789-05:00",
-    "closed_at": "2026-01-24T00:08:41.338789-05:00",
-    "close_reason": "Implemented: Repo on GitHub, .gitignore configured, branch protection enabled, squash-only merges. README tracked separately.",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-6sj",
-        "depends_on_id": "thehousefinch.com-v7y",
-        "type": "parent",
-        "created_at": "2026-01-23T22:06:36.959572-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
+    "updated_at": "2026-01-25T01:22:51.310952-05:00"
   },
   {
-    "id": "thehousefinch.com-hj5",
-    "title": "Migrate Blog with all posts",
-    "description": "Migrate the blog with all ~24 posts since March 2023.\n\n\n## Content Source\n- Blog post list: `assets/extracted/content/blog-posts.json`\n- Screenshots: `assets/extracted/screenshots/*/blog-*.png`\n\n## Extracted Content (10 posts visible, ~24 total)\nPosts extracted (metadata only - full content not yet scraped):\n1. Thoughtful Gift-Giving (Dec 2, 2025)\n2. Declutter the Spooky Season (Nov 4, 2025)\n3. A Ginter Park Library Reimagined (Oct 17, 2025)\n4. Spring Cleaning Starts Now (Apr 9, 2025)\n5. Spring Break Ready (Mar 5, 2025)\n6. Valentine's Without the Clutter (Feb 5, 2025)\n7. How to Get Kids to Do Chores (Jan 17, 2025)\n8. Our Favorite Books (Jan 16, 2024)\n9. Drop Zone Disaster (Apr 23, 2023)\n10. Pantry Organization Best Practices (Mar 22, 2023)\n\n## TODO\n- [ ] Scrape full blog post content (body text, images)\n- [ ] Scrape remaining ~14 posts from pagination\n\n## Requirements\n- All existing blog posts migrated with:\n  - Original publication date\n  - Title and content\n  - Images\n  - URL slugs (for SEO preservation)\n- Blog listing page with pagination or infinite scroll\n- Individual post pages\n- Blog editable via CMS for future posts\n\n## Acceptance Criteria\n- [ ] All ~24 posts migrated\n- [ ] Original dates preserved\n- [ ] Images display correctly\n- [ ] URLs match or redirect from old URLs\n- [ ] New posts can be added via CMS\n- [ ] Responsive on all devices",
-    "status": "closed",
+    "id": "thehousefinch.com-guk",
+    "title": "Set up visual regression testing against baseline screenshots",
+    "description": "## Context\nBaseline screenshots of the current Squarespace site have been captured in assets/extracted/screenshots/.\n\n## Requirements\n- Create Playwright visual comparison tests that compare new site pages against baseline screenshots\n- Test both desktop (1440x900) and mobile (375x812) viewports\n- Generate visual diff reports when differences are detected\n- Allow updating baselines when intentional changes are made\n\n## Pages to Test\nAll 10 pages: home, about, meet-the-team, process, pricing, membership, social, blog, giftcards, contact\n\n## Acceptance Criteria\n- [ ] Visual regression tests pass when new site matches baseline (within threshold)\n- [ ] Tests fail with diff report when visual changes detected\n- [ ] Easy mechanism to update baselines (npm run update-baselines or similar)\n- [ ] Integrated into CI pipeline\n\n## Reference\n- Baseline screenshots: assets/extracted/screenshots/\n- Manifest: assets/extracted/screenshots/manifest.json",
+    "status": "open",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:02:17.614351-05:00",
+    "created_at": "2026-01-24T01:01:51.621351-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-25T00:29:58.324992-05:00",
-    "closed_at": "2026-01-25T00:29:58.324992-05:00",
-    "close_reason": "Blog infrastructure built: blog listing page (blog.astro) and post template (blog/[slug].astro) with JSON-based posts (posts.json). Sample posts included. CMS integration pending.",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-hj5",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent",
-        "created_at": "2026-01-23T22:03:25.115107-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-hj5",
-        "depends_on_id": "thehousefinch.com-out",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:03:42.838783-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
+    "updated_at": "2026-01-24T01:01:51.621351-05:00"
   },
   {
     "id": "thehousefinch.com-hpv1",
@@ -77,6 +86,54 @@
     "created_by": "Claude",
     "updated_at": "2026-01-25T00:02:31.882015-05:00",
     "closed_at": "2026-01-25T00:00:00-05:00"
+  },
+  {
+    "id": "thehousefinch.com-hpv2",
+    "title": "Match hero section translucent overlay styling to original site",
+    "description": "## Problem\nThe hero section on the homepage has a white translucent overlay bar, but the styling may differ from the original Squarespace site in terms of:\n- Opacity level (currently 85%)\n- Position/alignment over the nest image\n- Padding and text positioning\n\n## Current State\nIn `src/pages/index.astro`:\n```css\n.hero-overlay {\n  width: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  padding: var(--spacing-lg) 0;\n}\n```\n\n## Expected State\nAdjust the overlay styling to match the original site exactly:\n- Verify correct opacity/translucency\n- Match positioning over the nest/hero image\n- Ensure tagline text styling matches\n\n## Acceptance Criteria\n- [ ] Overlay opacity matches original site\n- [ ] Overlay positioning matches original site\n- [ ] Visual comparison shows matching appearance\n- [ ] Responsive behavior preserved",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "created_at": "2026-01-24T23:45:00-05:00",
+    "created_by": "Claude",
+    "updated_at": "2026-01-25T01:24:37.480919-05:00",
+    "closed_at": "2026-01-25T01:24:37.480919-05:00",
+    "close_reason": "Closed"
+  },
+  {
+    "id": "thehousefinch.com-hpv3",
+    "title": "Add Donation Guide signup form to homepage",
+    "description": "## Problem\nThe original site has a Donation Guide email signup form on the homepage, which is missing from the new site. Instead, the new site has a 'Ready to Get Started?/Contact Us' CTA section.\n\n## Original Site Content\nThe Donation Guide signup section includes:\n- Headline prompting users to sign up\n- Form fields: First Name, Last Name, Email Address\n- 'Sign Up' button\n- Privacy assurance text: 'We respect your privacy'\n- Delivers a PDF guide on where to donate items in Richmond, VA\n\n## Current State\nThe new site has a 'Ready to Get Started?' section with a Contact Us button instead.\n\n## Expected State\nAdd a Donation Guide signup section to the homepage that:\n1. Captures email addresses (optionally name)\n2. Delivers the Donation Guide PDF\n3. Adds subscribers to the newsletter list\n4. Matches the visual styling of the original site\n\n## Related Issues\n- thehousefinch.com-4ks: Build Contact page with form and Donation Guide signup (Donation Guide also on Contact page)\n- thehousefinch.com-4x0: Implement newsletter signup\n\n## Acceptance Criteria\n- [ ] Donation Guide signup form visible on homepage\n- [ ] Form fields match original (First Name, Last Name, Email)\n- [ ] Form submission triggers PDF delivery\n- [ ] Email added to newsletter/mailing list\n- [ ] Styling matches original site\n- [ ] Responsive on mobile devices",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "created_at": "2026-01-24T23:45:00-05:00",
+    "created_by": "Claude",
+    "updated_at": "2026-01-25T00:02:31.8907-05:00",
+    "closed_at": "2026-01-25T00:00:00-05:00"
+  },
+  {
+    "id": "thehousefinch.com-hpv4",
+    "title": "Add dropdown navigation menus to match original site",
+    "description": "## Problem\nThe original site has dropdown/nested navigation menus (e.g., About section with submenu containing Meet Meghan, Meet the Team, Process, Pricing, Membership, Social). The new site has a flat navigation structure.\n\n## Original Site Navigation Structure\n- Home\n- About (dropdown)\n  - Meet Meghan\n  - Meet the Team\n  - Process\n  - Pricing\n  - Membership\n  - Social\n- Blog\n- Gift of Organization\n- Contact\n\n## Current State\nIn `src/components/Header.astro`, navigation is flat:\n```javascript\nconst navLinks = [\n  { href: '', label: 'Home' },\n  { href: 'about', label: 'Meet Meghan' },\n  { href: 'team', label: 'Meet the Team' },\n  { href: 'process', label: 'Process' },\n  // ... all items at same level\n];\n```\n\n## Expected State\nImplement dropdown menus for desktop navigation:\n1. Group related items under 'About' dropdown\n2. Add hover/click interactions for desktop\n3. Maintain flat structure for mobile overlay (existing behavior is good)\n4. Ensure keyboard accessibility\n\n## Acceptance Criteria\n- [ ] About section shows as dropdown on desktop\n- [ ] Dropdown appears on hover with smooth animation\n- [ ] Dropdown is keyboard accessible\n- [ ] Mobile navigation remains unchanged (flat list in overlay)\n- [ ] Visual styling matches original site",
+    "status": "closed",
+    "priority": 1,
+    "issue_type": "task",
+    "created_at": "2026-01-24T23:45:00-05:00",
+    "created_by": "Claude",
+    "updated_at": "2026-01-25T00:02:31.891806-05:00",
+    "closed_at": "2026-01-25T00:00:00-05:00"
+  },
+  {
+    "id": "thehousefinch.com-hpv5",
+    "title": "Replace or supplement Ready to Get Started CTA with proper homepage sections",
+    "description": "## Problem\nThe new site has a 'Ready to Get Started?' section at the bottom of the homepage that leads to Contact Us. On the original site, this position contains the Donation Guide signup form. The CTA section may need to be repositioned, replaced, or supplemented.\n\n## Current State\nIn `src/pages/index.astro`:\n```html\n<section class=\"cta section\">\n  <h2>Ready to Get Started?</h2>\n  <p>Contact us for a free consultation...</p>\n  <a href=\"contact\" class=\"btn btn-primary\">Contact Us</a>\n</section>\n```\n\n## Design Decision Needed\nOptions:\n1. Replace CTA with Donation Guide signup (see hpv3)\n2. Keep both - add Donation Guide above CTA\n3. Move CTA to different location\n\n## Acceptance Criteria\n- [ ] Homepage bottom section matches original site structure\n- [ ] Clear path to contact for new visitors preserved\n- [ ] Donation Guide signup prominent on homepage",
+    "status": "open",
+    "priority": 1,
+    "issue_type": "task",
+    "created_at": "2026-01-24T23:45:00-05:00",
+    "created_by": "Claude",
+    "updated_at": "2026-01-24T15:32:39.145494-05:00"
   },
   {
     "id": "thehousefinch.com-hpv6",
@@ -92,54 +149,47 @@
     "close_reason": "Closed"
   },
   {
-    "id": "thehousefinch.com-i0d",
-    "title": "Migrate Process/Services page",
-    "description": "Recreate the process explanation page.\n\n\n## Content Source\n- Page content: `assets/extracted/content/pages.json` → \"/process\" entry\n- Screenshots: `assets/extracted/screenshots/*/process-*.png`\n\n## Extracted Content - 4-Step Process\n1. **Consult**: Initial phone call + complimentary visit to assess space\n2. **Plan**: Detailed proposal with timing, supplies, rates\n3. **Organize**: Core work begins, team handles tasks\n4. **Reflect**: Follow-up check-in ~1 month after completion\n\n## Content\n- How the organizing process works\n- What to expect\n- Service offerings\n\n## Acceptance Criteria\n- [ ] All content migrated\n- [ ] Clear and readable layout\n- [ ] Responsive on all devices",
+    "id": "thehousefinch.com-hpv7",
+    "title": "Add Back to Top link to footer",
+    "description": "## Problem\nThe original site has a 'Back to Top' link that aids navigation on long pages. This is missing from the new site's footer.\n\n## Current State\nThe `src/components/Footer.astro` contains contact info and social links but no 'Back to Top' functionality.\n\n## Expected State\nAdd a 'Back to Top' link (or button) that:\n1. Scrolls smoothly to the top of the page\n2. Matches the styling of the original site\n3. Is positioned appropriately in the footer or as a floating element\n\n## Implementation Options\n- Static link in footer that scrolls to top\n- Floating button that appears after scrolling down\n- Both approaches\n\n## Acceptance Criteria\n- [ ] Back to Top functionality available\n- [ ] Smooth scroll animation\n- [ ] Accessible (keyboard navigable, proper ARIA)\n- [ ] Matches original site placement/styling",
     "status": "closed",
     "priority": 2,
     "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:02:16.675111-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-25T00:29:33.440182-05:00",
-    "closed_at": "2026-01-25T00:29:33.440182-05:00",
-    "close_reason": "Process page (process.astro) created with 4-step process: Consult, Plan, Organize, Reflect. Responsive design implemented.",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-i0d",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent",
-        "created_at": "2026-01-23T22:03:24.817421-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-i0d",
-        "depends_on_id": "thehousefinch.com-out",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:03:42.53658-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
+    "created_at": "2026-01-24T23:45:00-05:00",
+    "created_by": "Claude",
+    "updated_at": "2026-01-25T01:24:37.519328-05:00",
+    "closed_at": "2026-01-25T01:24:37.519328-05:00",
+    "close_reason": "Closed"
   },
   {
-    "id": "thehousefinch.com-p5j",
-    "title": "Extract assets from Squarespace",
-    "description": "Pull all images, content, and assets from the current Squarespace site.\n\n## Assets to Extract\n- All images (staff photos, testimonial images, etc.)\n- Blog post content and images (~24 posts since March 2023)\n- Video embed links (Instagram)\n- Text content from all ~10 pages\n- Current site structure and navigation\n\n## Method\n- Scrape from live site at thehousefinch.com\n- Document all URLs for 301 redirects if needed\n\n## Acceptance Criteria\n- [ ] All images downloaded and organized\n- [ ] Blog posts extracted with metadata (date, title, content)\n- [ ] Page content documented\n- [ ] Asset inventory complete",
-    "status": "closed",
+    "id": "thehousefinch.com-nag",
+    "title": "Set up staging DNS alias thehousefinch.mainstreetlogic.com",
+    "description": "## Summary\nCreate a human-friendly DNS alias for the staging/preview CloudFront distribution.\n\n## Details\n- **Target**: CloudFront distribution d1xo0mwkpss7h6.cloudfront.net\n- **DNS Name**: thehousefinch.mainstreetlogic.com\n- **Domain**: mainstreetlogic.com (owned by Dave)\n\n## Tasks\n- [ ] Add CNAME record in mainstreetlogic.com DNS: thehousefinch → d1xo0mwkpss7h6.cloudfront.net\n- [ ] Add thehousefinch.mainstreetlogic.com as alternate domain name (CNAME) in CloudFront\n- [ ] Request/configure ACM certificate for thehousefinch.mainstreetlogic.com\n- [ ] Update CloudFormation template with alternate domain configuration\n- [ ] Test HTTPS access via new domain\n\n## Notes\n- This is for development/staging convenience, not the final production domain\n- Production will eventually use thehousefinch.com (separate DNS cutover task)\n\n## Acceptance Criteria\n- [ ] Site accessible at https://thehousefinch.mainstreetlogic.com\n- [ ] SSL/TLS working (valid certificate)\n- [ ] CloudFront serves content correctly",
+    "status": "open",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:01:55.934487-05:00",
+    "created_at": "2026-01-25T07:59:45.09958-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T00:56:10.613183-05:00",
-    "closed_at": "2026-01-24T00:56:10.613183-05:00",
-    "close_reason": "Extracted 10 pages, 10 blog posts, and 11 images (3.3MB) from Squarespace",
+    "updated_at": "2026-01-25T07:59:45.09958-05:00"
+  },
+  {
+    "id": "thehousefinch.com-ono",
+    "title": "Upgrade Sanity from v3 to v5",
+    "description": "## Overview\nUpgrade Sanity from 3.99.0 to 5.x and @sanity/image-url from 1.2.0 to 2.x\n\n## Prerequisites\n- Astro 5 upgrade (for React 19 compatibility)\n\n## Breaking Changes to Address\n- Requires React 19.2+ (react and react-dom)\n- TypeGen output casing changes (may need to update type imports)\n- Studio API remains unchanged - schemas/plugins should work as-is\n\n## Steps\n1. Ensure React 19 is installed (comes with Astro 5)\n2. Run `sanity dev` with React 18.3 first to check deprecation warnings\n3. Update packages: `npm install sanity@latest @sanity/image-url@latest`\n4. Regenerate types if using TypeGen\n5. Test Sanity Studio functionality\n6. Redeploy Studio\n\n## Resources\n- https://www.sanity.io/blog/sanity-studio-v5\n- https://www.sanity.io/docs/studio/upgrade",
+    "status": "open",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-25T01:22:51.761399-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-25T01:22:51.761399-05:00",
     "dependencies": [
       {
-        "issue_id": "thehousefinch.com-p5j",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent",
-        "created_at": "2026-01-23T22:03:24.015997-05:00",
+        "issue_id": "thehousefinch.com-ono",
+        "depends_on_id": "thehousefinch.com-ckm",
+        "type": "blocks",
+        "created_at": "2026-01-25T01:22:56.660053-05:00",
         "created_by": "Dave Tashner"
       }
     ]

@@ -1,0 +1,278 @@
+[
+  {
+    "id": "thehousefinch.com-1ob",
+    "title": "ADR-005: CRM & Invoicing Platform",
+    "description": "Decide on CRM and invoicing solution.\n\n## Context\nCurrent state: HoneyBook handles:\n- Lead/contact management\n- Email communication tracking\n- Project status tracking\n- Invoicing (manual + supply add-ons)\n- Automated invoice reminders\n- Appointment confirmations/changes/cancellations\n\nPain points:\n- Scheduling is unreliable (moving to Calendly)\n- Double-booking required with Connectteams\n- 'Too complicated for its own good'\n\n## Requirements\n- Lead capture and tracking\n- Contact management\n- Invoicing with manual line items (supplies)\n- Automated invoice reminders (X days overdue - number TBD)\n- Appointment notification emails\n- Integration potential with Calendly and Connectteams\n\n## Options\n\n### Option A: Keep HoneyBook (for CRM/Invoicing only)\n- **Pros**: Already set up, familiar, no migration needed\n- **Cons**: Monthly cost continues, doesn't solve complexity issues\n- **Cost**: $19-79/month depending on plan\n\n### Option B: Dubsado\n- **Pros**: Similar to HoneyBook, good automation, forms, contracts\n- **Cons**: Learning curve, migration effort\n- **Cost**: $20-40/month\n\n### Option C: 17hats\n- **Pros**: All-in-one for service businesses, simpler than HoneyBook\n- **Cons**: Less modern UI, smaller community\n- **Cost**: $15-45/month\n\n### Option D: HubSpot CRM + Stripe Invoicing\n- **Pros**: HubSpot CRM is free, Stripe handles payments, both have good APIs\n- **Cons**: Two systems to manage, less integrated workflow\n- **Cost**: Free (HubSpot CRM) + Stripe fees\n\n### Option E: Custom Solution (Simple CRM + Invoicing)\n- **Pros**: Exactly what you need, can integrate with Connectteams\n- **Cons**: Development effort, ongoing maintenance\n- **Cost**: AWS hosting only\n\n### Option F: Notion + Stripe\n- **Pros**: Flexible, good for small teams, low cost\n- **Cons**: Not purpose-built for CRM, manual processes\n- **Cost**: $10/month\n\n## Recommendation\nTBD - depends on integration requirements and willingness to migrate.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:01:18.395651-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:24:14.421778-05:00",
+    "closed_at": "2026-01-24T00:24:14.421778-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-1ob",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:32.910395-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-20w",
+    "title": "ADR-007: Analytics Approach",
+    "description": "Decide on website analytics solution.\n\n## Context\nNeed to understand:\n- Traffic patterns\n- Popular pages\n- Conversion tracking (newsletter signups, gift card purchases, booking clicks)\n\n## Options\n\n### Option A: Google Analytics 4 (GA4)\n- **Pros**: Free, powerful, industry standard, integrates with everything\n- **Cons**: Privacy concerns, complex UI, data sampling, cookie consent required\n- **Cost**: Free\n\n### Option B: Plausible\n- **Pros**: Privacy-focused, simple dashboard, no cookies, GDPR compliant by default\n- **Cons**: Less detailed data, monthly cost\n- **Cost**: $9/month (up to 10K pageviews)\n\n### Option C: Fathom\n- **Pros**: Privacy-focused, simple, no cookies, good reputation\n- **Cons**: Monthly cost, less granular data\n- **Cost**: $14/month (up to 100K pageviews)\n\n### Option D: Umami (Self-hosted)\n- **Pros**: Free, privacy-focused, own your data\n- **Cons**: Must host and maintain\n- **Cost**: Free (hosting costs only)\n\n### Option E: CloudFlare Analytics\n- **Pros**: Free with CloudFlare, server-side (no JS needed)\n- **Cons**: Basic metrics only, requires CloudFlare\n- **Cost**: Free\n\n### Option F: No Analytics\n- **Pros**: Simplest, no privacy concerns\n- **Cons**: No insight into site performance\n- **Cost**: Free\n\n## Recommendation\nPlausible or CloudFlare Analytics - simple, privacy-respecting, minimal overhead.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:01:19.420996-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:26:26.093514-05:00",
+    "closed_at": "2026-01-24T00:26:26.093514-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-20w",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:33.791275-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-3x2",
+    "title": "ADR-011: CloudFormation Stack Pattern",
+    "description": "Decide on CloudFormation organizational pattern for the infrastructure.\n\n## Context\nNeed to define how CloudFormation templates are organized. The infrastructure includes:\n- S3 bucket for staging site\n- S3 bucket for production site  \n- CloudFront distribution for production\n- CloudFront distribution for staging (optional)\n- IAM policies for deployment\n- ACM certificate for HTTPS\n\n## Options\n\n### Option A: Single Stack (Selected)\nOne template file defining all resources.\n\n- **Pros**:\n  - Simplest to manage and understand\n  - Single deployment command\n  - Easy to see all resources in one place\n  - Appropriate for small infrastructure footprint\n- **Cons**:\n  - Can become unwieldy for large infrastructures\n  - All-or-nothing updates\n- **Best for**: Small to medium projects (like this one)\n\n### Option B: Nested Stacks\nParent stack references child stacks for logical grouping.\n\n- **Pros**:\n  - Better organization for complex infrastructure\n  - Can reuse child stacks\n  - Easier to manage large templates\n- **Cons**:\n  - More complex deployment process\n  - Child templates must be uploaded to S3 first\n  - Harder to debug failures\n  - Overkill for small projects\n- **Best for**: Large, complex infrastructure with reusable components\n\n### Option C: Stack Sets\nDeploy same stack across multiple accounts/regions.\n\n- **Pros**:\n  - Consistent infrastructure across environments\n  - Centralized management\n- **Cons**:\n  - Requires AWS Organizations setup\n  - More complex permissions\n  - Not needed for single-account deployment\n- **Best for**: Multi-account enterprise deployments\n\n### Option D: Multiple Independent Stacks\nSeparate stacks for different concerns (networking, compute, storage).\n\n- **Pros**:\n  - Independent lifecycle management\n  - Can update one without affecting others\n  - Different teams can own different stacks\n- **Cons**:\n  - Must manage cross-stack references\n  - More deployment coordination required\n  - Export/import complexity\n- **Best for**: Large teams with clear infrastructure ownership boundaries\n\n## Decision\n**Option A: Single Stack**\n\nThe infrastructure footprint is small (2 S3 buckets, 1-2 CloudFront distributions, ACM cert). A single stack is appropriate and keeps deployment simple. If the project grows significantly, we can refactor to nested stacks later.\n\n## Consequences\n- All infrastructure defined in one `infrastructure/cloudformation.yml` file\n- Single `aws cloudformation deploy` command in CI\n- Stack outputs provide all needed resource identifiers\n- Easy to understand and maintain for a small team",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T23:20:42.363141-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T23:20:57.475569-05:00",
+    "closed_at": "2026-01-23T23:20:57.475569-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-3x2",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent-child",
+        "created_at": "2026-01-23T23:20:47.464301-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-7i0",
+    "title": "ADR-001: Hosting Architecture",
+    "description": "Decide on hosting architecture for the website.\n\n## Context\nNeed to host a website with:\n- ~10 static pages + blog\n- Dynamic scheduling integration (Calendly embed)\n- Gift card checkout (Stripe)\n- Newsletter signup\n- Contact forms\n- Future: Member portal with authentication\n\nAWS account will be isolated (new account for this tenant).\n\n## Options\n\n### Option A: Static Site (S3 + CloudFront)\n- **Pros**: Cheapest, most reliable, minimal attack surface, CDN included\n- **Cons**: No server-side logic, all dynamic features via client-side JS or external services\n- **Cost**: ~$1-5/month\n\n### Option B: Serverless (Lambda + API Gateway)\n- **Pros**: Pay-per-use, scales automatically, can handle custom logic\n- **Cons**: More complex, cold starts, more moving parts\n- **Cost**: ~$5-20/month depending on traffic\n\n### Option C: Container (ECS/Fargate or App Runner)\n- **Pros**: Full server capabilities, familiar deployment model\n- **Cons**: Higher baseline cost, more to manage\n- **Cost**: ~$20-50/month minimum\n\n### Option D: Amplify Hosting\n- **Pros**: Managed, includes CI/CD, supports SSR frameworks\n- **Cons**: Less control, potential lock-in\n- **Cost**: ~$5-15/month\n\n## Recommendation\nTBD after evaluating CMS and member portal requirements.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:00:36.210504-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:12:49.881932-05:00",
+    "closed_at": "2026-01-24T00:12:49.881932-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-7i0",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:31.290896-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-8eo",
+    "title": "ADR-002: CMS Selection",
+    "description": "Decide on content management system for website editing.\n\n## Context\nNeed an intuitive CMS for:\n- Editing page content\n- Managing blog posts (~24 existing + monthly updates)\n- Updating organizer profiles (photos, welcome blurbs)\n- Managing testimonials\n\nNon-technical users should be able to make content updates.\n\n## Options\n\n### Option A: Headless CMS (Contentful, Sanity, Strapi)\n- **Pros**: API-first, decoupled, modern editing experience\n- **Cons**: Another service to manage, monthly cost, learning curve\n- **Contentful**: Free tier for small sites, $300+/mo for teams\n- **Sanity**: Generous free tier, pay-as-you-go\n- **Strapi**: Self-hosted (free) or cloud ($99+/mo)\n\n### Option B: Git-based CMS (Netlify CMS, Decap, TinaCMS)\n- **Pros**: Free, content in repo, no external service\n- **Cons**: Requires GitHub account, less intuitive for non-technical users\n- **Cost**: Free\n\n### Option C: WordPress (Headless)\n- **Pros**: Familiar editing experience, huge ecosystem\n- **Cons**: Needs hosting, security concerns, overkill for simple site\n- **Cost**: $5-20/month for hosting\n\n### Option D: Builder.io / Visual Editor\n- **Pros**: Drag-and-drop editing, very intuitive\n- **Cons**: Can create messy code, vendor dependency\n- **Cost**: Free tier available\n\n## Recommendation\nTBD - depends on who will be editing and their technical comfort level.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:00:36.641294-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:16:40.41261-05:00",
+    "closed_at": "2026-01-24T00:16:40.41261-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-8eo",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:31.698217-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-cis",
+    "title": "ADR-010: Infrastructure Deployment Strategy",
+    "description": "Decide how infrastructure changes are deployed relative to application code.\n\n## Context\nWe're using AWS CloudFormation for infrastructure-as-code. Need to decide how infrastructure deployments integrate with the CI/CD pipeline.\n\nThe project is a small business website with:\n- S3 + CloudFront hosting\n- Simple infrastructure footprint\n- Single development team\n- Infrequent infrastructure changes expected\n\n## Options\n\n### Option A: Infrastructure in Same Pipeline (Selected)\nDeploy CloudFormation on every app deploy. Stack outputs feed into deployment steps.\n\n- **Pros**: \n  - Single workflow, simple to understand\n  - Infrastructure always in sync with code\n  - No separate process to manage\n  - CloudFormation is idempotent (no-op if no changes)\n- **Cons**: \n  - Slightly longer deploy times (seconds for no-op)\n  - Infrastructure changes deploy with any code push\n- **Cost**: No additional cost\n\n### Option B: Separate Infrastructure Pipeline\nInfrastructure only deploys when `infra/` files change.\n\n- **Pros**: \n  - Clear separation of concerns\n  - App deploys faster (skip infra step)\n  - Can have different approval gates\n- **Cons**: \n  - Two workflows to maintain\n  - Potential for drift if not careful\n  - More complex for small team\n- **Cost**: No additional cost\n\n### Option C: Manual Infrastructure Deployment\nRun CloudFormation manually to bootstrap, CI only does app deployment.\n\n- **Pros**: \n  - Simplest CI pipeline\n  - Full control over when infra changes\n- **Cons**: \n  - Infrastructure changes require manual intervention\n  - Easy to forget to commit template changes\n  - Drift between code and deployed state\n- **Cost**: No additional cost\n\n## Decision\n**Option A: Infrastructure in Same Pipeline**\n\nFor a project of this size with a single team, the simplicity of a unified pipeline outweighs the minor overhead of running CloudFormation on each deploy. The idempotent nature of CloudFormation means no-change deploys complete in seconds.\n\n## Consequences\n- CI workflow will include a CloudFormation deploy step before app deployment\n- Stack outputs (bucket names, CloudFront ID) will be retrieved dynamically\n- No need to store infrastructure identifiers as GitHub variables\n- Infrastructure and application code stay in sync automatically",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T23:20:27.918375-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-23T23:20:57.431638-05:00",
+    "closed_at": "2026-01-23T23:20:57.431638-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-cis",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent-child",
+        "created_at": "2026-01-23T23:20:47.246551-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-glo",
+    "title": "ADR-009: Testing Strategy",
+    "description": "Decide on testing approach for the project.\n\n## Context\nNeed a testing strategy that covers:\n- Component/unit testing\n- Integration testing (Stripe, Calendly, CMS)\n- End-to-end testing (user flows)\n- Visual regression testing (optional)\n- Accessibility testing\n\n## Requirements\n- Tests run in CI before deploy\n- Coverage thresholds enforced\n- Easy to write and maintain\n- Fast feedback loop\n\n## Options\n\n### Unit/Component Testing\n\n#### Option A: Jest\n- **Pros**: Industry standard, huge ecosystem, good React support\n- **Cons**: Slower than alternatives, complex config\n\n#### Option B: Vitest\n- **Pros**: Fast (Vite-native), Jest-compatible API, modern\n- **Cons**: Newer, smaller ecosystem\n- **Recommendation**: Vitest for speed\n\n### E2E Testing\n\n#### Option A: Playwright\n- **Pros**: Multi-browser, fast, good DX, built-in assertions\n- **Cons**: Newer than Cypress\n\n#### Option B: Cypress\n- **Pros**: Great DX, time-travel debugging, large community\n- **Cons**: Slower, paid for some features\n\n#### Option C: Playwright + Axe\n- **Pros**: E2E + accessibility in one\n- **Recommendation**: Playwright (fast, reliable)\n\n### Integration Testing\n- Mock external services (Stripe, Calendly) in unit tests\n- Use test/sandbox accounts for E2E tests\n- Stripe has test mode, Calendly has sandbox\n\n### Visual Regression\n\n#### Option A: Playwright screenshots\n- **Pros**: Built-in, no extra service\n- **Cons**: Basic comparison\n\n#### Option B: Percy/Chromatic\n- **Pros**: Smart diffing, review UI\n- **Cons**: Monthly cost\n\n## Recommended Stack\n- **Unit/Component**: Vitest + React Testing Library\n- **E2E**: Playwright\n- **Accessibility**: axe-core (via Playwright)\n- **Visual**: Playwright screenshots (upgrade to Percy if needed)\n\n## Test Structure\n```\ntests/\n  unit/           # Vitest unit tests\n  integration/    # API integration tests\n  e2e/            # Playwright E2E tests\n  fixtures/       # Shared test data\n```\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:18:25.92421-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:29:03.650608-05:00",
+    "closed_at": "2026-01-24T00:29:03.650608-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-glo",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:18:31.289315-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-iol",
+    "title": "ADR-006: Newsletter Provider",
+    "description": "Decide on email newsletter service.\n\n## Context\n- Currently using Squarespace for newsletter\n- Existing subscribers need to be migrated\n- Monthly newsletter, manually pushed\n- Need signup form on website\n\n## Requirements\n- Import existing subscriber list\n- Embeddable signup form\n- Easy newsletter creation and sending\n- Basic analytics (opens, clicks)\n- GDPR/CAN-SPAM compliance\n\n## Options\n\n### Option A: Mailchimp\n- **Pros**: Industry standard, generous free tier (500 contacts), good templates\n- **Cons**: Gets expensive at scale, complex UI for simple needs\n- **Cost**: Free up to 500 contacts, then $13+/month\n\n### Option B: ConvertKit\n- **Pros**: Creator-focused, good automation, clean UI\n- **Cons**: No free tier for sending, less template variety\n- **Cost**: Free up to 10K subscribers (limited), $15+/month for full features\n\n### Option C: Buttondown\n- **Pros**: Simple, developer-friendly, affordable, indie\n- **Cons**: Less polished editor, smaller feature set\n- **Cost**: Free up to 100 subscribers, $9/month after\n\n### Option D: Substack\n- **Pros**: Free, built-in audience discovery, simple\n- **Cons**: Takes cut of paid subscriptions, limited customization, separate site\n- **Cost**: Free (10% of paid subscriptions if any)\n\n### Option E: Amazon SES + Custom\n- **Pros**: Cheapest at scale, full control\n- **Cons**: Must build sending infrastructure, compliance handling\n- **Cost**: $0.10 per 1,000 emails\n\n### Option F: SendGrid / Mailjet\n- **Pros**: Transactional + marketing in one, good APIs\n- **Cons**: More technical, less template-focused\n- **Cost**: Free tier available, then usage-based\n\n## Recommendation\nMailchimp or ConvertKit - both proven, easy to use, free tiers for starting.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:01:18.936582-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:25:00.449234-05:00",
+    "closed_at": "2026-01-24T00:25:00.449234-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-iol",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:33.301851-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-jvy",
+    "title": "ADR-003: Payment/Checkout Approach",
+    "description": "Decide on payment processing for gift cards and packages.\n\n## Context\nNeed to sell:\n- 3-month membership ($1,080)\n- Gift cards: $500, $1,000\n- Organizing packages: $200, $300, $400, $600\n- Each $100 = 1 hour, 4-hour minimum\n\nCurrently using Stripe through Squarespace.\n\n## Options\n\n### Option A: Stripe Checkout (Hosted)\n- **Pros**: PCI compliant, minimal code, trusted UI, handles taxes\n- **Cons**: Redirects to Stripe-hosted page\n- **Cost**: 2.9% + $0.30 per transaction\n- **Implementation**: Simple - just create payment links or checkout sessions\n\n### Option B: Stripe Elements (Embedded)\n- **Pros**: Custom UI, stays on site, full control\n- **Cons**: More code, must handle PCI compliance considerations\n- **Cost**: Same as above\n- **Implementation**: Medium complexity\n\n### Option C: Square Online Checkout\n- **Pros**: If already using Square for in-person payments\n- **Cons**: Less developer-friendly than Stripe\n- **Cost**: 2.9% + $0.30 per transaction\n\n### Option D: Shopify Buy Button\n- **Pros**: Full cart experience, inventory management\n- **Cons**: Monthly fee ($5-39/mo), overkill for simple products\n- **Cost**: $5-39/mo + 2.9% + $0.30\n\n## Recommendation\nStripe Checkout (hosted) - simplest, most secure, minimal code, trusted by customers.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:00:37.05625-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:17:36.1423-05:00",
+    "closed_at": "2026-01-24T00:17:36.1423-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-jvy",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:32.13094-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-jz3",
+    "title": "ADR-008: Member Authentication",
+    "description": "Decide on authentication approach for member portal.\n\n## Context\nMembers need to:\n- Log in to view their hour balance\n- View upcoming appointments\n- Self-book sessions\n- Track prepaid/used/remaining hours\n\n## Requirements\n- Secure authentication\n- Password reset flow\n- Remember me / session persistence\n- Integration with member data (hours, bookings)\n\n## Options\n\n### Option A: Auth0\n- **Pros**: Full-featured, secure, social login support, good free tier\n- **Cons**: External dependency, can get expensive\n- **Cost**: Free up to 7,500 active users/month\n\n### Option B: AWS Cognito\n- **Pros**: Native AWS integration, pay-per-use, handles user management\n- **Cons**: Complex setup, AWS-specific\n- **Cost**: Free up to 50,000 MAUs\n\n### Option C: Clerk\n- **Pros**: Modern DX, beautiful pre-built components, React-focused\n- **Cons**: Newer service, cost at scale\n- **Cost**: Free up to 10,000 MAUs\n\n### Option D: Supabase Auth\n- **Pros**: Open source, includes database, generous free tier\n- **Cons**: Another service to manage\n- **Cost**: Free up to 50,000 MAUs\n\n### Option E: Custom (JWT + Database)\n- **Pros**: Full control, no external dependencies\n- **Cons**: Must implement security correctly, more code\n- **Cost**: Just hosting\n\n### Option F: Magic Links (Passwordless)\n- **Pros**: Simple UX, no passwords to manage, secure\n- **Cons**: Requires email access each login, slight friction\n- **Cost**: Depends on implementation\n\n## Recommendation\nTBD - depends on hosting architecture and member count expectations.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:01:19.892425-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:28:09.106678-05:00",
+    "closed_at": "2026-01-24T00:28:09.106678-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-jz3",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:34.365091-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-ndp",
+    "title": "Phase 0: Architecture Decision Records",
+    "description": "Technical decisions with tradeoffs that need to be documented before implementation begins.\n\nAll ADRs should follow the format:\n- Context: Why this decision is needed\n- Options: What alternatives were considered\n- Decision: What was chosen and why\n- Consequences: Tradeoffs and implications",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "epic",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T21:59:25.999397-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:29:15.576344-05:00",
+    "closed_at": "2026-01-24T00:29:15.576344-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-ndp",
+        "depends_on_id": "thehousefinch.com-0wk",
+        "type": "parent",
+        "created_at": "2026-01-23T21:59:43.6993-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  },
+  {
+    "id": "thehousefinch.com-pap",
+    "title": "ADR-004: Scheduling Platform",
+    "description": "Decide on scheduling platform for booking appointments.\n\n## Context\nRequirements:\n- 7 organizers need to be bookable\n- Two viewing modes: specific organizer OR all organizers (next available)\n- Cannot book multiple organizers in one session\n- Standard session: 9am-1pm (4 hours)\n- Required fields: address, phone, job description\n- Optional: request time deviations\n- Appointment reminders: 1 week out, 1 day before\n- Day-before email includes organizer photo and welcome blurb\n- SMS opt-in for reminders\n- Members/returning clients only for self-booking\n\nCurrent state: HoneyBook scheduling is unreliable (shows wrong availability).\n\n## Options\n\n### Option A: Calendly Teams\n- **Pros**: Reliable, well-known, Round Robin for 'any available' booking, custom questions, SMS reminders (add-on)\n- **Cons**: $16/user/month × 7 = $112/month, limited email customization\n- **Round Robin**: Shows collective availability, assigns to one organizer\n- **Custom Questions**: Can require address, phone, job description\n- **Personalized emails**: May need webhook + external email service for organizer photo/blurb\n\n### Option B: Calendly Standard\n- **Pros**: Cheaper ($12/user/month), covers basics\n- **Cons**: No Round Robin, would need workaround for 'all organizers' view\n- **Cost**: $12 × 7 = $84/month\n\n### Option C: Acuity Scheduling\n- **Pros**: Owned by Squarespace, good customization, supports multiple staff\n- **Cons**: $50/month (Growing plan) for multiple calendars\n- **Features**: Custom intake forms, SMS, good Stripe integration\n\n### Option D: Cal.com (Open Source)\n- **Pros**: Self-hosted = free, highly customizable, API-first\n- **Cons**: Must host and maintain, less polished UI\n- **Cost**: Free (self-hosted) or $15-30/user/month (cloud)\n\n### Option E: Custom Solution\n- **Pros**: Full control, exactly what you need\n- **Cons**: Significant development effort, ongoing maintenance\n\n## Key Consideration\nThe 'organizer photo + welcome blurb' in day-before emails likely requires:\n- Webhook when appointment is booked/reminded\n- Custom email service (SendGrid, SES) to send personalized emails\n- Or: Calendly's email templates with limited customization\n\n## Recommendation\nTBD - need to verify Calendly Teams meets the 'book specific OR any available' requirement with custom landing page.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "status": "closed",
+    "priority": 2,
+    "issue_type": "task",
+    "owner": "dave@mainstreetlogic.com",
+    "created_at": "2026-01-23T22:00:37.510681-05:00",
+    "created_by": "Dave Tashner",
+    "updated_at": "2026-01-24T00:21:17.650559-05:00",
+    "closed_at": "2026-01-24T00:21:17.650559-05:00",
+    "close_reason": "Closed",
+    "dependencies": [
+      {
+        "issue_id": "thehousefinch.com-pap",
+        "depends_on_id": "thehousefinch.com-ndp",
+        "type": "parent",
+        "created_at": "2026-01-23T22:01:32.527034-05:00",
+        "created_by": "Dave Tashner"
+      }
+    ]
+  }
+]
