@@ -1,52 +1,17 @@
 [
   {
-    "id": "thehousefinch.com-04y",
-    "title": "Add CI checks for deprecated packages and dependency health",
-    "description": "## Summary\nAdded automated checks to prevent deprecated packages from accumulating in the codebase.\n\n## Implementation\n1. **Deprecation check on every PR/push** - Fails CI if `npm ci` outputs deprecation warnings\n2. **Security audit on every PR/push** - Reports vulnerabilities, fails on critical\n3. **Weekly dependency health check** - Scheduled job (Mondays 9am UTC) that:\n   - Lists all outdated packages with current/wanted/latest versions\n   - Summarizes security vulnerabilities by severity\n   - Can be triggered manually via workflow_dispatch\n\n## Files Changed\n- `.github/workflows/ci.yml` - Added deprecation check, security audit, and dependency-health job\n\n## Why\nDeprecated packages are a security risk. This ensures:\n- Immediate feedback when deprecated packages slip in\n- Proactive alerts before dependencies become deprecated\n- Visibility into overall security posture\n\n## Status\nImplemented in PR #14",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-24T01:21:01.102184-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T01:21:07.153438-05:00",
-    "closed_at": "2026-01-24T01:21:07.153438-05:00",
-    "close_reason": "Implemented in PR #14 - commit 23cb7c6"
-  },
-  {
-    "id": "thehousefinch.com-0jo",
-    "title": "Configure CI/CD pipeline with infrastructure deployment",
-    "description": "Set up GitHub Actions CI/CD pipeline that deploys infrastructure and application.\n\n## Completed\n- [x] CI workflow runs on PRs and main branch\n- [x] Build & test job with early-phase handling (no package.json yet)\n- [x] Infrastructure deployment via CloudFormation (idempotent)\n- [x] Production deployment on merge to main\n- [x] Staging deployment for PRs with unique URLs\n- [x] PR comments with staging preview links\n- [x] Security scans (gitleaks, dependency vulnerabilities)\n- [x] Cleanup workflows for old staging previews\n\n## Pipeline Flow\n```\nPR Created → Build/Test → Deploy to Staging → Comment with URL\nPR Merged → Build/Test → Deploy Infrastructure → Deploy to Production → Invalidate Cache\n```\n\n## Files\n- .github/workflows/ci.yml - Main CI/CD workflow\n- .github/workflows/security.yml - Security scanning\n- .github/workflows/cleanup.yml - Staging cleanup\n\n## Configuration\n- AWS credentials stored as GitHub secrets\n- Stack outputs provide bucket names and CloudFront IDs dynamically\n- No hardcoded infrastructure identifiers",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T23:39:53.530836-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T23:39:58.486729-05:00",
-    "closed_at": "2026-01-23T23:39:58.486729-05:00",
-    "close_reason": "Closed",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-0jo",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent-child",
-        "created_at": "2026-01-23T23:39:58.291464-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
     "id": "thehousefinch.com-11k",
     "title": "Build GitHub Pages backlog visualization",
     "description": "Create a pretty, interactive visualization of the project backlog on GitHub Pages.\n\n## Requirements\n- Generate static HTML page from beads database\n- Display all epics with collapsible dropdowns\n- Show issue status (open, in_progress, closed)\n- Show dependencies between issues\n- Mobile-friendly design\n- Auto-update via GitHub Actions\n\n## Features\n- Epic cards with progress indicators\n- Expand/collapse to see issues within each epic\n- Issue cards showing title, status, blocked-by\n- Visual dependency graph (optional)\n- Filter by status\n- Search\n\n## Technical Approach\n- GitHub Action to export beads to JSON\n- Static site generator or vanilla HTML/JS\n- Deploy to GitHub Pages on push to main\n\n## Acceptance Criteria\n- [ ] Page accessible at GitHub Pages URL\n- [ ] All epics visible\n- [ ] Issues expandable within epics\n- [ ] Status clearly indicated\n- [ ] Updates automatically on push",
-    "status": "open",
+    "status": "closed",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
     "created_at": "2026-01-23T22:06:07.728371-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T22:06:07.728371-05:00",
+    "updated_at": "2026-01-25T01:24:37.44129-05:00",
+    "closed_at": "2026-01-25T01:24:37.44129-05:00",
+    "close_reason": "Closed",
     "dependencies": [
       {
         "issue_id": "thehousefinch.com-11k",
@@ -65,47 +30,54 @@
     ]
   },
   {
-    "id": "thehousefinch.com-3x2",
-    "title": "ADR-011: CloudFormation Stack Pattern",
-    "description": "Decide on CloudFormation organizational pattern for the infrastructure.\n\n## Context\nNeed to define how CloudFormation templates are organized. The infrastructure includes:\n- S3 bucket for staging site\n- S3 bucket for production site  \n- CloudFront distribution for production\n- CloudFront distribution for staging (optional)\n- IAM policies for deployment\n- ACM certificate for HTTPS\n\n## Options\n\n### Option A: Single Stack (Selected)\nOne template file defining all resources.\n\n- **Pros**:\n  - Simplest to manage and understand\n  - Single deployment command\n  - Easy to see all resources in one place\n  - Appropriate for small infrastructure footprint\n- **Cons**:\n  - Can become unwieldy for large infrastructures\n  - All-or-nothing updates\n- **Best for**: Small to medium projects (like this one)\n\n### Option B: Nested Stacks\nParent stack references child stacks for logical grouping.\n\n- **Pros**:\n  - Better organization for complex infrastructure\n  - Can reuse child stacks\n  - Easier to manage large templates\n- **Cons**:\n  - More complex deployment process\n  - Child templates must be uploaded to S3 first\n  - Harder to debug failures\n  - Overkill for small projects\n- **Best for**: Large, complex infrastructure with reusable components\n\n### Option C: Stack Sets\nDeploy same stack across multiple accounts/regions.\n\n- **Pros**:\n  - Consistent infrastructure across environments\n  - Centralized management\n- **Cons**:\n  - Requires AWS Organizations setup\n  - More complex permissions\n  - Not needed for single-account deployment\n- **Best for**: Multi-account enterprise deployments\n\n### Option D: Multiple Independent Stacks\nSeparate stacks for different concerns (networking, compute, storage).\n\n- **Pros**:\n  - Independent lifecycle management\n  - Can update one without affecting others\n  - Different teams can own different stacks\n- **Cons**:\n  - Must manage cross-stack references\n  - More deployment coordination required\n  - Export/import complexity\n- **Best for**: Large teams with clear infrastructure ownership boundaries\n\n## Decision\n**Option A: Single Stack**\n\nThe infrastructure footprint is small (2 S3 buckets, 1-2 CloudFront distributions, ACM cert). A single stack is appropriate and keeps deployment simple. If the project grows significantly, we can refactor to nested stacks later.\n\n## Consequences\n- All infrastructure defined in one `infrastructure/cloudformation.yml` file\n- Single `aws cloudformation deploy` command in CI\n- Stack outputs provide all needed resource identifiers\n- Easy to understand and maintain for a small team",
+    "id": "thehousefinch.com-6sj",
+    "title": "Set up GitHub repository",
+    "description": "Initialize Git repository and push to GitHub.\n\n## Tasks\n- Initialize git repository\n- Create .gitignore\n- Set up branch protection rules\n- Configure repository settings\n\n## Acceptance Criteria\n- [ ] Git repo initialized\n- [ ] Pushed to GitHub\n- [ ] Branch protection on main\n- [ ] README with project overview",
     "status": "closed",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T23:20:42.363141-05:00",
+    "created_at": "2026-01-23T22:06:04.892734-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T23:20:57.475569-05:00",
-    "closed_at": "2026-01-23T23:20:57.475569-05:00",
-    "close_reason": "Closed",
+    "updated_at": "2026-01-24T00:08:41.338789-05:00",
+    "closed_at": "2026-01-24T00:08:41.338789-05:00",
+    "close_reason": "Implemented: Repo on GitHub, .gitignore configured, branch protection enabled, squash-only merges. README tracked separately.",
     "dependencies": [
       {
-        "issue_id": "thehousefinch.com-3x2",
-        "depends_on_id": "thehousefinch.com-ndp",
-        "type": "parent-child",
-        "created_at": "2026-01-23T23:20:47.464301-05:00",
+        "issue_id": "thehousefinch.com-6sj",
+        "depends_on_id": "thehousefinch.com-v7y",
+        "type": "parent",
+        "created_at": "2026-01-23T22:06:36.959572-05:00",
         "created_by": "Dave Tashner"
       }
     ]
   },
   {
-    "id": "thehousefinch.com-8eo",
-    "title": "ADR-002: CMS Selection",
-    "description": "Decide on content management system for website editing.\n\n## Context\nNeed an intuitive CMS for:\n- Editing page content\n- Managing blog posts (~24 existing + monthly updates)\n- Updating organizer profiles (photos, welcome blurbs)\n- Managing testimonials\n\nNon-technical users should be able to make content updates.\n\n## Options\n\n### Option A: Headless CMS (Contentful, Sanity, Strapi)\n- **Pros**: API-first, decoupled, modern editing experience\n- **Cons**: Another service to manage, monthly cost, learning curve\n- **Contentful**: Free tier for small sites, $300+/mo for teams\n- **Sanity**: Generous free tier, pay-as-you-go\n- **Strapi**: Self-hosted (free) or cloud ($99+/mo)\n\n### Option B: Git-based CMS (Netlify CMS, Decap, TinaCMS)\n- **Pros**: Free, content in repo, no external service\n- **Cons**: Requires GitHub account, less intuitive for non-technical users\n- **Cost**: Free\n\n### Option C: WordPress (Headless)\n- **Pros**: Familiar editing experience, huge ecosystem\n- **Cons**: Needs hosting, security concerns, overkill for simple site\n- **Cost**: $5-20/month for hosting\n\n### Option D: Builder.io / Visual Editor\n- **Pros**: Drag-and-drop editing, very intuitive\n- **Cons**: Can create messy code, vendor dependency\n- **Cost**: Free tier available\n\n## Recommendation\nTBD - depends on who will be editing and their technical comfort level.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
+    "id": "thehousefinch.com-8h0",
+    "title": "Set up GitHub Actions CI pipeline",
+    "description": "Configure continuous integration with GitHub Actions.\n\n## Workflows\n- Build and test on every PR\n- Lint and format check\n- Type checking (if using TypeScript)\n- Deploy preview for PRs (optional)\n\n## Acceptance Criteria\n- [ ] CI runs on every PR\n- [ ] Build must pass to merge\n- [ ] Clear feedback on failures",
     "status": "closed",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:00:36.641294-05:00",
+    "created_at": "2026-01-23T22:06:05.490113-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T00:16:40.41261-05:00",
-    "closed_at": "2026-01-24T00:16:40.41261-05:00",
-    "close_reason": "Closed",
+    "updated_at": "2026-01-24T00:08:46.765065-05:00",
+    "closed_at": "2026-01-24T00:08:46.765065-05:00",
+    "close_reason": "Implemented: CI runs on every PR and push to main via .github/workflows/ci.yml. Build, lint, typecheck, test jobs configured. Clear feedback via GitHub Actions.",
     "dependencies": [
       {
-        "issue_id": "thehousefinch.com-8eo",
-        "depends_on_id": "thehousefinch.com-ndp",
+        "issue_id": "thehousefinch.com-8h0",
+        "depends_on_id": "thehousefinch.com-v7y",
         "type": "parent",
-        "created_at": "2026-01-23T22:01:31.698217-05:00",
+        "created_at": "2026-01-23T22:06:42.26339-05:00",
+        "created_by": "Dave Tashner"
+      },
+      {
+        "issue_id": "thehousefinch.com-8h0",
+        "depends_on_id": "thehousefinch.com-6sj",
+        "type": "blocks",
+        "created_at": "2026-01-23T22:07:13.933493-05:00",
         "created_by": "Dave Tashner"
       }
     ]
@@ -136,59 +108,6 @@
         "depends_on_id": "thehousefinch.com-8h0",
         "type": "blocks",
         "created_at": "2026-01-23T22:07:30.006013-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-c8u",
-    "title": "Migrate Testimonials page",
-    "description": "Recreate the testimonials page with quotes and videos.\n\n\n## Content Source\n- No extracted content yet - need to scrape testimonials from live site\n- Screenshots: `assets/extracted/screenshots/*/social-*.png` (if testimonials are on social page)\n\n## TODO\n- [ ] Extract testimonial quotes from Squarespace\n- [ ] Identify Instagram video embed URLs\n\n## Content\n- Client testimonials/quotes\n- Short videos (Instagram embeds)\n\n## Acceptance Criteria\n- [ ] All testimonials migrated\n- [ ] Instagram video embeds working\n- [ ] Responsive on all devices",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:02:17.149112-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-25T00:29:57.507297-05:00",
-    "closed_at": "2026-01-25T00:29:57.507297-05:00",
-    "close_reason": "Testimonials integrated into social.astro page with client quotes displayed in responsive grid. Instagram embeds structure ready for content.",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-c8u",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent",
-        "created_at": "2026-01-23T22:03:24.97054-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-c8u",
-        "depends_on_id": "thehousefinch.com-out",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:03:42.686889-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-cis",
-    "title": "ADR-010: Infrastructure Deployment Strategy",
-    "description": "Decide how infrastructure changes are deployed relative to application code.\n\n## Context\nWe're using AWS CloudFormation for infrastructure-as-code. Need to decide how infrastructure deployments integrate with the CI/CD pipeline.\n\nThe project is a small business website with:\n- S3 + CloudFront hosting\n- Simple infrastructure footprint\n- Single development team\n- Infrequent infrastructure changes expected\n\n## Options\n\n### Option A: Infrastructure in Same Pipeline (Selected)\nDeploy CloudFormation on every app deploy. Stack outputs feed into deployment steps.\n\n- **Pros**: \n  - Single workflow, simple to understand\n  - Infrastructure always in sync with code\n  - No separate process to manage\n  - CloudFormation is idempotent (no-op if no changes)\n- **Cons**: \n  - Slightly longer deploy times (seconds for no-op)\n  - Infrastructure changes deploy with any code push\n- **Cost**: No additional cost\n\n### Option B: Separate Infrastructure Pipeline\nInfrastructure only deploys when `infra/` files change.\n\n- **Pros**: \n  - Clear separation of concerns\n  - App deploys faster (skip infra step)\n  - Can have different approval gates\n- **Cons**: \n  - Two workflows to maintain\n  - Potential for drift if not careful\n  - More complex for small team\n- **Cost**: No additional cost\n\n### Option C: Manual Infrastructure Deployment\nRun CloudFormation manually to bootstrap, CI only does app deployment.\n\n- **Pros**: \n  - Simplest CI pipeline\n  - Full control over when infra changes\n- **Cons**: \n  - Infrastructure changes require manual intervention\n  - Easy to forget to commit template changes\n  - Drift between code and deployed state\n- **Cost**: No additional cost\n\n## Decision\n**Option A: Infrastructure in Same Pipeline**\n\nFor a project of this size with a single team, the simplicity of a unified pipeline outweighs the minor overhead of running CloudFormation on each deploy. The idempotent nature of CloudFormation means no-change deploys complete in seconds.\n\n## Consequences\n- CI workflow will include a CloudFormation deploy step before app deployment\n- Stack outputs (bucket names, CloudFront ID) will be retrieved dynamically\n- No need to store infrastructure identifiers as GitHub variables\n- Infrastructure and application code stay in sync automatically",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T23:20:27.918375-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T23:20:57.431638-05:00",
-    "closed_at": "2026-01-23T23:20:57.431638-05:00",
-    "close_reason": "Closed",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-cis",
-        "depends_on_id": "thehousefinch.com-ndp",
-        "type": "parent-child",
-        "created_at": "2026-01-23T23:20:47.246551-05:00",
         "created_by": "Dave Tashner"
       }
     ]
@@ -254,43 +173,6 @@
     ]
   },
   {
-    "id": "thehousefinch.com-e9l",
-    "title": "Scaffold project and set up development environment",
-    "description": "Initialize the project based on ADR decisions.\n\n## Tasks\n- Initialize project with chosen framework\n- Set up local development environment\n- Configure linting, formatting, testing\n- Set up CI/CD pipeline basics\n- Create deployment scripts for AWS\n\n## Dependencies\n- Blocked by ADR-001 (Hosting Architecture)\n- Blocked by ADR-002 (CMS Selection)\n\n## Acceptance Criteria\n- [ ] Project builds and runs locally\n- [ ] Development workflow documented\n- [ ] Basic CI/CD in place",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:01:56.39364-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T00:56:10.426791-05:00",
-    "closed_at": "2026-01-24T00:56:10.426791-05:00",
-    "close_reason": "Scaffolded Astro + Sanity project with TypeScript, ESLint, Prettier, Vitest, and Playwright",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-e9l",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent",
-        "created_at": "2026-01-23T22:03:24.193094-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-e9l",
-        "depends_on_id": "thehousefinch.com-7i0",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:03:41.642274-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-e9l",
-        "depends_on_id": "thehousefinch.com-8eo",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:03:41.792157-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
     "id": "thehousefinch.com-g1s",
     "title": "Create README for repository",
     "description": "Create a comprehensive README.md for the repository.\n\n## Content to Include\n- Project overview (The House Finch website migration)\n- Tech stack summary\n- Deployment URLs (production and staging)\n- Local development setup instructions\n- Environment variables / secrets needed\n- Architecture overview (CloudFormation, S3, CloudFront)\n- Links to relevant documentation (CONTRIBUTING.md, ADRs)\n\n## Acceptance Criteria\n- [ ] README.md exists at repository root\n- [ ] Project purpose is clear\n- [ ] Deployment URLs documented\n- [ ] Local dev setup instructions work\n- [ ] Links to other docs included",
@@ -351,86 +233,45 @@
     ]
   },
   {
-    "id": "thehousefinch.com-hpv2",
-    "title": "Match hero section translucent overlay styling to original site",
-    "description": "## Problem\nThe hero section on the homepage has a white translucent overlay bar, but the styling may differ from the original Squarespace site in terms of:\n- Opacity level (currently 85%)\n- Position/alignment over the nest image\n- Padding and text positioning\n\n## Current State\nIn `src/pages/index.astro`:\n```css\n.hero-overlay {\n  width: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  padding: var(--spacing-lg) 0;\n}\n```\n\n## Expected State\nAdjust the overlay styling to match the original site exactly:\n- Verify correct opacity/translucency\n- Match positioning over the nest/hero image\n- Ensure tagline text styling matches\n\n## Acceptance Criteria\n- [ ] Overlay opacity matches original site\n- [ ] Overlay positioning matches original site\n- [ ] Visual comparison shows matching appearance\n- [ ] Responsive behavior preserved",
+    "id": "thehousefinch.com-v7y",
+    "title": "Phase 5: CI/CD & Infrastructure",
+    "description": "Set up continuous integration, testing, security, and project visibility.\n\n## Scope\n- GitHub Actions for CI/CD\n- Security scanning\n- Test coverage enforcement\n- Performance testing\n- GitHub Pages backlog visualization\n\n## Definition of Done\n- All CI checks passing\n- Security scans automated\n- Test coverage tracked\n- Backlog visible on GitHub Pages",
     "status": "open",
-    "priority": 1,
-    "issue_type": "task",
-    "created_at": "2026-01-24T23:45:00-05:00",
-    "created_by": "Claude",
-    "updated_at": "2026-01-24T15:32:39.142732-05:00"
-  },
-  {
-    "id": "thehousefinch.com-hpv5",
-    "title": "Replace or supplement Ready to Get Started CTA with proper homepage sections",
-    "description": "## Problem\nThe new site has a 'Ready to Get Started?' section at the bottom of the homepage that leads to Contact Us. On the original site, this position contains the Donation Guide signup form. The CTA section may need to be repositioned, replaced, or supplemented.\n\n## Current State\nIn `src/pages/index.astro`:\n```html\n<section class=\"cta section\">\n  <h2>Ready to Get Started?</h2>\n  <p>Contact us for a free consultation...</p>\n  <a href=\"contact\" class=\"btn btn-primary\">Contact Us</a>\n</section>\n```\n\n## Design Decision Needed\nOptions:\n1. Replace CTA with Donation Guide signup (see hpv3)\n2. Keep both - add Donation Guide above CTA\n3. Move CTA to different location\n\n## Acceptance Criteria\n- [ ] Homepage bottom section matches original site structure\n- [ ] Clear path to contact for new visitors preserved\n- [ ] Donation Guide signup prominent on homepage",
-    "status": "open",
-    "priority": 1,
-    "issue_type": "task",
-    "created_at": "2026-01-24T23:45:00-05:00",
-    "created_by": "Claude",
-    "updated_at": "2026-01-24T15:32:39.145494-05:00"
-  },
-  {
-    "id": "thehousefinch.com-hpv7",
-    "title": "Add Back to Top link to footer",
-    "description": "## Problem\nThe original site has a 'Back to Top' link that aids navigation on long pages. This is missing from the new site's footer.\n\n## Current State\nThe `src/components/Footer.astro` contains contact info and social links but no 'Back to Top' functionality.\n\n## Expected State\nAdd a 'Back to Top' link (or button) that:\n1. Scrolls smoothly to the top of the page\n2. Matches the styling of the original site\n3. Is positioned appropriately in the footer or as a floating element\n\n## Implementation Options\n- Static link in footer that scrolls to top\n- Floating button that appears after scrolling down\n- Both approaches\n\n## Acceptance Criteria\n- [ ] Back to Top functionality available\n- [ ] Smooth scroll animation\n- [ ] Accessible (keyboard navigable, proper ARIA)\n- [ ] Matches original site placement/styling",
-    "status": "open",
-    "priority": 2,
-    "issue_type": "task",
-    "created_at": "2026-01-24T23:45:00-05:00",
-    "created_by": "Claude",
-    "updated_at": "2026-01-24T23:45:00-05:00"
-  },
-  {
-    "id": "thehousefinch.com-ndp",
-    "title": "Phase 0: Architecture Decision Records",
-    "description": "Technical decisions with tradeoffs that need to be documented before implementation begins.\n\nAll ADRs should follow the format:\n- Context: Why this decision is needed\n- Options: What alternatives were considered\n- Decision: What was chosen and why\n- Consequences: Tradeoffs and implications",
-    "status": "closed",
     "priority": 2,
     "issue_type": "epic",
     "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T21:59:25.999397-05:00",
+    "created_at": "2026-01-23T22:05:35.308672-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T00:29:15.576344-05:00",
-    "closed_at": "2026-01-24T00:29:15.576344-05:00",
-    "close_reason": "Closed",
+    "updated_at": "2026-01-23T22:05:35.308672-05:00",
     "dependencies": [
       {
-        "issue_id": "thehousefinch.com-ndp",
+        "issue_id": "thehousefinch.com-v7y",
         "depends_on_id": "thehousefinch.com-0wk",
         "type": "parent",
-        "created_at": "2026-01-23T21:59:43.6993-05:00",
+        "created_at": "2026-01-23T22:05:41.697976-05:00",
         "created_by": "Dave Tashner"
       }
     ]
   },
   {
-    "id": "thehousefinch.com-q0s",
-    "title": "Migrate Home page",
-    "description": "Recreate the Home page with current content.\n\n\n## Content Source\n- Page content: `assets/extracted/content/pages.json` → \"/\" entry\n- Screenshots: `assets/extracted/screenshots/desktop/home-desktop.png`\n- Screenshots: `assets/extracted/screenshots/mobile/home-mobile.png`\n\n## Extracted Content\n- Tagline: \"everyone deserves a tidy nest.\"\n- Location: Richmond, VA\n- Phone: 804-382-7953\n- Email: info@thehousefinch.com\n\n## Content\n- Hero section with tagline\n- 'Stages of life' specialization areas\n- Call-to-action buttons\n- Introduction to The House Finch\n\n## Acceptance Criteria\n- [ ] All home page content migrated\n- [ ] Images display correctly\n- [ ] CTAs link to appropriate pages\n- [ ] Responsive on all devices",
+    "id": "thehousefinch.com-v7y.1",
+    "title": "Add CloudFront security headers via Response Headers Policy",
+    "description": "Add a CloudFront Response Headers Policy to enforce security headers on all responses.\n\n## Headers to Add\n- **Strict-Transport-Security**: HSTS with 1-year max-age, includeSubdomains\n- **X-Content-Type-Options**: nosniff\n- **X-Frame-Options**: DENY\n- **X-XSS-Protection**: 1; mode=block\n\n## Implementation\n1. Add `AWS::CloudFront::ResponseHeadersPolicy` resource to `infrastructure/cloudformation.yml`\n2. Attach policy to both Production and Staging distributions\n3. Verify headers appear in responses after deployment\n\n## Acceptance Criteria\n- [ ] Response Headers Policy created in CloudFormation\n- [ ] Policy attached to ProductionDistribution\n- [ ] Policy attached to StagingDistribution\n- [ ] validate-production job confirms headers present\n- [ ] validate-staging job confirms headers present",
     "status": "closed",
     "priority": 2,
     "issue_type": "task",
     "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:02:15.723318-05:00",
+    "created_at": "2026-01-24T00:03:25.405609-05:00",
     "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T01:52:22.930624-05:00",
-    "closed_at": "2026-01-24T01:52:22.930628-05:00",
+    "updated_at": "2026-01-24T00:05:07.985973-05:00",
+    "closed_at": "2026-01-24T00:05:07.985973-05:00",
+    "close_reason": "Implemented: Added ResponseHeadersPolicy to CloudFormation with HSTS, X-Content-Type-Options, X-Frame-Options, X-XSS-Protection, Referrer-Policy, and CSP headers",
     "dependencies": [
       {
-        "issue_id": "thehousefinch.com-q0s",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent",
-        "created_at": "2026-01-23T22:03:24.515345-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-q0s",
-        "depends_on_id": "thehousefinch.com-out",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:03:42.242968-05:00",
+        "issue_id": "thehousefinch.com-v7y.1",
+        "depends_on_id": "thehousefinch.com-v7y",
+        "type": "parent-child",
+        "created_at": "2026-01-24T00:03:25.406519-05:00",
         "created_by": "Dave Tashner"
       }
     ]

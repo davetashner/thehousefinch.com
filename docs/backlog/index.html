@@ -5,306 +5,2009 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <title>The House Finch - Project Backlog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
+
       body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: #f5f5f5;
-        padding: 2rem;
-        color: #333;
+        font-family:
+          'Open Sans',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background: #f8f6f3;
+        color: #2c2c2c;
+        line-height: 1.6;
       }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
       h1 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 2.5rem;
+        font-weight: 600;
+        color: #2c2c2c;
         margin-bottom: 0.5rem;
-        color: #2c3e50;
       }
+
       .subtitle {
         color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Overall Progress */
+      .overall-progress {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         margin-bottom: 2rem;
       }
-      .stats {
+
+      .progress-header {
         display: flex;
-        gap: 2rem;
-        margin-bottom: 2rem;
-      }
-      .stat {
-        background: white;
-        padding: 1rem 1.5rem;
-        border-radius: 8px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-      }
-      .stat-value {
-        font-size: 2rem;
-        font-weight: bold;
-        color: #3498db;
-      }
-      .stat-label {
-        color: #666;
-        font-size: 0.875rem;
-      }
-      .stat.closed .stat-value {
-        color: #27ae60;
-      }
-      .columns {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 1.5rem;
-      }
-      .column {
-        background: white;
-        border-radius: 8px;
-        padding: 1rem;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-      }
-      .column h2 {
-        font-size: 1rem;
-        color: #666;
-        border-bottom: 2px solid #eee;
-        padding-bottom: 0.5rem;
+        justify-content: space-between;
+        align-items: center;
         margin-bottom: 1rem;
       }
-      .column h2 span {
-        background: #eee;
-        padding: 0.125rem 0.5rem;
-        border-radius: 10px;
+
+      .progress-title {
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .progress-percent {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #c9a227;
+      }
+
+      .progress-bar {
+        height: 12px;
+        background: #e5e5e5;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #c9a227, #dbb534);
+        border-radius: 6px;
+        transition: width 0.5s ease;
+      }
+
+      .stats-row {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #2c2c2c;
+      }
+
+      .stat-value.completed {
+        color: #16a34a;
+      }
+
+      .stat-value.remaining {
+        color: #dc2626;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* Phase Cards */
+      .phase-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        margin-bottom: 1rem;
+        overflow: hidden;
+      }
+
+      .phase-header {
+        display: flex;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        cursor: pointer;
+        border-left: 5px solid currentColor;
+        transition: background 0.2s;
+      }
+
+      .phase-header:hover {
+        background: #fafafa;
+      }
+
+      .phase-icon {
+        width: 24px;
+        height: 24px;
+        margin-right: 1rem;
+        transition: transform 0.3s;
+      }
+
+      .phase-card.expanded .phase-icon {
+        transform: rotate(90deg);
+      }
+
+      .phase-info {
+        flex: 1;
+      }
+
+      .phase-title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .phase-meta {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: #666;
+      }
+
+      .phase-count {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .phase-progress-mini {
+        width: 100px;
+        height: 6px;
+        background: #e5e5e5;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .phase-progress-mini-fill {
+        height: 100%;
+        border-radius: 3px;
+      }
+
+      .status-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
         font-size: 0.75rem;
-        margin-left: 0.5rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
       }
-      .issue {
-        background: #f9f9f9;
-        padding: 0.75rem;
-        border-radius: 4px;
-        margin-bottom: 0.5rem;
-        border-left: 3px solid #3498db;
+
+      .status-badge.completed {
+        background: #dcfce7;
+        color: #166534;
       }
+
+      .status-badge.in-progress {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .status-badge.not-started {
+        background: #f3f4f6;
+        color: #6b7280;
+      }
+
+      /* Issue List */
+      .issue-list {
+        display: none;
+        padding: 0 1.5rem 1.5rem;
+        border-top: 1px solid #f0f0f0;
+      }
+
+      .phase-card.expanded .issue-list {
+        display: block;
+      }
+
+      .issue-item {
+        display: flex;
+        align-items: flex-start;
+        padding: 1rem 0;
+        border-bottom: 1px solid #f5f5f5;
+      }
+
+      .issue-item:last-child {
+        border-bottom: none;
+      }
+
+      .issue-item.closed {
+        opacity: 0.6;
+      }
+
+      .issue-checkbox {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid #d1d5db;
+        margin-right: 1rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .issue-item.closed .issue-checkbox {
+        background: #16a34a;
+        border-color: #16a34a;
+      }
+
+      .issue-checkbox svg {
+        display: none;
+        width: 12px;
+        height: 12px;
+        color: white;
+      }
+
+      .issue-item.closed .issue-checkbox svg {
+        display: block;
+      }
+
+      .issue-content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .issue-title-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.25rem;
+      }
+
       .issue-title {
         font-weight: 500;
-        font-size: 0.875rem;
+        color: #2c2c2c;
       }
-      .issue-id {
-        color: #999;
-        font-size: 0.75rem;
-        margin-top: 0.25rem;
+
+      .issue-item.closed .issue-title {
+        text-decoration: line-through;
+        color: #666;
       }
-      .phase1 .issue {
-        border-left-color: #e74c3c;
+
+      .blocked-badge {
+        padding: 0.125rem 0.5rem;
+        background: #fee2e2;
+        color: #dc2626;
+        font-size: 0.7rem;
+        font-weight: 600;
+        border-radius: 4px;
+        text-transform: uppercase;
       }
-      .phase2 .issue {
-        border-left-color: #9b59b6;
+
+      .epic-badge {
+        padding: 0.125rem 0.5rem;
+        background: #e0e7ff;
+        color: #4338ca;
+        font-size: 0.7rem;
+        font-weight: 600;
+        border-radius: 4px;
+        text-transform: uppercase;
       }
-      .phase3 .issue {
-        border-left-color: #f39c12;
+
+      .issue-description {
+        font-size: 0.85rem;
+        color: #666;
+        line-height: 1.5;
       }
-      .phase4 .issue {
-        border-left-color: #1abc9c;
-      }
-      .infrastructure .issue {
-        border-left-color: #34495e;
-      }
-      .adr .issue {
-        border-left-color: #95a5a6;
-      }
+
+      /* Footer */
       footer {
-        margin-top: 2rem;
         text-align: center;
+        padding: 2rem 0;
         color: #999;
-        font-size: 0.875rem;
+        font-size: 0.85rem;
+      }
+
+      footer a {
+        color: #c9a227;
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 1.75rem;
+        }
+
+        .stats-row {
+          gap: 1rem;
+        }
+
+        .stat-value {
+          font-size: 1.5rem;
+        }
+
+        .phase-header {
+          padding: 1rem;
+        }
+
+        .phase-title {
+          font-size: 1.1rem;
+        }
+
+        .phase-meta {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+
+        .issue-list {
+          padding: 0 1rem 1rem;
+        }
       }
     </style>
   </head>
   <body>
-    <h1>The House Finch - Project Backlog</h1>
-    <p class="subtitle">Generated 1/25/2026</p>
+    <div class="container">
+      <header>
+        <h1>The House Finch</h1>
+        <p class="subtitle">Project Backlog &bull; Updated January 25, 2026</p>
+      </header>
 
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value">34</div>
-        <div class="stat-label">Open</div>
+      <div class="overall-progress">
+        <div class="progress-header">
+          <span class="progress-title">Overall Progress</span>
+          <span class="progress-percent">58%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 58%"></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-value completed">48</div>
+            <div class="stat-label">Completed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value remaining">35</div>
+            <div class="stat-label">Remaining</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">83</div>
+            <div class="stat-label">Total</div>
+          </div>
+        </div>
       </div>
-      <div class="stat closed">
-        <div class="stat-value">45</div>
-        <div class="stat-label">Closed</div>
+
+      <div class="phase-card expanded" data-phase="phase1">
+        <div class="phase-header" style="color: #dc2626" onclick="togglePhase('phase1')">
+          <svg
+            class="phase-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          <div class="phase-info">
+            <div class="phase-title">Phase 1: MVP</div>
+            <div class="phase-meta">
+              <span class="phase-count">14/22 completed</span>
+              <div class="phase-progress-mini">
+                <div class="phase-progress-mini-fill" style="width: 64%; background: #dc2626"></div>
+              </div>
+            </div>
+          </div>
+          <span class="status-badge in-progress">in progress</span>
+        </div>
+        <div class="issue-list">
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Configure DNS and domain cutover</span>
+              </div>
+              <div class="issue-description">
+                Point thehousefinch.com to the new AWS infrastructure. Tasks - Document current DNS
+                configuration - Plan cutover (minimize downtime) - Update DNS reco...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Implement appointment reminder emails with organizer profile</span
+                >
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Set up personalized appointment reminder emails. Requirements - Reminders sent: - 1
+                week before appointment - 1 day before appointment - Day-befor...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement newsletter signup</span>
+              </div>
+              <div class="issue-description">
+                Add newsletter signup functionality based on ADR-006. Requirements - Signup form in
+                footer or dedicated section - Email validation - Success/error fee...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Build Gift Cards page with Stripe checkout</span>
+              </div>
+              <div class="issue-description">
+                Create the gift cards page with e-commerce checkout. Content Source - Gift card
+                info: `assets/extracted/content/pages.json` → &quot;/giftcards&quot; entry - Scr...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Migrate existing newsletter subscribers</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Export subscribers from Squarespace and import to new provider. Tasks - Export
+                subscriber list from Squarespace - Clean/dedupe list if needed - Import...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Integrate Cal.com for scheduling</span>
+              </div>
+              <div class="issue-description">
+                Deploy and configure Cal.com for appointment scheduling (per ADR-004).
+                Infrastructure Setup - [ ] Deploy Cal.com container to Fargate - [ ] Provision...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Phase 1: MVP - Website + Basic Scheduling</span>
+                <span class="epic-badge">Epic</span>
+              </div>
+              <div class="issue-description">
+                Get the website live with core functionality. Scope - Migrate ~10 pages from
+                Squarespace - Migrate blog (~24 monthly posts since March 2023) - Calendl...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement analytics</span>
+              </div>
+              <div class="issue-description">
+                Add website analytics based on ADR-007. ⚠️ BLOCKED: Awaiting Final Decision ADR-007
+                proposes GA4 but is not yet finalized. Do not implement until anal...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Configure CI/CD pipeline with infrastructure deployment</span
+                >
+              </div>
+              <div class="issue-description">
+                Set up GitHub Actions CI/CD pipeline that deploys infrastructure and application.
+                Completed - [x] CI workflow runs on PRs and main branch - [x] Build...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Build Contact page with form and Donation Guide signup</span
+                >
+              </div>
+              <div class="issue-description">
+                Create the contact page with forms. Content Source - Contact info:
+                `assets/extracted/content/pages.json` → &quot;/contact&quot; entry - Donation Guide
+                PDF: `ass...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Deploy to AWS and configure infrastructure</span>
+              </div>
+              <div class="issue-description">
+                Deploy the site to AWS based on ADR-001 hosting decision. Completed - [x] Set up
+                hosting infrastructure (S3 + CloudFront via CloudFormation) - [x] Con...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Set up isolated AWS account</span>
+              </div>
+              <div class="issue-description">
+                Create a new AWS account for The House Finch website, isolated from other tenants.
+                Tasks - [x] Create new AWS account (or sub-account via AWS Organiza...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Migrate Testimonials page</span>
+              </div>
+              <div class="issue-description">
+                Recreate the testimonials page with quotes and videos. Content Source - No extracted
+                content yet - need to scrape testimonials from live site - Screen...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Migrate Membership page</span>
+              </div>
+              <div class="issue-description">
+                Recreate the membership information page. Content Source - Page content:
+                `assets/extracted/content/pages.json` → &quot;/membership&quot; entry - Membership
+                grap...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Scaffold project and set up development environment</span>
+              </div>
+              <div class="issue-description">
+                Initialize the project based on ADR decisions. Tasks - Initialize project with
+                chosen framework - Set up local development environment - Configure lin...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Migrate About/Staff pages</span>
+              </div>
+              <div class="issue-description">
+                Recreate the two About/Staff pages. Content Source - About page:
+                `assets/extracted/content/pages.json` → &quot;/about&quot; entry - Team page:
+                `assets/extracted...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Migrate Blog with all posts</span>
+              </div>
+              <div class="issue-description">
+                Migrate the blog with all ~24 posts since March 2023. Content Source - Blog post
+                list: `assets/extracted/content/blog-posts.json` - Screenshots: `asse...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Migrate Process/Services page</span>
+              </div>
+              <div class="issue-description">
+                Recreate the process explanation page. Content Source - Page content:
+                `assets/extracted/content/pages.json` → &quot;/process&quot; entry - Screenshots:
+                `assets/...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Build responsive base layout and navigation</span>
+              </div>
+              <div class="issue-description">
+                Create the mobile-first responsive layout with navigation. Requirements -
+                Mobile-first design approach - Responsive breakpoints (mobile, tablet, deskt...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Extract assets from Squarespace</span>
+              </div>
+              <div class="issue-description">
+                Pull all images, content, and assets from the current Squarespace site. Assets to
+                Extract - All images (staff photos, testimonial images, etc.) - Blog...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Migrate Home page</span>
+              </div>
+              <div class="issue-description">
+                Recreate the Home page with current content. Content Source - Page content:
+                `assets/extracted/content/pages.json` → &quot;/&quot; entry - Screenshots:
+                `assets/e...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Set up AWS Organizations with management account</span>
+              </div>
+              <div class="issue-description">
+                Set up AWS Organizations structure for multi-account management. Completed - [x]
+                Created new AWS management account (umbrella account) - [x] Enabled A...
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <div class="stat-value">57%</div>
-        <div class="stat-label">Complete</div>
+
+      <div class="phase-card" data-phase="phase2">
+        <div class="phase-header" style="color: #9333ea" onclick="togglePhase('phase2')">
+          <svg
+            class="phase-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          <div class="phase-info">
+            <div class="phase-title">Phase 2: Member Portal</div>
+            <div class="phase-meta">
+              <span class="phase-count">0/7 completed</span>
+              <div class="phase-progress-mini">
+                <div class="phase-progress-mini-fill" style="width: 0%; background: #9333ea"></div>
+              </div>
+            </div>
+          </div>
+          <span class="status-badge not-started">not started</span>
+        </div>
+        <div class="issue-list">
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Phase 2: Member Portal</span>
+                <span class="epic-badge">Epic</span>
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Build member-facing functionality for hour tracking and self-service. Scope - Member
+                authentication/login - View hours (prepaid, used, remaining, roll...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Build member appointment view</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Show members their upcoming and past appointments. Features - Upcoming appointments
+                list - Date, time, organizer, location - Option to cancel (wit...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement member self-booking</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Allow members to book sessions from their portal. Requirements - Book using
+                available hours - Select organizer OR view all availability - Same booking...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Build member dashboard</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Create the main member dashboard view. Features - Welcome message - Quick stats
+                (hours remaining, next appointment) - Navigation to other member featu...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement member authentication</span>
+              </div>
+              <div class="issue-description">
+                Build member login/authentication based on ADR-008. Requirements - Secure login
+                (email + password or passwordless) - Password reset flow - Session man...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Build member hour tracking</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Implement hour balance tracking for members. Requirements - Display current hour
+                balance - Show breakdown: - Monthly allotment (4 hours) - Used ho...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement hour purchase for members</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Allow members to purchase additional hours. Requirements - Purchase additional hours
+                beyond monthly allotment - Stripe checkout integration - Hours ad...
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <div class="phase-card" data-phase="phase3">
+        <div class="phase-header" style="color: #f97316" onclick="togglePhase('phase3')">
+          <svg
+            class="phase-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          <div class="phase-info">
+            <div class="phase-title">Phase 3: CRM &amp; Invoicing</div>
+            <div class="phase-meta">
+              <span class="phase-count">0/7 completed</span>
+              <div class="phase-progress-mini">
+                <div class="phase-progress-mini-fill" style="width: 0%; background: #f97316"></div>
+              </div>
+            </div>
+          </div>
+          <span class="status-badge not-started">not started</span>
+        </div>
+        <div class="issue-list">
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement invoicing system</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Build or configure invoicing capabilities. Requirements - Create invoices with line
+                items - Add supplies/extras to invoice - Send invoice to client vi...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Set up CRM platform</span>
+              </div>
+              <div class="issue-description">
+                Implement or configure CRM based on ADR-005. Requirements - Contact/lead database -
+                Lead status tracking (new, contacted, booked, active, inactive) -...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Phase 3: CRM &amp; Invoicing</span>
+                <span class="epic-badge">Epic</span>
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Implement or integrate CRM and invoicing capabilities. Scope - Lead management -
+                Contact tracking - Invoicing (manual entry + supply add-ons) - Automa...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Build admin dashboard for CRM</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Create admin interface for managing leads and clients. Features - View all
+                leads/contacts - Filter by status - Quick actions (change status, add note,...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement automated invoice reminders</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Set up automatic reminders for unpaid invoices. Requirements - Reminder sent X days
+                after invoice if unpaid - Configurable reminder interval (TBD - as...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement appointment notification emails</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Send emails when appointments are created, changed, or cancelled. Requirements -
+                Confirmation email when appointment booked - Notification when appoin...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement contact form to CRM integration</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Connect website contact form to CRM. Requirements - Form submissions create leads in
+                CRM - Lead assigned 'new' status - Notification sent to admin - A...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card" data-phase="phase4">
+        <div class="phase-header" style="color: #14b8a6" onclick="togglePhase('phase4')">
+          <svg
+            class="phase-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          <div class="phase-info">
+            <div class="phase-title">Phase 4: Integration</div>
+            <div class="phase-meta">
+              <span class="phase-count">0/5 completed</span>
+              <div class="phase-progress-mini">
+                <div class="phase-progress-mini-fill" style="width: 0%; background: #14b8a6"></div>
+              </div>
+            </div>
+          </div>
+          <span class="status-badge not-started">not started</span>
+        </div>
+        <div class="issue-list">
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Test and validate integration</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                End-to-end testing of the Connectteams integration. Test Scenarios - Book
+                appointment → verify in Connectteams - Reschedule appointment → verify updat...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Phase 4: Integration</span>
+                <span class="epic-badge">Epic</span>
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Connect systems to eliminate double-booking and streamline operations. Scope -
+                Integrate scheduling/CRM with Connectteams - Eliminate need to book in...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Research Connectteams API/integration options</span>
+              </div>
+              <div class="issue-description">
+                Investigate how to integrate with Connectteams. Goal Eliminate double-booking
+                between scheduling/CRM and Connectteams. Questions to Answer - Does Conn...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Design integration architecture</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Design how scheduling/CRM will sync with Connectteams. Requirements - Single point
+                of entry for bookings - Automatic sync to Connectteams - Handle con...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement scheduling to Connectteams sync</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Build the integration between scheduling system and Connectteams. Requirements -
+                When appointment booked, create entry in Connectteams - When appointm...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card" data-phase="infrastructure">
+        <div class="phase-header" style="color: #475569" onclick="togglePhase('infrastructure')">
+          <svg
+            class="phase-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          <div class="phase-info">
+            <div class="phase-title">Infrastructure &amp; CI/CD</div>
+            <div class="phase-meta">
+              <span class="phase-count">14/15 completed</span>
+              <div class="phase-progress-mini">
+                <div class="phase-progress-mini-fill" style="width: 93%; background: #475569"></div>
+              </div>
+            </div>
+          </div>
+          <span class="status-badge in-progress">in progress</span>
+        </div>
+        <div class="issue-list">
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Phase 5: CI/CD &amp; Infrastructure</span>
+                <span class="epic-badge">Epic</span>
+              </div>
+              <div class="issue-description">
+                Set up continuous integration, testing, security, and project visibility. Scope -
+                GitHub Actions for CI/CD - Security scanning - Test coverage enforce...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Build GitHub Pages backlog visualization</span>
+              </div>
+              <div class="issue-description">
+                Create a pretty, interactive visualization of the project backlog on GitHub Pages.
+                Requirements - Generate static HTML page from beads database - Disp...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Set up GitHub repository</span>
+              </div>
+              <div class="issue-description">
+                Initialize Git repository and push to GitHub. Tasks - Initialize git repository -
+                Create .gitignore - Set up branch protection rules - Configure repos...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Set up GitHub Actions CI pipeline</span>
+              </div>
+              <div class="issue-description">
+                Configure continuous integration with GitHub Actions. Workflows - Build and test on
+                every PR - Lint and format check - Type checking (if using TypeScr...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement performance testing</span>
+              </div>
+              <div class="issue-description">
+                Add automated performance testing to CI. Tests - Lighthouse CI for web vitals -
+                Bundle size tracking - Load time benchmarks - Core Web Vitals threshol...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Set up automated deployment pipeline</span>
+              </div>
+              <div class="issue-description">
+                Configure CD to deploy to AWS on merge to main. Requirements - Deploy to staging on
+                PR merge to develop (if using) - Deploy to production on merge to...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Implement security scanning</span>
+              </div>
+              <div class="issue-description">
+                Add automated security scanning to CI. Status ✅ **Partially implemented** - Secret
+                detection configured Scans Configured - [x] Secret detection (Gitle...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Create README for repository</span>
+              </div>
+              <div class="issue-description">
+                Create a comprehensive README.md for the repository. Content to Include - Project
+                overview (The House Finch website migration) - Tech stack summary -...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Set up test coverage tracking</span>
+              </div>
+              <div class="issue-description">
+                Implement test coverage measurement and enforcement. Requirements - Unit tests with
+                coverage reporting - Coverage thresholds (e.g., 80% minimum) - Cov...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Add CloudFront security headers via Response Headers Policy</span
+                >
+              </div>
+              <div class="issue-description">
+                Add a CloudFront Response Headers Policy to enforce security headers on all
+                responses. Headers to Add - **Strict-Transport-Security**: HSTS with 1-yea...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Add CODEOWNERS file for review requirements</span>
+              </div>
+              <div class="issue-description">
+                Create a CODEOWNERS file to require reviews for changes to sensitive areas. Purpose
+                - Ensure infrastructure and workflow changes are reviewed - Preven...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Add CloudWatch alarms for CloudFront monitoring</span>
+              </div>
+              <div class="issue-description">
+                Add CloudWatch alarms to CloudFormation for proactive alerting on production issues.
+                Alarms to Add 5xx Error Rate - Metric: CloudFront 5xxErrorRate -...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Add CloudFormation template validation to CI</span>
+              </div>
+              <div class="issue-description">
+                Add cfn-lint validation of CloudFormation templates before deployment.
+                Implementation - Added `validate-infrastructure` job to ci.yml - Uses scottbren...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Add post-deployment validation to CI</span>
+              </div>
+              <div class="issue-description">
+                Add automated validation after staging and production deployments. Implementation
+                Added two new jobs to ci.yml: validate-staging (runs after deploy-st...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Add scheduled infrastructure health monitoring</span>
+              </div>
+              <div class="issue-description">
+                Add scheduled workflow for ongoing infrastructure health monitoring. Implementation
+                Created new workflow: .github/workflows/infrastructure-health.yml...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card" data-phase="adr">
+        <div class="phase-header" style="color: #6b7280" onclick="togglePhase('adr')">
+          <svg
+            class="phase-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          <div class="phase-info">
+            <div class="phase-title">Architecture Decisions</div>
+            <div class="phase-meta">
+              <span class="phase-count">12/12 completed</span>
+              <div class="phase-progress-mini">
+                <div
+                  class="phase-progress-mini-fill"
+                  style="width: 100%; background: #6b7280"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <span class="status-badge completed">completed</span>
+        </div>
+        <div class="issue-list">
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-005: CRM &amp; Invoicing Platform</span>
+              </div>
+              <div class="issue-description">
+                Decide on CRM and invoicing solution. Context Current state: HoneyBook handles: -
+                Lead/contact management - Email communication tracking - Project sta...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-007: Analytics Approach</span>
+              </div>
+              <div class="issue-description">
+                Decide on website analytics solution. Context Need to understand: - Traffic patterns
+                - Popular pages - Conversion tracking (newsletter signups, gift c...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-011: CloudFormation Stack Pattern</span>
+              </div>
+              <div class="issue-description">
+                Decide on CloudFormation organizational pattern for the infrastructure. Context Need
+                to define how CloudFormation templates are organized. The infrast...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-001: Hosting Architecture</span>
+              </div>
+              <div class="issue-description">
+                Decide on hosting architecture for the website. Context Need to host a website with:
+                - ~10 static pages + blog - Dynamic scheduling integration (Calen...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-002: CMS Selection</span>
+              </div>
+              <div class="issue-description">
+                Decide on content management system for website editing. Context Need an intuitive
+                CMS for: - Editing page content - Managing blog posts (~24 existing...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-010: Infrastructure Deployment Strategy</span>
+              </div>
+              <div class="issue-description">
+                Decide how infrastructure changes are deployed relative to application code. Context
+                We're using AWS CloudFormation for infrastructure-as-code. Need t...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-009: Testing Strategy</span>
+              </div>
+              <div class="issue-description">
+                Decide on testing approach for the project. Context Need a testing strategy that
+                covers: - Component/unit testing - Integration testing (Stripe, Calen...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-006: Newsletter Provider</span>
+              </div>
+              <div class="issue-description">
+                Decide on email newsletter service. Context - Currently using Squarespace for
+                newsletter - Existing subscribers need to be migrated - Monthly newslett...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-003: Payment/Checkout Approach</span>
+              </div>
+              <div class="issue-description">
+                Decide on payment processing for gift cards and packages. Context Need to sell: -
+                3-month membership ($1,080) - Gift cards: $500, $1,000 - Organizing...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-008: Member Authentication</span>
+              </div>
+              <div class="issue-description">
+                Decide on authentication approach for member portal. Context Members need to: - Log
+                in to view their hour balance - View upcoming appointments - Self-...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Phase 0: Architecture Decision Records</span>
+                <span class="epic-badge">Epic</span>
+              </div>
+              <div class="issue-description">
+                Technical decisions with tradeoffs that need to be documented before implementation
+                begins. All ADRs should follow the format: - Context: Why this dec...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">ADR-004: Scheduling Platform</span>
+              </div>
+              <div class="issue-description">
+                Decide on scheduling platform for booking appointments. Context Requirements: - 7
+                organizers need to be bookable - Two viewing modes: specific organiz...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card" data-phase="other">
+        <div class="phase-header" style="color: #9ca3af" onclick="togglePhase('other')">
+          <svg
+            class="phase-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+          <div class="phase-info">
+            <div class="phase-title">Other</div>
+            <div class="phase-meta">
+              <span class="phase-count">8/15 completed</span>
+              <div class="phase-progress-mini">
+                <div class="phase-progress-mini-fill" style="width: 53%; background: #9ca3af"></div>
+              </div>
+            </div>
+          </div>
+          <span class="status-badge in-progress">in progress</span>
+        </div>
+        <div class="issue-list">
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Replace or supplement Ready to Get Started CTA with proper homepage
+                  sections</span
+                >
+              </div>
+              <div class="issue-description">
+                Problem The new site has a 'Ready to Get Started?' section at the bottom of the
+                homepage that leads to Contact Us. On the original site, this position...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">The House Finch Website Migration</span>
+                <span class="epic-badge">Epic</span>
+              </div>
+              <div class="issue-description">
+                Migrate thehousefinch.com from Squarespace to AWS with improved scheduling, member
+                portal, CRM integration, and operational workflows. Business Contex...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Upgrade Vitest from v2 to v4</span>
+              </div>
+              <div class="issue-description">
+                Overview Upgrade Vitest and @vitest/coverage-v8 from 2.1.9 to 4.x Breaking Changes
+                to Address - `poolOptions` configuration moves to top-level of test...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Upgrade Astro from v4 to v5</span>
+              </div>
+              <div class="issue-description">
+                Overview Upgrade Astro from 4.16.19 to 5.x - benefits include ~30% faster builds and
+                improved Content Layer API Breaking Changes to Address - Content...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Set up visual regression testing against baseline screenshots</span
+                >
+              </div>
+              <div class="issue-description">
+                Context Baseline screenshots of the current Squarespace site have been captured in
+                assets/extracted/screenshots/. Requirements - Create Playwright vis...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Set up staging DNS alias thehousefinch.mainstreetlogic.com</span
+                >
+              </div>
+              <div class="issue-description">
+                Summary Create a human-friendly DNS alias for the staging/preview CloudFront
+                distribution. Details - **Target**: CloudFront distribution d1xo0mwkpss7h...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Upgrade Sanity from v3 to v5</span>
+
+                <span class="blocked-badge">Blocked</span>
+              </div>
+              <div class="issue-description">
+                Overview Upgrade Sanity from 3.99.0 to 5.x and @sanity/image-url from 1.2.0 to 2.x
+                Prerequisites - Astro 5 upgrade (for React 19 compatibility) Breaki...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Add favicon from original Squarespace site</span>
+              </div>
+              <div class="issue-description">
+                The favicon on the new site doesn't match the original Squarespace site. Extract the
+                favicon from the old site and add it to the new site so the brows...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Add rounded corners to header Contact button</span>
+              </div>
+              <div class="issue-description">
+                Problem The Contact button in the header navigation has rectangular corners
+                (`border-radius: 0`) on the new site, but the original Squarespace site ha...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Match hero section translucent overlay styling to original site</span
+                >
+              </div>
+              <div class="issue-description">
+                Problem The hero section on the homepage has a white translucent overlay bar, but
+                the styling may differ from the original Squarespace site in terms o...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Add Donation Guide signup form to homepage</span>
+              </div>
+              <div class="issue-description">
+                Problem The original site has a Donation Guide email signup form on the homepage,
+                which is missing from the new site. Instead, the new site has a 'Rea...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Add dropdown navigation menus to match original site</span
+                >
+              </div>
+              <div class="issue-description">
+                Problem The original site has dropdown/nested navigation menus (e.g., About section
+                with submenu containing Meet Meghan, Meet the Team, Process, Prici...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Add CI checks for deprecated packages and dependency health</span
+                >
+              </div>
+              <div class="issue-description">
+                Summary Added automated checks to prevent deprecated packages from accumulating in
+                the codebase. Implementation 1. **Deprecation check on every PR/pus...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title"
+                  >Split backlog into smaller files to prevent token limit issues</span
+                >
+              </div>
+              <div class="issue-description">
+                Problem The `.beads/issues.jsonl` file has grown large enough (34k+ tokens) that it
+                exceeds the maximum allowed tokens for reading in one operation, m...
+              </div>
+            </div>
+          </div>
+          <div class="issue-item closed">
+            <div class="issue-checkbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="issue-content">
+              <div class="issue-title-row">
+                <span class="issue-title">Add Back to Top link to footer</span>
+              </div>
+              <div class="issue-description">
+                Problem The original site has a 'Back to Top' link that aids navigation on long
+                pages. This is missing from the new site's footer. Current State The `...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Data from project backlog &bull;
+          <a href="https://github.com/davetashner/thehousefinch.com">View Repository</a>
+        </p>
+      </footer>
     </div>
 
-    <div class="columns">
-      <div class="column phase1">
-        <h2>Phase 1: MVP<span>8</span></h2>
-        <div class="issue">
-          <div class="issue-title">Configure DNS and domain cutover</div>
-          <div class="issue-id">thehousefinch.com-0rk</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">
-            Implement appointment reminder emails with organizer profile
-          </div>
-          <div class="issue-id">thehousefinch.com-167</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement newsletter signup</div>
-          <div class="issue-id">thehousefinch.com-4x0</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Build Gift Cards page with Stripe checkout</div>
-          <div class="issue-id">thehousefinch.com-8bh</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Migrate existing newsletter subscribers</div>
-          <div class="issue-id">thehousefinch.com-h31</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Integrate Cal.com for scheduling</div>
-          <div class="issue-id">thehousefinch.com-i9g</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Phase 1: MVP - Website + Basic Scheduling</div>
-          <div class="issue-id">thehousefinch.com-oab</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement analytics</div>
-          <div class="issue-id">thehousefinch.com-xko</div>
-        </div>
-      </div>
-
-      <div class="column phase2">
-        <h2>Phase 2: Member Portal<span>10</span></h2>
-        <div class="issue">
-          <div class="issue-title">The House Finch Website Migration</div>
-          <div class="issue-id">thehousefinch.com-0wk</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Phase 2: Member Portal</div>
-          <div class="issue-id">thehousefinch.com-2rc</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Build admin dashboard for CRM</div>
-          <div class="issue-id">thehousefinch.com-a7d</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Build member appointment view</div>
-          <div class="issue-id">thehousefinch.com-cbc</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement member self-booking</div>
-          <div class="issue-id">thehousefinch.com-d5g</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Build member dashboard</div>
-          <div class="issue-id">thehousefinch.com-e0a</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">
-            Set up visual regression testing against baseline screenshots
-          </div>
-          <div class="issue-id">thehousefinch.com-guk</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement member authentication</div>
-          <div class="issue-id">thehousefinch.com-ipn</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Build member hour tracking</div>
-          <div class="issue-id">thehousefinch.com-jbs</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement hour purchase for members</div>
-          <div class="issue-id">thehousefinch.com-ynw</div>
-        </div>
-      </div>
-
-      <div class="column phase3">
-        <h2>Phase 3: CRM & Invoicing<span>8</span></h2>
-        <div class="issue">
-          <div class="issue-title">Phase 4: Integration</div>
-          <div class="issue-id">thehousefinch.com-1gp</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement invoicing system</div>
-          <div class="issue-id">thehousefinch.com-24v</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Set up CRM platform</div>
-          <div class="issue-id">thehousefinch.com-377</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Research Connectteams API/integration options</div>
-          <div class="issue-id">thehousefinch.com-6se</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Design integration architecture</div>
-          <div class="issue-id">thehousefinch.com-7ti</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Phase 3: CRM &amp; Invoicing</div>
-          <div class="issue-id">thehousefinch.com-8si</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement automated invoice reminders</div>
-          <div class="issue-id">thehousefinch.com-eht</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement contact form to CRM integration</div>
-          <div class="issue-id">thehousefinch.com-n5z</div>
-        </div>
-      </div>
-
-      <div class="column phase4">
-        <h2>Phase 4: Integration<span>4</span></h2>
-        <div class="issue">
-          <div class="issue-title">Test and validate integration</div>
-          <div class="issue-id">thehousefinch.com-0w6</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement appointment notification emails</div>
-          <div class="issue-id">thehousefinch.com-flb</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Phase 5: CI/CD &amp; Infrastructure</div>
-          <div class="issue-id">thehousefinch.com-v7y</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Implement scheduling to Connectteams sync</div>
-          <div class="issue-id">thehousefinch.com-wrv</div>
-        </div>
-      </div>
-
-      <div class="column infrastructure">
-        <h2>Infrastructure<span>4</span></h2>
-        <div class="issue">
-          <div class="issue-title">Build GitHub Pages backlog visualization</div>
-          <div class="issue-id">thehousefinch.com-11k</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">
-            Match hero section translucent overlay styling to original site
-          </div>
-          <div class="issue-id">thehousefinch.com-hpv2</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">
-            Replace or supplement Ready to Get Started CTA with proper homepage sections
-          </div>
-          <div class="issue-id">thehousefinch.com-hpv5</div>
-        </div>
-        <div class="issue">
-          <div class="issue-title">Add Back to Top link to footer</div>
-          <div class="issue-id">thehousefinch.com-hpv7</div>
-        </div>
-      </div>
-    </div>
-
-    <footer>
-      <p>
-        Data from .beads/issues.jsonl |
-        <a href="https://github.com/davetashner/thehousefinch.com">View Repository</a>
-      </p>
-    </footer>
+    <script>
+      function togglePhase(phaseName) {
+        const card = document.querySelector('[data-phase="' + phaseName + '"]');
+        if (card) {
+          card.classList.toggle('expanded');
+        }
+      }
+    </script>
   </body>
 </html>

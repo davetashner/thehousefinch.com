@@ -1,17 +1,5 @@
 [
   {
-    "id": "thehousefinch.com-0wk",
-    "title": "The House Finch Website Migration",
-    "description": "Migrate thehousefinch.com from Squarespace to AWS with improved scheduling, member portal, CRM integration, and operational workflows.\n\n## Business Context\nThe House Finch is a home organizing company with 7 organizers serving clients in their homes and businesses.\n\n## Current Pain Points\n- HoneyBook scheduling unreliable (shows availability incorrectly)\n- No member hour tracking visibility\n- Double-booking required between Connectteams and HoneyBook\n- Manual invoicing processes\n\n## Target State\n- Modern, mobile-first website on AWS\n- Reliable Calendly-based scheduling\n- Member portal with hour tracking\n- Streamlined CRM/invoicing\n- Integration to eliminate double-booking\n\n## Phases\n1. MVP: Website + Basic Scheduling (ADRs first)\n2. Member Portal\n3. CRM & Invoicing\n4. Integration (Connectteams sync)",
-    "status": "open",
-    "priority": 2,
-    "issue_type": "epic",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T21:59:03.333097-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T21:59:03.333097-05:00"
-  },
-  {
     "id": "thehousefinch.com-2rc",
     "title": "Phase 2: Member Portal",
     "description": "Build member-facing functionality for hour tracking and self-service.\n\n## Scope\n- Member authentication/login\n- View hours (prepaid, used, remaining, rolled over)\n- View upcoming sessions\n- Self-service booking for members\n- Priority booking for holiday decor\n\n## Definition of Done\n- Members can log in\n- Members can see their hour balance\n- Members can view upcoming appointments\n- Members can self-book within their hour balance",
@@ -40,64 +28,6 @@
     ]
   },
   {
-    "id": "thehousefinch.com-8oj",
-    "title": "Set up isolated AWS account",
-    "description": "Create a new AWS account for The House Finch website, isolated from other tenants.\n\n## Tasks\n- [x] Create new AWS account (or sub-account via AWS Organizations)\n- [x] Set up IAM users/roles with least-privilege access\n- [x] Enable billing alerts\n- [ ] Configure CloudTrail for audit logging (deferred - low priority for small project)\n- [ ] Set up basic security (MFA on root user) (deferred)\n\n## Acceptance Criteria\n- [x] New AWS account created and accessible\n- [x] Admin access configured via IAM Identity Center\n- [x] Billing alerts configured (in management account)\n- [ ] Root MFA enabled (deferred)\n- [ ] CloudTrail configured (deferred)\n\n## Notes\nAccount created as member of AWS Organizations. Access is via IAM Identity Center SSO, not direct IAM users.",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:01:55.483204-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T23:10:38.81676-05:00",
-    "closed_at": "2026-01-23T23:10:38.81676-05:00",
-    "close_reason": "Closed",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-8oj",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent",
-        "created_at": "2026-01-23T22:03:23.855489-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-8oj",
-        "depends_on_id": "thehousefinch.com-xlp",
-        "type": "blocks",
-        "created_at": "2026-01-23T23:08:48.391757-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-a7d",
-    "title": "Build admin dashboard for CRM",
-    "description": "Create admin interface for managing leads and clients.\n\n## Features\n- View all leads/contacts\n- Filter by status\n- Quick actions (change status, add note, create invoice)\n- Recent activity feed\n- Search\n\n## Acceptance Criteria\n- [ ] Admin can view all contacts\n- [ ] Filtering works\n- [ ] Quick actions functional\n- [ ] Search works",
-    "status": "open",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:04:42.301252-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T22:04:42.301252-05:00",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-a7d",
-        "depends_on_id": "thehousefinch.com-8si",
-        "type": "parent",
-        "created_at": "2026-01-23T22:04:55.415986-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-a7d",
-        "depends_on_id": "thehousefinch.com-377",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:04:56.303869-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
     "id": "thehousefinch.com-cbc",
     "title": "Build member appointment view",
     "description": "Show members their upcoming and past appointments.\n\n## Features\n- Upcoming appointments list\n  - Date, time, organizer, location\n  - Option to cancel (with hour rollover)\n- Past appointments history\n- Appointment details view\n\n## Acceptance Criteria\n- [ ] Upcoming appointments listed\n- [ ] Past appointments accessible\n- [ ] Can view appointment details\n- [ ] Cancel option available (with confirmation)",
@@ -121,36 +51,6 @@
         "depends_on_id": "thehousefinch.com-e0a",
         "type": "blocks",
         "created_at": "2026-01-23T22:04:20.963555-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-cve",
-    "title": "Migrate Membership page",
-    "description": "Recreate the membership information page.\n\n\n## Content Source\n- Page content: `assets/extracted/content/pages.json` → \"/membership\" entry\n- Membership graphics: `assets/extracted/images/membership/`\n- Screenshots: `assets/extracted/screenshots/*/membership-*.png`\n\n## Extracted Content\n- Name: The House Finch Monthly Membership\n- Duration: 4 hours per month\n- Discount: 10% off standard rates\n- Benefits: Professional organizing, consistent service, priority booking\n- Signup URL: https://thehousefinch.hbportal.co/public/653fdb67fa3a4e00771fa260\n\n## Content\n- Membership benefits explanation\n- Pricing ($360/month for 4 hours)\n- What members get:\n  - Discounted rate\n  - Priority booking\n  - 2-hour mini-sessions\n  - Donation bag pickup\n  - Priority for holiday decor\n- Link to membership portal (thehousefinch.hbportal.co) - temporary until member portal built\n- Sign up CTA\n\n## Acceptance Criteria\n- [ ] All membership info migrated\n- [ ] Clear pricing display\n- [ ] CTA to sign up / contact\n- [ ] Responsive on all devices",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:02:18.064057-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-25T00:29:34.190043-05:00",
-    "closed_at": "2026-01-25T00:29:34.190043-05:00",
-    "close_reason": "Membership page (membership.astro) created with benefits list, pricing card, and donation guide section. Responsive design implemented.",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-cve",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent",
-        "created_at": "2026-01-23T22:03:25.264067-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-cve",
-        "depends_on_id": "thehousefinch.com-out",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:03:42.992818-05:00",
         "created_by": "Dave Tashner"
       }
     ]
@@ -212,60 +112,6 @@
     ]
   },
   {
-    "id": "thehousefinch.com-feh",
-    "title": "Migrate About/Staff pages",
-    "description": "Recreate the two About/Staff pages.\n\n\n## Content Source\n- About page: `assets/extracted/content/pages.json` → \"/about\" entry\n- Team page: `assets/extracted/content/pages.json` → \"/meet-the-team\" entry\n- Team photos: `assets/extracted/images/team/` (julie.jpg, lc.jpg, melanie.jpg, nicole.jpg, marci.jpg, blythe.jpg)\n- Meghan headshot: `assets/extracted/images/about/meghan-headshot.jpg`\n- Screenshots: `assets/extracted/screenshots/*/about-*.png`, `assets/extracted/screenshots/*/meet-the-team-*.png`\n\n## Extracted Content - Meghan\n- Heading: \"Meet Meghan Brodie, founder of The House Finch in Richmond, VA.\"\n- Background: Hanover VA native, UVA graduate, former teacher, apprenticed with Claire Kurtz\n- Personal: West End Richmond, husband Kyle, three children, dog Sadie\n\n## Extracted Content - Team (6 members)\n- Julie (Ellington, CT) - sewing, crafting, camping\n- LC (East Tennessee) - needlepoint, hot yoga\n- Melanie (Mount Airy, MD) - mystery books, beach trips\n- Nicole (York, PA) - cooking, beach drives, Bravo\n- Marci (Hancock, NY) - mountains, bourbon, reading\n- Blythe (Richmond) - reading, horseback riding, yoga\n\n## Content\n- Staff bios and photos for all 7 organizers\n- Welcome blurbs (will also be used in appointment reminder emails)\n- Company story/mission\n\n## Requirements\n- Organizer profiles must be editable via CMS\n- Photos and blurbs stored for reuse in email notifications\n\n## Acceptance Criteria\n- [ ] All staff profiles migrated\n- [ ] Photos display correctly\n- [ ] Content editable via CMS\n- [ ] Responsive on all devices",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:02:16.208938-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-25T00:29:32.672358-05:00",
-    "closed_at": "2026-01-25T00:29:32.672358-05:00",
-    "close_reason": "About page (about.astro) and Team page (team.astro) created with all 7 organizer profiles, photos, and responsive design. CMS integration pending as separate effort.",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-feh",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent",
-        "created_at": "2026-01-23T22:03:24.661316-05:00",
-        "created_by": "Dave Tashner"
-      },
-      {
-        "issue_id": "thehousefinch.com-feh",
-        "depends_on_id": "thehousefinch.com-out",
-        "type": "blocks",
-        "created_at": "2026-01-23T22:03:42.392612-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-guk",
-    "title": "Set up visual regression testing against baseline screenshots",
-    "description": "## Context\nBaseline screenshots of the current Squarespace site have been captured in assets/extracted/screenshots/.\n\n## Requirements\n- Create Playwright visual comparison tests that compare new site pages against baseline screenshots\n- Test both desktop (1440x900) and mobile (375x812) viewports\n- Generate visual diff reports when differences are detected\n- Allow updating baselines when intentional changes are made\n\n## Pages to Test\nAll 10 pages: home, about, meet-the-team, process, pricing, membership, social, blog, giftcards, contact\n\n## Acceptance Criteria\n- [ ] Visual regression tests pass when new site matches baseline (within threshold)\n- [ ] Tests fail with diff report when visual changes detected\n- [ ] Easy mechanism to update baselines (npm run update-baselines or similar)\n- [ ] Integrated into CI pipeline\n\n## Reference\n- Baseline screenshots: assets/extracted/screenshots/\n- Manifest: assets/extracted/screenshots/manifest.json",
-    "status": "open",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-24T01:01:51.621351-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T01:01:51.621351-05:00"
-  },
-  {
-    "id": "thehousefinch.com-hpv4",
-    "title": "Add dropdown navigation menus to match original site",
-    "description": "## Problem\nThe original site has dropdown/nested navigation menus (e.g., About section with submenu containing Meet Meghan, Meet the Team, Process, Pricing, Membership, Social). The new site has a flat navigation structure.\n\n## Original Site Navigation Structure\n- Home\n- About (dropdown)\n  - Meet Meghan\n  - Meet the Team\n  - Process\n  - Pricing\n  - Membership\n  - Social\n- Blog\n- Gift of Organization\n- Contact\n\n## Current State\nIn `src/components/Header.astro`, navigation is flat:\n```javascript\nconst navLinks = [\n  { href: '', label: 'Home' },\n  { href: 'about', label: 'Meet Meghan' },\n  { href: 'team', label: 'Meet the Team' },\n  { href: 'process', label: 'Process' },\n  // ... all items at same level\n];\n```\n\n## Expected State\nImplement dropdown menus for desktop navigation:\n1. Group related items under 'About' dropdown\n2. Add hover/click interactions for desktop\n3. Maintain flat structure for mobile overlay (existing behavior is good)\n4. Ensure keyboard accessibility\n\n## Acceptance Criteria\n- [ ] About section shows as dropdown on desktop\n- [ ] Dropdown appears on hover with smooth animation\n- [ ] Dropdown is keyboard accessible\n- [ ] Mobile navigation remains unchanged (flat list in overlay)\n- [ ] Visual styling matches original site",
-    "status": "closed",
-    "priority": 1,
-    "issue_type": "task",
-    "created_at": "2026-01-24T23:45:00-05:00",
-    "created_by": "Claude",
-    "updated_at": "2026-01-25T00:02:31.891806-05:00",
-    "closed_at": "2026-01-25T00:00:00-05:00"
-  },
-  {
     "id": "thehousefinch.com-ipn",
     "title": "Implement member authentication",
     "description": "Build member login/authentication based on ADR-008.\n\n## Requirements\n- Secure login (email + password or passwordless)\n- Password reset flow\n- Session management (remember me)\n- Logout functionality\n\n## Acceptance Criteria\n- [ ] Members can register/be invited\n- [ ] Members can log in\n- [ ] Password reset works\n- [ ] Sessions persist appropriately\n- [ ] Logout clears session",
@@ -317,52 +163,6 @@
         "depends_on_id": "thehousefinch.com-e0a",
         "type": "blocks",
         "created_at": "2026-01-23T22:04:20.801093-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-jz3",
-    "title": "ADR-008: Member Authentication",
-    "description": "Decide on authentication approach for member portal.\n\n## Context\nMembers need to:\n- Log in to view their hour balance\n- View upcoming appointments\n- Self-book sessions\n- Track prepaid/used/remaining hours\n\n## Requirements\n- Secure authentication\n- Password reset flow\n- Remember me / session persistence\n- Integration with member data (hours, bookings)\n\n## Options\n\n### Option A: Auth0\n- **Pros**: Full-featured, secure, social login support, good free tier\n- **Cons**: External dependency, can get expensive\n- **Cost**: Free up to 7,500 active users/month\n\n### Option B: AWS Cognito\n- **Pros**: Native AWS integration, pay-per-use, handles user management\n- **Cons**: Complex setup, AWS-specific\n- **Cost**: Free up to 50,000 MAUs\n\n### Option C: Clerk\n- **Pros**: Modern DX, beautiful pre-built components, React-focused\n- **Cons**: Newer service, cost at scale\n- **Cost**: Free up to 10,000 MAUs\n\n### Option D: Supabase Auth\n- **Pros**: Open source, includes database, generous free tier\n- **Cons**: Another service to manage\n- **Cost**: Free up to 50,000 MAUs\n\n### Option E: Custom (JWT + Database)\n- **Pros**: Full control, no external dependencies\n- **Cons**: Must implement security correctly, more code\n- **Cost**: Just hosting\n\n### Option F: Magic Links (Passwordless)\n- **Pros**: Simple UX, no passwords to manage, secure\n- **Cons**: Requires email access each login, slight friction\n- **Cost**: Depends on implementation\n\n## Recommendation\nTBD - depends on hosting architecture and member count expectations.\n\n## Decision\n[To be filled]\n\n## Consequences\n[To be filled]",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T22:01:19.892425-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-24T00:28:09.106678-05:00",
-    "closed_at": "2026-01-24T00:28:09.106678-05:00",
-    "close_reason": "Closed",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-jz3",
-        "depends_on_id": "thehousefinch.com-ndp",
-        "type": "parent",
-        "created_at": "2026-01-23T22:01:34.365091-05:00",
-        "created_by": "Dave Tashner"
-      }
-    ]
-  },
-  {
-    "id": "thehousefinch.com-xlp",
-    "title": "Set up AWS Organizations with management account",
-    "description": "Set up AWS Organizations structure for multi-account management.\n\n## Completed\n- [x] Created new AWS management account (umbrella account)\n- [x] Enabled AWS Organizations with all features\n- [x] Invited personal AWS account as member\n- [x] Created thehousefinch.com account as member\n- [x] Configured IAM Identity Center for SSO access\n- [x] Set up MFA on IAM Identity Center user\n- [x] Configured billing alerts in management account\n\n## Structure\n```\nManagement Account (umbrella)\n├── Personal Account (member)\n└── thehousefinch.com Account (member)\n```\n\n## Access\n- Day-to-day access via IAM Identity Center SSO portal\n- Root access available for emergency use (MFA pending)",
-    "status": "closed",
-    "priority": 2,
-    "issue_type": "task",
-    "owner": "dave@mainstreetlogic.com",
-    "created_at": "2026-01-23T23:08:13.4188-05:00",
-    "created_by": "Dave Tashner",
-    "updated_at": "2026-01-23T23:08:37.732804-05:00",
-    "closed_at": "2026-01-23T23:08:37.732804-05:00",
-    "close_reason": "Closed",
-    "dependencies": [
-      {
-        "issue_id": "thehousefinch.com-xlp",
-        "depends_on_id": "thehousefinch.com-oab",
-        "type": "parent-child",
-        "created_at": "2026-01-23T23:08:52.359734-05:00",
         "created_by": "Dave Tashner"
       }
     ]
