@@ -15,8 +15,21 @@ Parameters:
     Default: ''
     Description: Custom domain name (leave empty to use CloudFront domain)
 
+  CertificateArn:
+    Type: String
+    Default: ''
+    Description: ACM certificate ARN for custom domain (must be in us-east-1)
+
+  HostedZoneId:
+    Type: String
+    Default: ''
+    Description: Route 53 hosted zone ID (optional - for automatic DNS record creation)
+
 Conditions:
   HasCustomDomain: !Not [!Equals [!Ref DomainName, '']]
+  HasCertificate: !Not [!Equals [!Ref CertificateArn, '']]
+  HasHostedZone: !Not [!Equals [!Ref HostedZoneId, '']]
+  CreateDnsRecord: !And [!Condition HasCustomDomain, !Condition HasHostedZone]
 
 Resources:
   # CloudFront Function to rewrite URLs for static site routing
@@ -189,6 +202,14 @@ Resources:
           - HasCustomDomain
           - - !Ref DomainName
           - !Ref AWS::NoValue
+
+        # SSL certificate for custom domain
+        ViewerCertificate: !If
+          - HasCertificate
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
       Tags:
         - Key: Project
           Value: thehousefinch
@@ -246,6 +267,19 @@ Resources:
         - Key: Environment
           Value: staging
 
+  # Route 53 DNS record for custom domain (optional - only if hosted zone provided)
+  ProductionDnsRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: CreateDnsRecord
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt ProductionDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2  # CloudFront hosted zone ID (constant)
+        EvaluateTargetHealth: false
+
 Outputs:
   ProductionBucketName:
     Description: Production S3 bucket name
@@ -285,8 +319,16 @@ Outputs:
 
   ProductionUrl:
     Description: Production website URL
-    Value: !Sub 'https://${ProductionDistribution.DomainName}'
+    Value: !If
+      - HasCustomDomain
+      - !Sub 'https://${DomainName}'
+      - !Sub 'https://${ProductionDistribution.DomainName}'
 
   StagingUrl:
     Description: Staging website URL
     Value: !Sub 'https://${StagingDistribution.DomainName}'
+
+  CustomDomainCnameTarget:
+    Description: CNAME target for custom domain (use if DNS is external)
+    Value: !GetAtt ProductionDistribution.DomainName
+    Condition: HasCustomDomain

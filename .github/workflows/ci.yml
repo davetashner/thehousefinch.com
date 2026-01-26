@@ -254,7 +254,11 @@ jobs:
             --template-file infrastructure/cloudformation.yml \
             --stack-name ${{ env.STACK_NAME }} \
             --no-fail-on-empty-changeset \
-            --tags Project=thehousefinch
+            --tags Project=thehousefinch \
+            --parameter-overrides \
+              DomainName=${{ vars.CUSTOM_DOMAIN_NAME || '' }} \
+              CertificateArn=${{ secrets.ACM_CERTIFICATE_ARN || '' }} \
+              HostedZoneId=${{ vars.ROUTE53_HOSTED_ZONE_ID || '' }}
 
       - name: Get stack outputs
         id: get-outputs

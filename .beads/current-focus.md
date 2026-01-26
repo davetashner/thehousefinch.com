@@ -13,8 +13,9 @@ Migrating thehousefinch.com from Squarespace to AWS with:
 ### Deployment URLs
 | Environment | URL | Notes |
 |-------------|-----|-------|
-| **Production** | https://d1xo0mwkpss7h6.cloudfront.net | Deploys on merge to main |
-| **Staging** | https://dqgzrfwp2k9hb.cloudfront.net/pr-{N}/index.html | Deploys for each PR |
+| **Production** | https://housefinch.mainstreetlogic.com | Custom domain with SSL |
+| **Production (CloudFront)** | https://d2tynfguoa6uf4.cloudfront.net | Direct CloudFront URL |
+| **Staging** | https://dxxw9b0n8cv0w.cloudfront.net/pr-{N}/index.html | Deploys for each PR |
 
 ### Backlog Status
 - **ADRs**: 8 of 9 complete (ADR-007 Analytics pending final decision)
