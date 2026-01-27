@@ -1,6 +1,5 @@
 import { createClient } from '@sanity/client';
-import imageUrlBuilder from '@sanity/image-url';
-import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+import { createImageUrlBuilder, type SanityImageSource } from '@sanity/image-url';
 
 // Sanity client for fetching data at build time
 export const sanityClient = createClient({
@@ -11,7 +10,7 @@ export const sanityClient = createClient({
 });
 
 // Image URL builder for Sanity images
-const builder = imageUrlBuilder(sanityClient);
+const builder = createImageUrlBuilder(sanityClient);
 
 export function urlFor(source: SanityImageSource) {
   return builder.image(source);
