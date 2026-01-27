@@ -26,7 +26,7 @@
     "@astrojs/react": "^4.4.2",
     "@sanity/astro": "^3.2.0",
     "@sanity/client": "^7.6.0",
-    "@sanity/image-url": "^1.1.0",
+    "@sanity/image-url": "^2.0.3",
     "astro": "^4.16.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
