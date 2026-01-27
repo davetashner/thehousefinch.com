@@ -256,7 +256,8 @@ jobs:
             --no-fail-on-empty-changeset \
             --tags Project=thehousefinch \
             --parameter-overrides \
-              DomainName=${{ vars.CUSTOM_DOMAIN_NAME || '' }} \
+              "DomainNames=${{ vars.CUSTOM_DOMAIN_NAMES || '' }}" \
+              PrimaryDomainName=${{ vars.PRIMARY_DOMAIN_NAME || '' }} \
               CertificateArn=${{ secrets.ACM_CERTIFICATE_ARN || '' }} \
               HostedZoneId=${{ vars.ROUTE53_HOSTED_ZONE_ID || '' }}
 

@@ -10,10 +10,15 @@ Parameters:
       - staging
     Description: Deployment environment
 
-  DomainName:
+  DomainNames:
+    Type: CommaDelimitedList
+    Default: ''
+    Description: Comma-separated list of custom domain names (leave empty to use CloudFront domain)
+
+  PrimaryDomainName:
     Type: String
     Default: ''
-    Description: Custom domain name (leave empty to use CloudFront domain)
+    Description: Primary domain name for DNS record creation (should be one of DomainNames)
 
   CertificateArn:
     Type: String
@@ -26,10 +31,11 @@ Parameters:
     Description: Route 53 hosted zone ID (optional - for automatic DNS record creation)
 
 Conditions:
-  HasCustomDomain: !Not [!Equals [!Ref DomainName, '']]
+  HasCustomDomain: !Not [!Equals [!Select [0, !Ref DomainNames], '']]
   HasCertificate: !Not [!Equals [!Ref CertificateArn, '']]
   HasHostedZone: !Not [!Equals [!Ref HostedZoneId, '']]
-  CreateDnsRecord: !And [!Condition HasCustomDomain, !Condition HasHostedZone]
+  HasPrimaryDomain: !Not [!Equals [!Ref PrimaryDomainName, '']]
+  CreateDnsRecord: !And [!Condition HasPrimaryDomain, !Condition HasHostedZone]
 
 Resources:
   # CloudFront Function to rewrite URLs for static site routing
@@ -200,7 +206,7 @@ Resources:
         # Custom domain configuration (conditional)
         Aliases: !If
           - HasCustomDomain
-          - - !Ref DomainName
+          - !Ref DomainNames
           - !Ref AWS::NoValue
 
         # SSL certificate for custom domain
@@ -267,13 +273,13 @@ Resources:
         - Key: Environment
           Value: staging
 
-  # Route 53 DNS record for custom domain (optional - only if hosted zone provided)
+  # Route 53 DNS record for primary custom domain (optional - only if hosted zone provided)
   ProductionDnsRecord:
     Type: AWS::Route53::RecordSet
     Condition: CreateDnsRecord
     Properties:
       HostedZoneId: !Ref HostedZoneId
-      Name: !Ref DomainName
+      Name: !Ref PrimaryDomainName
       Type: A
       AliasTarget:
         DNSName: !GetAtt ProductionDistribution.DomainName
@@ -320,8 +326,8 @@ Outputs:
   ProductionUrl:
     Description: Production website URL
     Value: !If
-      - HasCustomDomain
-      - !Sub 'https://${DomainName}'
+      - HasPrimaryDomain
+      - !Sub 'https://${PrimaryDomainName}'
       - !Sub 'https://${ProductionDistribution.DomainName}'
 
   StagingUrl:
